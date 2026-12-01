@@ -1,0 +1,32 @@
+{
+  "id": "138c5dee-d5ce-4898-bd8e-52f5bfb6e47a",
+  "name": "SECIHTI (Mexico, formerly CONAHCYT)",
+  "program": "Technology development and research calls (convocatorias)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://secihti.mx/convocatoria_categoria/desarrollo-tecnologico-vinculacion-e-innovacion/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": false,
+    "max_items": 20,
+    "list": {
+      "item": ".dce-post-item",
+      "title": ".elementor-heading-title a",
+      "link": ".elementor-heading-title a",
+      "skip": "titular de la Direcci|Copa FutBot|Premio|j.venes innovadores|Matilde Montoya",
+      "closed": "Cerrada|Finalizada",
+      "detail": {
+        "max": 5,
+        "deadline_regex": "Conclusi.n de recepci.n de solicitudes: [a-z]+, (\\d{1,2} [a-z]+ \\d{4})"
+      }
+    }
+  },
+  "collect_note": "Reads SECIHTI's 'Desarrollo Tecnologico, Vinculacion e Innovacion' calls listing (WordPress, server-rendered): one card per call with its Cierre date, minus contests, prizes and director-appointment notices. The site's /convocatorias/feed/ (RSS) and the main /convocatorias/ list were tried first: the feed carries no deadlines and only the 10 newest calls of every kind (scholarships, director posts), so it cannot isolate tech calls. Calls wait as hidden candidates because the listing mixes call types and eligibility (Mexican Rizoma-registered entities) needs a human read. The listing's own status badge can stay 'Abierta' after a call closes, so the engine reads each call's Cierre date from its page (detail hop) and marks Cerrada or Finalizada cards closed.",
+  "expect": {
+    "min_items": 1,
+    "sample": []
+  },
+  "evidence": "2026-12-01: GET /convocatoria_categoria/desarrollo-tecnologico-vinculacion-e-innovacion/ HTTP 200 (10 cards of 2). Channels tried: RSS /convocatorias/feed/ HTTP 200, 10 items, no deadline or category fields; category feed /convocatoria_categoria/<slug>/feed/ 10 items, same; wp-json not needed; endpoint_recon (no chrome) html_ok, no API, sitemap_index has no call hits. Call pages carry Publicacion, Apertura and Cierre dates.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

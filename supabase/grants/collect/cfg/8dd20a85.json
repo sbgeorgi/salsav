@@ -1,0 +1,34 @@
+{
+  "id": "8dd20a85-840e-4f8b-a7f7-a5a2ae656703",
+  "name": "Amazon with Water Resilience Coalition (Pacific Institute / CEO Water Mandate)",
+  "program": "Colorado River Basin Collaborative (corporate water conservation projects, $20M Amazon, $100M coalition goal)",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://www.aboutamazon.com/news/sustainability/amazon-investment-colorado-river-water-conservation",
+  "feed_url": "https://pacinst.org/feed/",
+  "adapter_config": {
+    "auto_vet": false,
+    "filter": {
+      "fields": "title+description",
+      "any": [
+        "Colorado River Basin Collaborative",
+        "re:\\bCRBC\\b"
+      ]
+    },
+    "max_items": 10
+  },
+  "collect_note": "The coalition (Water Resilience Coalition, run by the Pacific Institute with the CEO Water Mandate) runs the Colorado River Basin Collaborative, but publishes no call list: companies contract with projects the coalition has vetted. The crawler reads the Pacific Institute news feed (the Coalition's host) twice a day and keeps posts that name the Colorado River Basin Collaborative, as candidates for review. Stronger routes tried: CEO Water Mandate feed (robots.txt disallows it), Amazon news RSS (site-wide, 10 latest items, no program feed), Water Action Hub (no project or call listing over plain HTTP, no feed); none exists for open project intake.",
+  "expect": {
+    "min_items": 0,
+    "sample": [],
+    "zero_reason": "No call exists: the coalition publishes no call list and companies contract with projects it has vetted; https://pacinst.org/feed/ (10 items, checked 2026-12-01) has no post naming the Colorado River Basin Collaborative. Filter words are the program's own name."
+  },
+  "zero_reason": {
+    "quote": "The Water Resilience Coalition, part of the Pacific Institute, will run the program daily—vetting projects, tracking results, and bringing in new funders.",
+    "url": "https://www.aboutamazon.com/news/sustainability/amazon-investment-colorado-river-water-conservation",
+    "note": "No open call: each company contracts directly with vetted project teams. The Pacific Institute feed (10 items, newest 2026-11-16) holds no post naming the Collaborative yet. The filter term 'Colorado River Basin Collaborative' matches the wording of the last known announcement ('the Colorado River Basin Collaborative (CRBC)', Amazon page above), so a Pacific Institute post on the Collaborative will be collected."
+  },
+  "evidence": "GET https://ceowatermandate.org/feed/ HTTP 200 application/rss+xml (10 items, none on the Colorado River) but robots.txt disallows it, so adapter_check returns robots_blocked. https://www.aboutamazon.com/rss/feed.rss HTTP 200, 10 site-wide items, article not in it. https://pacinst.org/feed/ HTTP 200, 10 items, no call listing. wateractionhub.org HTTP 200, sitemap 11 urls, no project or call listing (html_ok, no endpoint). ceowatermandate.org/resilience/colorado-river-basin-collaborative/ HTTP 404. endpoint_recon (no-chrome) on the Amazon article proposed only the site-wide feed. Checked 2026-12-01.",
+  "edge_risk": "none",
+  "confidence": "low"
+}

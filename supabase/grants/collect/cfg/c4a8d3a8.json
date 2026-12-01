@@ -1,0 +1,28 @@
+{
+  "id": "c4a8d3a8-bfb5-40ac-9315-2392739e4dbf",
+  "name": "Colorado River District (Colorado)",
+  "program": "Community Funding Partnership",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://www.coloradoriverdistrict.org/community-funding-partnership-applicants/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": true,
+    "self": {
+      "title": "Colorado River District Community Funding Partnership special funding round",
+      "deadline_regex": "Applications are due\\s+([A-Z][a-z]+ \\d{1,2}, \\d{4})"
+    }
+  },
+  "collect_note": "Reads the CFP applicants page twice a day; the general program is rolling with no deadline, so an item appears only when the page announces a dated special round (such as the 2026 irrigation company pilot, due February 15, 2026). No feed, API or listing of calls exists: the WordPress feed and wp-json search return only press releases.",
+  "zero_reason": {
+    "quote": "Applications are due February 15, 2026.",
+    "url": "https://www.coloradoriverdistrict.org/community-funding-partnership-applicants/",
+    "filter_test": "deadline_regex matches the last known call's own line 'Applications are due February 15, 2026.' (date 2026-02-15, past, so no item); the general grant is rolling per 'The Community Funding Partnership is a rolling program' with no date to collect."
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Channels tried 2026-12-01: endpoint_recon (no-chrome) proposed rss https://www.coloradoriverdistrict.org/feed/ (10 items, all site news, none are calls); wp-json /wp/v2/search and /wp/v2/posts?search= return only press releases (five-year milestone, annual report, irrigation toolkit); sitemap_index has no calls section; application portal is behind a login and the guidelines and one-pager are PDFs the engine does not read; CFP page and applicants page are static HTML 200 (6.5 KB and 14.5 KB).",
+  "edge_risk": "none"
+}

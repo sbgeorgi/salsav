@@ -1,0 +1,34 @@
+{
+  "id": "a32442e6-730d-41cd-9ff0-364a4d9f658d",
+  "name": "Colorado River Authority of Utah",
+  "program": "AG-DRIP agricultural water demonstration, research and implementation pilot (and annual work-plan RFPs)",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://cra.utah.gov/ag-drip-agricultural-water-demonstration-research-and-implementation-pilot-program",
+  "feed_url": "https://cra.utah.gov/feed/",
+  "adapter_config": {
+    "auto_vet": false,
+    "filter": {
+      "fields": "title+description",
+      "any": [
+        "request for proposals",
+        "re:\\bRFP\\b",
+        "application window"
+      ],
+      "none": [
+        "window now closed"
+      ]
+    },
+    "max_items": 10
+  },
+  "collect_note": "The Authority's WordPress news feed is read twice a day and only posts announcing a request for proposals or an application window are kept as candidate calls. The Authority posts RFPs as news items (the Procurements page says 'There are currently no open requests for proposals'); AG-DRIP itself is a USU Extension programme with no application for outside universities.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      "Request for Proposals: Grant Administration for Flakes, Flights, and Forecasts"
+    ]
+  },
+  "evidence": "endpoint_recon (no-chrome) 2026-12-01: /feed/ HTTP 200 application/rss+xml, 10 items, newest 2025-07-08. Tried: wp-json (pages and search list only; no grants post type), sitemap (4 urls, no calls section), /procurements/ HTML page (static text 'There are currently no open requests for proposals', no list to extract), AG-DRIP page (no application, no dates). The feed is the only listing; last known calls are the Apr 2025 Diversion Measurement RFP (closed May 19 2025) and Jun 2024 Grant Administration RFP.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

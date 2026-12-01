@@ -1,0 +1,18 @@
+{
+  "id": "fe5f5ffe-e7c1-4798-a8a0-b0f2d38c9eae",
+  "name": "ACIAR (Australian Centre for International Agricultural Research)",
+  "program": "ACIAR research project commissioning and calls for proposals (Africa and Indo-Pacific)",
+  "mode": "page",
+  "adapter": "html",
+  "url": "https://www.aciar.gov.au/aciar-research-projects",
+  "feed_url": null,
+  "adapter_config": {},
+  "collect_note": "Page watch on ACIAR's research projects page (how projects are commissioned) because www.aciar.gov.au is bot_protected: Cloudflare challenge (Cf-Mitigated: challenge) returns HTTP 403 to the crawler's plain HTTP request, including sitemap.xml, rss.xml, feed, jsonapi and the news listing; research.aciar.gov.au is also 403. No feed, JSON or listing reachable; ACIAR also develops projects by invitation through Research Program Managers and runs only occasional named calls (2021 One Health call), so a page change needs a manual check of the News and Funding sections.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-01: fetch_text.py and endpoint_recon.py HTTP 403 on the home page, /aciar-research-projects, /program/water, /media-search/news, /sitemap.xml, /rss.xml, /feed, /jsonapi, /wp-json and research.aciar.gov.au (Cloudflare managed challenge, Chrome CDP down for recon). Only robots.txt returns 200 (Sitemap: https://www.aciar.gov.au/sitemap.xml). A browser-rendered read through the headless web tool showed the page text; no calls listing page was found (the /funding path is a 404).",
+  "edge_risk": "bot_protection",
+  "confidence": "low"
+}

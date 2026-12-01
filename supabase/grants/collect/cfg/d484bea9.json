@@ -1,0 +1,45 @@
+{
+  "id": "d484bea9-71fc-49fa-ba81-5af113891ba4",
+  "name": "African Climate Foundation",
+  "program": "Adaptation and resilience programme (grants and investments across Africa)",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://africanclimatefoundation.org/programmes/adaptation-resilience/",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://africanclimatefoundation.org/wp-json/wp/v2/news_and_analysis?per_page=100&_fields=id,date,link,title,content",
+    "method": "GET",
+    "items_path": "$",
+    "map": {
+      "external_id": "id",
+      "title": "title.rendered",
+      "url": "link",
+      "description": "content.rendered",
+      "open_date": "date"
+    },
+    "filter": {
+      "any": [
+        "re:open\\w* (of )?(applications|calls?|proposals)",
+        "re:applications? (are )?(now )?open",
+        "re:accepting (applications|proposals)",
+        "re:calls? for (applications|proposals|expressions|concept|submissions|partners)",
+        "re:seeking (proposals|applications)",
+        "re:request for (proposals|applications)",
+        "re:\\brfp\\b",
+        "re:funding (opportunity|call|window)"
+      ],
+      "fields": "title"
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "The foundation takes no unsolicited proposals and publishes no standing call list; if it ever opens a call it would be announced in its news and analysis section, which the crawler reads through the site's WordPress REST API and keeps only items whose title announces open applications, a call or a request for proposals; any hit waits as a candidate for review. Stronger routes tried: RSS /feed/ (200, 0 items), sitemap.xml (no calls section, no adapter), no calls, grants or funding page exists in the page list; page watch not used because a listing exists. Zero items today.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "No call announcement exists: the contact page says 'We do not accept unsolicited grant proposals. Our grants are identified by the foundation and each programme has its own strategy and comprehensive selection process.' (https://africanclimatefoundation.org/contact-us/) and none of the 73 news_and_analysis titles read 2026-12-01 announces open applications or a call. The foundation has no known call title to test the filter against; the filter's call-wording regexes were tested on the 73 titles and matched none (the only grant-related title is a US$1M award announcement, not a call).",
+    "sample": []
+  },
+  "evidence": "Checked 2026-12-01. endpoint_recon: html_ok, WordPress, no opportunity endpoint (Chrome stage down). /feed/ HTTP 200 application/rss+xml, 0 items. /sitemap.xml HTTP 200, sub-sitemaps page, news_and_analysis, research-article, post-archive only, no calls section. /wp-json/wp/v2/types HTTP 200 lists post, page, news_and_analysis, research-article, career, team_members, board_members, no grants or calls type. /wp-json/wp/v2/news_and_analysis?per_page=100 HTTP 200, 73 items (blog and news, newest 2026-11-26). /wp-json/wp/v2/pages slugs: programmes, adaptation-resilience, careers, contact-us, reports and others, no calls page. Grants.gov and EU SEDIA not applicable (private African foundation).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}
