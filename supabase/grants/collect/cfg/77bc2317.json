@@ -1,0 +1,18 @@
+{
+  "id": "77bc2317-619a-45f9-9b7c-242d47673b3e",
+  "name": "Rabobank Foundation",
+  "program": "Rabo Foundation grants and call for loan proposals (climate-smart agriculture, irrigation and water supply, member-based farmer groups)",
+  "mode": "page",
+  "adapter": "html",
+  "url": "https://www.rabobank.nl/en/about-us/rabofoundation/who-we-are",
+  "feed_url": null,
+  "adapter_config": {},
+  "collect_note": "Unverified. bot_protected: the engine's adapter_check gets HTTP 403 on every rabobank.nl page tried 2026-12-04 (fetch_text with another user agent gets 200). Page watch only (blocker no_listing_anywhere):Rabo Foundation announces loan calls on one-off pages, and the December 2025 call page (who-we-are/international/call-for-loan-proposals) and its parent /who-we-are/international return HTTP 404 on 2026-12-04, so there is no calls listing to read. The foundation overview page is watched twice a day and a change flags a possible new call. Best rejected route: HTML list on the overview page (it links only the dead /international page and /social-enterprises).",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-04: fetch_text on /en/about-us/rabofoundation/who-we-are HTTP 200 (3.7 KB text, overview of farmer-organization and social-enterprise funding); call page, /who-we-are/international, /rabofoundation, /apply, /what-we-do, /contact all HTTP 404; /news-and-insights returns only the stub 'The latest news and updates from Rabo Foundation.'; sitemap.xml (HTTP 200 via fetch_text, 403 for plain urllib) lists only stale 2020-2022 foundation pages, no calls section; endpoint_recon found no feed or program JSON (only a Qualtrics intercept script, unrelated); robots.txt does not disallow /en/about-us/rabofoundation/. A third-party aggregator (triple-funds.com) listed the Dec 2025 call, not used.",
+  "edge_risk": "medium",
+  "confidence": "low"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "abc4550a-aafd-4c8c-ab5f-1d8bc7c65265",
+  "name": "RUFORUM (Regional Universities Forum for Capacity Building in Agriculture)",
+  "program": "Gates-funded ARCAA climate-adaptation action research concept notes (RTI/RUFORUM) and RUFORUM grant calls",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://ruforum.org/arcaa",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://news.ruforum.org/wp-json/wp/v2/posts?categories=51&per_page=100&_fields=id,date,link,title,content",
+    "method": "GET",
+    "items_path": "$",
+    "map": {
+      "external_id": "id",
+      "title": "title.rendered",
+      "url": "link",
+      "description": "content.rendered",
+      "open_date": "date"
+    },
+    "deadline_regex": "Application Deadline\\s+(\\d{1,2}\\s*(?:st|nd|rd|th)?\\s+[A-Za-z]+\\s+\\d{4})",
+    "filter": {
+      "any": [
+        "re:research grant",
+        "re:grant (call|proposals)",
+        "re:concept notes?",
+        "re:request for (concept|proposal|application)",
+        "re:call for (research|proposals|concept|expressions)"
+      ],
+      "none": [
+        "scholarship",
+        "assistantship",
+        "internship",
+        "summer school",
+        "information session",
+        "supply and delivery",
+        "equipment",
+        "abstracts",
+        "book chapters"
+      ],
+      "fields": "title"
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "RUFORUM runs no calls page on its main site (ruforum.org is a single-page site whose sitemap lists no calls); its research-grant and concept-note calls, including the ARCAA concept-note call, are announced as posts on the RUFORUM blog news.ruforum.org, which the crawler reads through the WordPress API and keeps only items whose title names a research grant, grant call, concept note or request for proposals, excluding scholarship, assistantship, internship and procurement posts; they wait for review as candidates. The API is limited to category 51 (sponsorship-opportunities) because the newest 100 posts reach back only a few months and miss older calls; the filter drops its scholarship and PhD posts. Rejected: /feed/ RSS (same posts, no call category). The ARCAA concept-note call itself is a PDF-only post that closed April 2026 and was invitation-only, so nothing open is expected today.",
+  "expect": {
+    "min_items": 0,
+    "sample": [
+      {
+        "title": "CALL FOR RESEARCH GRANT PROPOSALS UNDER THE SUPPORT TO REGIONAL MULTI-ACTOR RESEARCH NETWORK (RMRN) PROJECT",
+        "deadline": "2026-03-30",
+        "url": "https://news.ruforum.org/call-for-research-grant-proposals-under-the-support-to-regional-multi-actor-research-network-rmrn-project/"
+      }
+    ],
+    "zero_reason": "No open call today: the latest research-grant call post, https://news.ruforum.org/call-for-research-grant-proposals-under-the-support-to-regional-multi-actor-research-network-rmrn-project/ , listed 'Application Deadline 30 th March 2026', and the ARCAA concept-note call (PDF, deadline 17 April 2026) was closed and invitation-only. The filter was tested against the last known call title and keeps it (count 1, status closed)."
+  },
+  "evidence": "GET https://news.ruforum.org/wp-json/wp/v2/posts?per_page=100 HTTP 200 (robots.txt disallows only /wp-admin/). Call posts found by title: 'CALL FOR RESEARCH GRANT PROPOSALS UNDER THE SUPPORT TO REGIONAL MULTI-ACTOR RESEARCH NETWORK (RMRN) PROJECT' (2026-02-27, application deadline 30 March 2026, up to EUR 5,000 per proposal). www.ruforum.org: sitemap.xml and /grants return the homepage shell, no calls listing; endpoint_recon verdict html_ok, no opportunity endpoint. Checked 2026-12-04.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

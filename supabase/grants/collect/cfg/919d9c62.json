@@ -1,0 +1,26 @@
+{
+  "id": "919d9c62-a8c0-44d7-936d-f23987630384",
+  "name": "Federal Office for Agriculture and Food (BLE) for the German agriculture ministry (BMLEH)",
+  "program": "International Research Cooperation for Global Food Security (consortium calls with Sub-Saharan African partners)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.ble.de/EN/Project-Funding/Funding-Contracts/International-Research-Cooperation/Research-Cooperation-Global-Food-Security/research-cooperation-global-food-security_node.html",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "match": "\\(20(2[5-9]|3\\d)\\)"
+    },
+    "max_items": 5,
+    "auto_vet": false
+  },
+  "collect_note": "The program page lists every BMLEH research announcement as a link titled '<topic> (<year>)' (newest 'Agroecological innovations for territorial markets (2024)'); the crawler reads those links and keeps only those dated 2025 or later, so a new call shows as a candidate (no deadline on the HTML page, the deadline sits in the announcement PDF). Stronger routes tried: no API, feed or sitemap (sitemap.xml 404), no JSON endpoint; page is plain server-rendered HTML.",
+  "zero_reason": {
+    "quote": "Agroecological innovations for territorial markets (2024)",
+    "url": "https://www.ble.de/EN/Project-Funding/Funding-Contracts/International-Research-Cooperation/Research-Cooperation-Global-Food-Security/research-cooperation-global-food-security_node.html"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-04: endpoint_recon verdict html_ok (4834 chars, robots.txt 404, sitemap.xml 404, no embedded JSON, no XHR). The page lists announcements 2013, 2016, 2019, 2022 and 2024 as links; the 2024 (fifth) call is the newest and is the last known call title, so nothing is open or announced today. The year filter was tested against that title with match \\(20\\d\\d\\) (finds the 2024 link) and narrowed to 2025+ so the past call is not stored as open. First fetch of this page from Python failed once with an SSL certificate error and then worked (chain verifies with openssl); watch for a repeat in production."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "d9a6270d-652f-4c59-8d45-660d332e2fe2",
+  "name": "Conservation International with Kering and Inditex",
+  "program": "Regenerative Fund for Nature (grants to regenerative farming and grazing projects)",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://www.conservation.org/projects/regenerative-fund-how-to-apply",
+  "feed_url": "https://www.conservation.org/feed.xml",
+  "adapter_config": {
+    "auto_vet": true,
+    "filter": {
+      "fields": "title",
+      "all": ["regenerative fund"],
+      "any": ["call", "applic", "proposal", "open", "apply", "grant", "funding", "letter of inquiry"]
+    },
+    "max_items": 10
+  },
+  "collect_note": "Conservation International's site-wide news feed is read twice a day and only an item whose title names the Regenerative Fund plus a call word is kept; no call is open or announced today, so the source returns nothing until the fund announces a new round. engine_gap: sitemap.xml /rfp/ entries are CI consultancy tenders, not this fund; the project page carries no dated call.",
+  "expect": { "min_items": 0, "sample": [] },
+  "zero_reason": {
+    "quote": "In 2026, the Regenerative Fund for Nature and OCA kicked off a new project in the Simiyu and Singida regions of Tanzania",
+    "url": "https://www.conservation.org/projects/regenerative-fund-how-to-apply",
+    "filter_test": "The fund's page shows no open call or application section (the how-to-apply URL now redirects to the project page); the filter matches the last known call title 'Call for Applications: Regenerative Fund for Nature' (all: regenerative fund, any: call/applic); the 300-item feed has no item with 'regenerative' in it today."
+  },
+  "evidence": "Channels tried 2026-12-04: feed https://www.conservation.org/feed.xml HTTP 200 RSS 300 items (titles and links only, no descriptions), none about the fund; project page HTTP 200 static HTML 14.6 KB, no application text; how-to-apply URL 301s to the project page; /feedback/regenerative-fund-for-nature is a grievance page; /rfp/ sitemap entries are consultancy tenders; no API, WP JSON or portal found by endpoint_recon (no-chrome); fund-for-nature/how-to-apply 404; regenerativefund.org is thin JS (unrelated). Search results mention a 2025 Letter of Inquiry call, not verifiable on the official site today.",
+  "edge_risk": "none",
+  "confidence": "low"
+}

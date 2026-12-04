@@ -1,0 +1,32 @@
+{
+  "id": "cf7f5917-aebd-4bf1-bc30-31ad5f23380d",
+  "name": "African Water Facility (hosted by the African Development Bank)",
+  "program": "AWF 2026 Call for Proposals (AWF 2026-2030 strategy; innovation a selection criterion)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.africanwaterfacility.org",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://www.africanwaterfacility.org/en/news",
+      "match": "call-(for-)?(proposals|finance|applications)|calls?-for-|funding-opportunity|request-for-proposals|resum(e|ption)|applications-(open|now)",
+      "skip": "expressions-interest|consult",
+      "closed": "CLOSED ON|no longer accepted",
+      "detail": 3
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "The crawler reads the first page of the AWF news listing (a Drupal site; call announcements are news articles) and keeps links whose slug names a call or the resumption of applications, then hops to each article for its closing date and closed notice; zero items today because the 2026 call closed 2026-09-25 and new applications are suspended. Routes tried: /rss.xml (promoted nodes only, no call item), /jsonapi timed out, no category feed; engine_gap: sitemap https://www.africanwaterfacility.org/sitemap.xml lists the call articles but no adapter reads it; the listing is paged (?page=1) and the engine reads page 0 only.",
+  "zero_reason": {
+    "quote": "The African Water Facility wishes to inform prospective applicants and partners that it is temporarily suspending the receipt of new funding applications until further notice.",
+    "url": "https://www.africanwaterfacility.org/en/temporary-suspension-new-funding-applications"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-04: homepage and /en/news fetch over plain HTTP (fetch_text 200; curl default UA gets a Cloudflare challenge, so datacenter blocking is possible); /rss.xml 200 but only promoted nodes (no 2026 call item); /jsonapi/node/article timed out; sitemap.xml 200 with 850 urls incl. the call articles; robots.txt 200 (Drupal default). The 2026 call closed 2026-09-25 and new applications are suspended (/en/temporary-suspension-new-funding-applications). Filter tested on the last known call slug awf-launches-2026-call-proposals-strengthen-africas-water-and-sanitation-investment-pipeline (July 2026, now on /en/news?page=1): regex matches it: True",
+  "edge_risk": "bot_protection",
+  "confidence": "medium"
+}

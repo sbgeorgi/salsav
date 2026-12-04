@@ -1,0 +1,36 @@
+{
+  "id": "89730608-0071-48cb-91d1-eb43f43adc36",
+  "name": "NOAA Climate Program Office, National Integrated Drought Information System (NIDIS)",
+  "program": "Coping with Drought research competition (FY26 round awarded Oct 2026: 9 two-year projects, USD 3.92M total; offered every 1-2 years)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.drought.gov/drought-research/coping-with-drought-competition",
+  "feed_url": null,
+  "adapter_config": {
+    "rows": 100,
+    "filter": {
+      "any": [
+        "NIDIS",
+        "Coping with Drought",
+        "National Integrated Drought"
+      ],
+      "fields": "title+description"
+    },
+    "keyword": "NIDIS",
+    "auto_vet": false,
+    "max_items": 20,
+    "oppStatuses": "forecasted|posted"
+  },
+  "collect_note": "NOAA CPO publishes NIDIS Coping with Drought notices on Grants.gov; the crawler searches keyword NIDIS twice a day, keeps notices naming NIDIS, Coping with Drought or the National Integrated Drought Information System, and holds them for review (auto_vet false: CPO umbrella notices are shared with other programs). Nothing is open now: the latest NIDIS notice NOAA-OAR-CPO-2025-27758 closed Dec 2024 and the FY26 round was awarded Oct 2026. Stronger routes tried: drought.gov has no feed or JSON API (jsonapi 404, sitemap lists 5 urls and no calls), the program page states no cycle date so mode cycle has nothing to read, cpo.noaa.gov is JS/blocked.",
+  "zero_reason": {
+    "quote": "Archived opportunity Last Updated: May 13, 2026",
+    "url": "https://simpler.grants.gov/opportunity/355989"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Plain HTTP 2026-12-04. endpoint_recon on the program page: html_ok, Drupal, no opportunity endpoint, /jsonapi/node/article 404, sitemap.xml has 5 urls with no call hits, robots allow. Grants.gov search2 {keyword:'NIDIS',oppStatuses:'forecasted|posted|closed|archived'} returned 25 hits incl. NOAA-OAR-CPO-2025-27758 'Understanding and Assessing drought in a Changing Climate (NIDIS)' (id 355989, closed 12/09/2024), NOAA-OAR-CPO-2024-2008188 'FY24 NIDIS Tribal Drought Resilience' and NOAA-OAR-CPO-2026-33326 'CPO FY2026 Earth System Science and Services Partnership' (archived); the filter keeps the first two by title and the third only if its text names NIDIS. cpo.noaa.gov pages return thin JS shells to fetch_text.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

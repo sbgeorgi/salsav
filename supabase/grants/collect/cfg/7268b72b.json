@@ -1,0 +1,40 @@
+{
+  "id": "7268b72b-95bc-4a81-902c-d521dd852d04",
+  "name": "U.S. National Science Foundation (Energy Water Security Initiative)",
+  "program": "Establishing Consortia to Advance Energy-Water Security (BAA 49100426R0009), Phase 1 consortia; Phase 2 BAA announced as to come",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://sam.gov/opp/643cf86fd0cd439590f6f6dce2aaaa36/view",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&page=0&mode=search&sort=-modifiedDate&size=25&q=%22Energy-Water%20Security%22&qMode=EXACT",
+    "method": "GET",
+    "items_path": "_embedded.results",
+    "map": {
+      "external_id": "_id",
+      "title": "title",
+      "deadline": "responseDate",
+      "open_date": "publishDate"
+    },
+    "filter": {
+      "any": ["Energy-Water Security", "Energy Water Security"],
+      "fields": "title"
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "NSF posts the energy-water security BAA on SAM.gov, whose page is JavaScript-only; the crawler reads the keyless JSON search the SAM.gov site itself uses (exact phrase Energy-Water Security, active and archived notices) and keeps titles with that phrase, so a Phase 2 BAA notice would appear as a candidate. Today it returns only the archived Phase 1 notice (white papers closed 2026-08-10). Rejected routes: sam.gov view page (thin, 7 chars), nsf.gov has no program page, the keyed api.sam.gov adapter (sam_gov) needs a key and lists only active notices.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "BAA: Establishing Consortia to Advance Energy-Water Security",
+        "deadline": "2026-08-10",
+        "url": null
+      }
+    ]
+  },
+  "evidence": "GET https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=\"Energy-Water Security\"&qMode=EXACT HTTP 200, 1 result (id 4d1936fb5ec94dcaa4a1c797c94681b5, solicitation 49100426R0009, responseDate 2026-08-10, isActive false); is_active=true returns 0. Detail GET /api/prod/opps/v2/opportunities/643cf86fd0cd439590f6f6dce2aaaa36 HTTP 200 (archived 2026-09-06). Sam.gov robots.txt has no /api disallow. No RSS, no Grants.gov listing for a BAA, nsf.gov funding pages 404 for the initiative. Checked 2026-12-04.",
+  "edge_risk": "bot_protection",
+  "confidence": "medium"
+}

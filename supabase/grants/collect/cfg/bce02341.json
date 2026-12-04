@@ -1,0 +1,37 @@
+{
+  "id": "bce02341-f849-49b1-b9ed-d1b118661f85",
+  "name": "U.S. Bureau of Reclamation (Upper Colorado Basin)",
+  "program": "Upper Colorado River Basin System Conservation and Efficiency Program",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.usbr.gov/uc/progact/SystemConservation/index.html",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "DOI-BOR",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "also_page": true,
+    "filter": {
+      "any": [
+        "system conservation",
+        "environmental drought mitigation",
+        "upper basin"
+      ],
+      "fields": "title+description"
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "The crawler reads open and forecasted Bureau of Reclamation notices from the Grants.gov API twice a day, keeps only those naming the Upper Basin system conservation or environmental drought mitigation program, and fetches the program page for text. Nothing is open today (the first round's application period is closed), so zero items is expected; a new call would wait as a hidden candidate for review. Stronger routes: Grants.gov API chosen; no feed, no WordPress/JSON, sitemap.xml 404.",
+  "zero_reason": {
+    "quote": "The application period for funding is now closed.",
+    "url": "https://www.usbr.gov/uc/progact/SystemConservation/index.html"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Grants.gov search2 agencies DOI-BOR (83 hits incl. closed, HTTP 200, checked 2026-12-04): no Upper Basin B2E notice among them (the RFA is a PDF on the program page); filter words are the program page's own names ('Upper Basin Environmental Drought Mitigation', 'System Conservation and Efficiency Program'). endpoint_recon: plain page 200, 21021 chars, no endpoint, no ld+json, no feed; https://www.usbr.gov/sitemap.xml 404; not WordPress. Page watch not needed because a calls listing exists.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "e02f9fee-0c1e-4f5c-8507-eface8825b0b",
+  "name": "Bonneville Environmental Foundation (Business for Water Stewardship)",
+  "program": "Business for Water Stewardship (corporate-funded watershed and agricultural water-efficiency projects, incl. Colorado River Basin)",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://www.b-e-f.org/programs/business-for-water-stewardship/",
+  "feed_url": "https://businessforwater.org/feed/",
+  "adapter_config": {
+    "auto_vet": true,
+    "filter": {
+      "fields": "title+description",
+      "any": [
+        "request for proposals",
+        "re:\\bRFP\\b",
+        "call for projects",
+        "call for proposals",
+        "funding opportunity",
+        "open application",
+        "applications open"
+      ]
+    },
+    "max_items": 10
+  },
+  "collect_note": "BWS publishes no application listing: projects are chosen with corporate funders and the page only invites partners to connect. The crawler reads the BWS site's own WordPress feed twice a day and keeps only a post that announces a request for proposals or funding opportunity; the feed holds one stale test post today, so zero items is expected. Stronger routes tried: b-e-f.org feed (0 items), b-e-f.org and businessforwater.org wp-json (Cloudflare challenge to scripts, not bypassed), no sitemap section for calls.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "zero_reason": {
+    "quote": "Connect with our experts to discuss your corporate water stewardship strategy",
+    "url": "https://businessforwater.org/",
+    "note": "No application route is published on https://www.b-e-f.org/programs/business-for-water-stewardship/ or businessforwater.org; the only invitation is to connect with BEF. https://businessforwater.org/feed/ returns one 2024 test post and https://www.b-e-f.org/feed/ returns none. There is no earlier call, so the filter words (request for proposals, RFP, call for projects, funding opportunity) are the ones a BEF announcement would use."
+  },
+  "evidence": "API/site JSON: b-e-f.org/wp-json/wp/v2/search and /posts and businessforwater.org/wp-json return a Cloudflare 'Attention Required' challenge to scripts, not bypassed. Feeds: https://businessforwater.org/feed/ HTTP 200, 1 item (2024 test post); https://www.b-e-f.org/feed/ HTTP 200, 0 items. Portals: none linked. Sitemap: b-e-f.org/sitemap_index.xml has page, programs, partners, testimonials, case-studies, solutions sitemaps, no calls section. HTML list: businessforwater.org/projects/ lists funded projects (finished, not calls). Program page: static 3.6k chars, no deadline. endpoint_recon b-e-f.org verdict html_ok (no endpoint); businessforwater.org verdict rss. Checked 2026-12-04.",
+  "edge_risk": "bot_protection",
+  "confidence": "low"
+}

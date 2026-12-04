@@ -1,0 +1,36 @@
+{
+  "id": "ebcb991b-3824-4141-b1d8-2e90467de374",
+  "name": "Efficiency for Access Coalition (run by Energy Saving Trust; funded by UK FCDO and IKEA Foundation)",
+  "program": "Efficiency for Access Research and Development Fund",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://efficiencyforaccess.org/rd-fund/about-the-rd-fund/",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "item": "article.card4",
+      "title": "h4",
+      "link": "a[href]"
+    },
+    "max_items": 10,
+    "auto_vet": false,
+    "filter": {
+      "none": [
+        "re:^(agritech|cooling|open|enabling technologies) call$"
+      ],
+      "fields": "title"
+    }
+  },
+  "collect_note": "Calls come from the Our Funding Calls cards on the R&D Fund page (one card per funding call, linking to the call page); the four 2018-2023 calls (Agritech, Enabling Technologies, Cooling, Open) are filtered out by exact title, so a new card with another title passes as a candidate. Tried: WordPress REST (custom post types not exposed), /feed/ (0 items), randdgrants.com portal (login/registration only, no public call list), updates and publications listings (no calls). engine_gap: sitemap https://efficiencyforaccess.org/program-sitemap.xml lists program pages but no adapter reads it.",
+  "zero_reason": {
+    "quote": "First launched in November 2018, we have run four calls for funding, supporting innovators in developing solutions across a range of technologies, sectors, and themes within our focus.",
+    "url": "https://efficiencyforaccess.org/rd-fund/about-the-rd-fund/"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-04: about-the-rd-fund page HTTP 200, four article.card4 cards (Agritech Call, Enabling Technologies Call, Cooling Call, Open Call), all past calls. robots.txt allows all (Crawl-delay 10). wp-json/wp/v2 exposes only posts/pages/media. /feed/ 0 items. efficiencyforaccess.randdgrants.com is a registration/login page only.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

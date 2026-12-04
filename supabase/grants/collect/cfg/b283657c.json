@@ -1,0 +1,35 @@
+{
+  "id": "b283657c-f4e4-4fef-b3ed-39f180334630",
+  "name": "USDA Farm Service Agency",
+  "program": "Water-Saving Commodities (WSC) Program",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.fsa.usda.gov/resources/programs/water-saving-commodities-wsc-program",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "USDA-FSA",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "also_page": true,
+    "filter": {
+      "any": [
+        "water-saving",
+        "water saving",
+        "wsc"
+      ],
+      "fields": "title+description"
+    },
+    "max_items": 25,
+    "auto_vet": true
+  },
+  "collect_note": "Watches the Grants.gov API for any new USDA-FSA notice naming water-saving commodities, and reads the FSA program page for text changes; the first round was non-competitive and closed to new applicants, so nothing is open today.",
+  "zero_reason": {
+    "quote": "Non-competitive grants were awarded to pre-selected irrigation districts, or other organizations with authority to deliver water in counties where drought and water shortages are prevalent and with additional capacity to make water savings.",
+    "url": "https://www.fsa.usda.gov/resources/programs/water-saving-commodities-wsc-program",
+    "filter_test": "filter words match the program's own title 'Water-Saving Commodities (WSC) Program' (water-saving, wsc); Grants.gov search2 agencies USDA-FSA returns 28 archived/closed notices, none of WSC, which was awarded outside Grants.gov"
+  },
+  "expect": { "min_items": 0, "sample": [] },
+  "evidence": "Checked 2026-12-04. Grants.gov search2 keyword 'water-saving commodities' returned no FSA WSC notice (top hit PAS-JOR-FY25-005, unrelated); agencies USDA-FSA returned 28 hits, all archived or closed older programs (BCAP, CRP TA, BIP, OCCSP), none WSC: works as the channel where a new FSA round would appear, CHOSEN. endpoint_recon --no-chrome: page HTTP 200 Drupal static HTML 17.7 KB, /jsonapi/node/article 404, sitemap.xml 200 with 36 urls and no WSC entry, no feed or XHR endpoint. Program page has no dated call; a cycle self config would produce no item. robots.txt only disallows /sites/README.txt.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

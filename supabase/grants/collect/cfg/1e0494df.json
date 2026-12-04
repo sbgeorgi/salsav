@@ -1,0 +1,33 @@
+{
+  "id": "1e0494df-92ea-47d0-ae70-1bcc4078918a",
+  "name": "California Department of Conservation (Division of Land Resource Protection)",
+  "program": "Multibenefit Land Repurposing Program (MLRP)",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://www.conservation.ca.gov/dlrp/grant-programs/Pages/Multibenefit-Land-Repurposing-Program.aspx",
+  "feed_url": "https://www.grants.ca.gov/grants/feed/",
+  "adapter_config": {
+    "auto_vet": false,
+    "filter": {
+      "fields": "title",
+      "any": [
+        "Land Repurposing",
+        "re:\\bMLRP\\b"
+      ]
+    },
+    "max_items": 10
+  },
+  "collect_note": "The California Grants Portal feed (the State Library's list of every state grant, newest 100) is read twice a day and only a title naming Land Repurposing or MLRP is kept, so a new MLRP round posted by the Department of Conservation shows up as a candidate. conservation.ca.gov itself timed out from the discovery PC (ERR_CONNECTION_TIMED_OUT), so the program page was not usable as a source; the portal posts the 2022 round as Closed and no current round is listed today. Rejected route: program page watch on conservation.ca.gov (unreachable here, untested).",
+  "zero_reason": {
+    "quote": "2022 Multibenefit Land Repurposing Program (MLRP) Program",
+    "url": "https://www.grants.ca.gov/?p=10349",
+    "note": "The portal page for the only MLRP listing (Portal ID 10349, title above) shows Status: Closed, application deadline 4/1/22, and the feed (100 newest grants, checked 2026-12-04) holds no Land Repurposing or MLRP title. The filter matches the title of that last known call ('2022 Multibenefit Land Repurposing Program (MLRP) Program' contains 'Land Repurposing' and 'MLRP'), so the next posted round will be collected."
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Checked 2026-12-04. conservation.ca.gov (program page, robots.txt, sitemap.xml): connection timed out from this PC with curl, fetch_text and headless Chrome; endpoint_recon verdict none. grants.ca.gov (WordPress): /wp-json/wp/v2/grants 404 rest_no_route; ?q= and ?s= search ignored or empty; /grants/feed/ is an RSS feed with 100 items (HTTP 200); robots.txt allows all. No feed or API exists on conservation.ca.gov that was reachable. Portal feed lists all agencies, so the title filter keeps auto_vet false.",
+  "edge_risk": "none",
+  "confidence": "low"
+}

@@ -24,10 +24,15 @@
         "Climate Smart",
         "Climate-Smart",
         "Regional Climate Data"
+      ],
+      "none": [
+        "NIDIS",
+        "National Integrated Drought",
+        "Coping with Drought"
       ]
     }
   },
-  "collect_note": "NOAA postings on Grants.gov are checked twice a day and kept only when the title names RISA, NIDIS, NIHHIS or Climate Smart. Nothing is open today, so none are shown. A new posting appears for review with its deadline.",
+  "collect_note": "NOAA postings on Grants.gov are checked twice a day and kept only when the title names RISA, NIDIS, NIHHIS or Climate Smart. Nothing is open today, so none are shown. A new posting appears for review with its deadline. NIDIS-titled calls are excluded here: the NIDIS Coping with Drought row (89730608) owns them (2026-12-04).",
   "expect": {
     "min_items": 0,
     "sample": []
