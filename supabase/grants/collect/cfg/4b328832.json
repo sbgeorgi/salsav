@@ -1,0 +1,39 @@
+{
+  "id": "4b328832-baba-4148-aeb1-67307556d727",
+  "name": "U.S. Department of Energy, Office of Clean Energy Demonstrations (now Office of Critical Minerals and Energy Innovation)",
+  "program": "Energy Improvements in Rural or Remote Areas (ERA)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.energy.gov/oced/era",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "DOE-01",
+    "keyword": "Energy Improvements in Rural or Remote Areas",
+    "oppStatuses": "forecasted|posted",
+    "rows": 50,
+    "also_page": true,
+    "auto_vet": true,
+    "filter": {
+      "fields": "title",
+      "any": [
+        "rural or remote"
+      ]
+    },
+    "max_items": 20
+  },
+  "collect_note": "Grants.gov is checked twice a day for DOE ERA notices (title contains 'rural or remote') once forecasted or posted. None is open today: the FY2025 release DE-FOA-0003428 closed 2025-08-28. The ERA program page is also fetched for text. Stronger routes tried: energy.gov jsonapi 404, no feed or sitemap entry.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "POST https://api.grants.gov/v1/api/search2 (HTTP 200) keyword 'Energy Improvements in Rural or Remote Areas', all statuses: ERA NOFOs DE-FOA-0002970, 0003045, 0003423 (NOI), 0003428 all archived; DE-FOA-0003428 'Energy Improvements in Rural or Remote Areas - Fiscal Year 2025 Release' archived close 08/28/2025. forecasted|posted: none. endpoint_recon of https://www.energy.gov/oced/era: drupal, jsonapi 404, sitemap no hit, no feed. Checked 2026-12-08.",
+  "edge_risk": "none",
+  "confidence": "medium",
+  "harness": {
+    "ok": true,
+    "count": 0,
+    "open": 0,
+    "checked": "2026-12-08"
+  },
+  "zero_reason": "No ERA notice is forecasted or posted on 2026-12-08: Grants.gov search2 lists DE-FOA-0003428 'Energy Improvements in Rural or Remote Areas - Fiscal Year 2025 Release' as archived 08/28/2025, and the program page https://www.energy.gov/oced/era still shows 'ERA Funding Opportunity Announcement DE-FOA-0003428, $400 Million, issued October 2024' as its newest announcement. Agency DOE-01 and filter 'rural or remote' tested: with all statuses they match DE-FOA-0003428 (the last call title)."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "313a3f7f-140c-458b-8aa8-ae6878adb3a6",
+  "name": "USDA NIFA",
+  "program": "Urban, Indoor, and Emerging Agriculture (UIE) Research, Education and Extension Initiative",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/programs/urban-indoor-emerging-agriculture-program-uie",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "USDA-NIFA",
+    "keyword": "Urban, Indoor, and Emerging Agriculture",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": { "fields": "title", "any": ["Urban, Indoor", "re:\\bUIE\\b"] },
+    "auto_vet": true,
+    "max_items": 10
+  },
+  "collect_note": "Reads Grants.gov twice a day for forecasted or posted USDA-NIFA opportunities whose title names Urban, Indoor (or UIE); nothing is open today because the FY2026 NOFO USDA-NIFA-OP-011777 closed 27 July 2026, so the next NOFO appears when posted. nifa.usda.gov resets plain edge requests, so Grants.gov is the official channel.",
+  "zero_reason": {
+    "quote": "Closing Date  Monday, July 27, 2026",
+    "url": "https://www.nifa.usda.gov/grants/funding-opportunities/urban-indoor-emerging-agriculture",
+    "note": "Grants.gov search2 oppNum USDA-NIFA-OP-011777 returns status archived, open 2026-06-12, close 2026-07-27, title 'Urban, Indoor, and other Emerging Agricultural Production Research, Education, and Extension...'; the filter 'Urban, Indoor' matches that title (also the 2022 round USDA-NIFA-OP-009221 'Urban, Indoor, and Emerging Agriculture'), tested with archived status."
+  },
+  "expect": { "min_items": 0, "sample": [] },
+  "evidence": "Channels tried 2026-12-08: Grants.gov search2 oppNum USDA-NIFA-OP-011777 HTTP 200 archived (closed 07/27/2026); agencies USDA-NIFA + keyword with forecasted|posted returns 5 other NIFA programs, none UIE; nifa.usda.gov program and NOFO pages are static Drupal HTML with no feed or JSON listing (jsonapi and sitemap probes timed out).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

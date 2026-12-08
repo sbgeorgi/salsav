@@ -1,0 +1,26 @@
+{
+  "id": "98871581-33cd-41b1-81ca-2730bcf68c0a",
+  "name": "Alliance for Tribal Clean Energy",
+  "program": "Indigenous Power and Light Fund for Energy Sovereignty (philanthropic pre-development fund for tribal solar)",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://www.indigenouspowerandlight.org/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": true,
+    "self": {
+      "title": "Indigenous Power and Light Fund application round",
+      "deadline_regex": "applications?\\s+(?:are\\s+)?due\\s+(?:by\\s+|on\\s+)?(?:[A-Za-z]+,\\s+)?([A-Z][a-z]+ \\d{1,2}, \\d{4})"
+    }
+  },
+  "collect_note": "Reads the Fund's one-page site (Squarespace, plain HTTP) twice a day for a dated application round; today it runs rolling, rapid-response grants and loans by introduction with no deadline, so no item is produced until a due date is posted. Stronger routes tried: no feed, JSON or call listing exists on indigenouspowerandlight.org (sitemap lists only /home and /port-heiden); the parent tribalcleanenergy.org WordPress feed and wp-json carry news, not fund calls.",
+  "zero_reason": {
+    "quote": "Projects that align with the Fund's priorities are invited to apply, and our underwriting and committee review processes are designed to move quickly.",
+    "url": "https://www.indigenouspowerandlight.org/",
+    "filter_test": "No dated call has ever been posted; deadline_regex tested on the sample phrase 'Applications are due January 15, 2027' (matches, date 2027-01-15) and does not match any page text today."
+  },
+  "expect": { "min_items": 0, "sample": [] },
+  "evidence": "Channels tried 2026-12-08: endpoint_recon --no-chrome (html_ok, no opportunity endpoint, no embedded JSON); sitemap.xml 2 urls (/home, /port-heiden); tribalcleanenergy.org /feed and /wp-json/wp/v2/posts return HTTP 200 but only news and event posts; no portal or Submittable link; intake is by email IPLF@tribalcleanenergy.org.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

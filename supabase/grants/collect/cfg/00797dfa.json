@@ -1,0 +1,33 @@
+{
+  "id": "00797dfa-dc1a-4ca8-aef5-48e5ddab15b1",
+  "name": "U.S. Department of State, Bureau of Near Eastern Affairs",
+  "program": "Middle East Regional Cooperation (MERC) Program",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.state.gov/middle-east-regional-cooperation-merc-program/",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Middle East Regional Cooperation",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Middle East Regional Cooperation",
+        "MERC"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": true,
+    "max_items": 10
+  },
+  "collect_note": "The next MERC round is read from Grants.gov (search2 keyword 'Middle East Regional Cooperation', titles filtered to MERC) twice a day; no round is open now, so the source returns zero calls until the next annual notice posts (rounds seen 2022, 2023, 2024 twice, 2026). Page watch was not needed; the state.gov program page only links the opportunity number.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "Grants.gov search2 oppNum DFOP0019227 shows oppStatus closed (closeDate 09/30/2026) and the state.gov program page lists only 'Opportunity Number DFOP0019227 (Posted: July 6, 2026)'. Filter words 'Middle East Regional Cooperation'/'MERC' tested against the last call title 'Middle East Regional Cooperation (MERC)' (Grants.gov 363070).",
+    "sample": []
+  },
+  "evidence": "2026-12-08 POST https://api.grants.gov/v1/api/search2 {oppNum:DFOP0019227, oppStatuses:'forecasted|posted|closed|archived'} -> 1 hit, closed, close 09/30/2026. {keyword:'Middle East Regional Cooperation', all statuses} -> MERC rounds NEAAC22MERC1001, NEAAC23MERC1001, NEAAC24MERC1001, NEAAC24MERC1002, DFOP0019227, all titled 'Middle East Regional Cooperation (MERC)'. fetchOpportunity 363070 gives awardFloor 100000, awardCeiling 2000000. Other channels: state.gov page is static text with no feed or call list; simpler.grants.gov/opportunity/363070 shows the same record.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "74ae27d4-d006-4c07-9b3c-d1bdcf380b62",
+  "name": "John D. and Catherine T. MacArthur Foundation",
+  "program": "Climate Solutions (Big Bet; tribal clean energy and energy sovereignty grants)",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://www.macfound.org/grantee/alliance-for-tribal-clean-energy-10116263/",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://searchg2.crownpeak.net/live-macfound-redesign-rt/select?q=%22open+call%22+OR+%22call+for+proposals%22+OR+%22request+for+proposals%22+OR+%22letters+of+inquiry%22&fq=custom_s_template:%22news+article+page%22&sort=custom_s_last_published+desc&wt=json&rows=100&fl=id,custom_t_title,custom_s_date,custom_s_url",
+    "method": "GET",
+    "items_path": "response.docs",
+    "map": {
+      "external_id": "custom_s_url",
+      "title": "custom_t_title",
+      "url": "custom_s_url",
+      "description": "custom_t_title"
+    },
+    "filter": {
+      "any": ["climate", "clean energy", "tribal", "native self-determination", "energy"],
+      "fields": "title"
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "MacArthur Climate Solutions is invitation-only (listed Not Accepting) and has no calls listing or feed; any open call is announced as a news article, which the site's own public search index (Crownpeak Solr JSON, the endpoint the Latest News page calls) lists. The crawler reads articles mentioning open calls, call or request for proposals or letters of inquiry, and keeps only titles about climate, clean energy, tribal or native self-determination work; the announcement date is not a deadline, so none is stored. Routes tried: no RSS/feed or wp-json (404), latest-news page is JavaScript-rendered, grant-guidelines pages state no dates.",
+  "zero_reason": {
+    "quote": "While we are not accepting unsolicited proposals at this time, we are always eager to hear new ideas and perspectives .",
+    "url": "https://www.macfound.org/programs/bigbets/climate-solutions/grant-guidelines",
+    "filter_test": "Channel tested 2026-12-08 with the filter removed: 10 call-word articles returned (e.g. 'Open Call for Capacity Building Projects at Chicago Media Organizations'), all dropped by the topic filter; a Solr query for climate AND (open call OR call for proposals) finds no climate or tribal call article (only 100&Change and documentary-film items), so there is no last known Climate Solutions call title to test"
+  },
+  "expect": { "min_items": 0, "sample": [] },
+  "evidence": "Checked 2026-12-08. API: none. Feed: /feed, /rss.xml 404. Site JSON: wp-json 404; https://searchg2.crownpeak.net/live-macfound-redesign-rt/select (public Solr JSON, no key, used by the Latest News page) works. Portal: none. HTML: latest-news listing is rendered client-side from that Solr index. Program pages have no deadlines.",
+  "edge_risk": "none",
+  "confidence": "low"
+}
