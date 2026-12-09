@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { euFt, getPath, grantsGov, jsonApi, money, plainText, samGov } from "../adapters/api.ts";
+import { euFt, getPath, grantsGov, ItemsPathError, jsonApi, money, plainText, RowCapError, samGov } from "../adapters/api.ts";
 import { looksLikeFeed, parseFeed } from "../adapters/feed.ts";
 import { BACKOFF_BASE_MS, BACKOFF_CAP_MS, fullJitter, parseRetryAfter } from "../backoff.ts";
 import { checkUrl, GuardError } from "../guard.ts";
@@ -327,6 +327,36 @@ test("json_api: items_path '$' reads a root array; open_date and award_max map; 
   assert.equal(o[0].url, "https://x.org/9");
   assert.equal(o[0].description, "One Two");
   assert.equal(jsonApi.parse({ items: [] }, s).length, 0);
+});
+
+test("json_api: items_path array concatenates each path's rows in order; no array on any path is no rows; one missing beside others is an ItemsPathError", () => {
+  const s = src({ adapter: "json_api", adapter_config: { url: "https://x.org/api", items_path: ["a.items", "b.items"], map: { external_id: "id", title: "name" } } });
+  const o = jsonApi.parse({ a: { items: [{ id: 1, name: "A" }] }, b: { items: [{ id: 2, name: "B" }] } }, s);
+  assert.deepEqual(o.map((x) => x.external_id), ["1", "2"]);
+  assert.equal(jsonApi.parse({ x: 1 }, s).length, 0);
+  assert.throws(() => jsonApi.parse({ a: { items: [{ id: 1, name: "A" }] } }, s), ItemsPathError);
+});
+
+test("json_api: more than 100 rows is a RowCapError on an items_path array and on a single path, never cut", () => {
+  const rows = (n: number, p: string) => Array.from({ length: n }, (_, i) => ({ id: `${p}${i}`, name: "N" }));
+  const s = src({ adapter: "json_api", adapter_config: { url: "https://x.org/api", items_path: ["a.items", "b.items"], map: { external_id: "id", title: "name" } } });
+  assert.throws(() => jsonApi.parse({ a: { items: rows(60, "a") }, b: { items: rows(41, "b") } }, s), RowCapError);
+  assert.equal(jsonApi.parse({ a: { items: rows(50, "a") }, b: { items: rows(50, "b") } }, s).length, 100);
+  const single = src({ adapter: "json_api", adapter_config: { url: "https://x.org/api", items_path: "props.calls", map: { external_id: "id", title: "name" } } });
+  assert.throws(() => jsonApi.parse({ props: { calls: rows(101, "e") } }, single), /101 rows exceed the 100 row cap/);
+});
+
+test("json_api: status_map maps trimmed, case-folded raw values; unmapped or absent stays open", () => {
+  const s = src({ adapter: "json_api", adapter_config: { url: "https://x.org/api", items_path: "$", map: { external_id: "id", title: "name", status: "rounds.0.Status" }, status_map: { Open: "open", " Draft ": "forecasted", CLOSED: "closed", archived: "archived" } } });
+  const json = [
+    { id: 1, name: "A", rounds: [{ Status: " open " }] },
+    { id: 2, name: "B", rounds: [{ Status: "draft" }] },
+    { id: 3, name: "C", rounds: [{ Status: "Closed" }] },
+    { id: 4, name: "D", rounds: [{ Status: "Archived" }] },
+    { id: 5, name: "E", rounds: [{ Status: "Pending" }] },
+    { id: 6, name: "F" },
+  ];
+  assert.deepEqual(jsonApi.parse(json, s).map((o) => o.status), ["open", "forecasted", "closed", "archived", "open", "open"]);
 });
 
 test("json_api: unmapped url key yields null, not '[object Object]'", () => {

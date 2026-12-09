@@ -1,6 +1,6 @@
 // RSS 2.0 and Atom -> opportunities.
 import * as cheerio from "cheerio";
-import { findDeadlines, loadHtml, parseDate } from "../extract.ts";
+import { assertShallow, findDeadlines, loadHtml, parseDate } from "../extract.ts";
 import type { Opportunity } from "../types.ts";
 
 export const MAX_FEED_ITEMS = 50;
@@ -12,6 +12,7 @@ export function looksLikeFeed(contentType: string | null, body: string): boolean
 const plain = (html: string) => loadHtml(html).text().replace(/\s+/g, " ").trim();
 
 export function parseFeed(xml: string, today: string): Opportunity[] {
+  assertShallow(xml);
   const $ = cheerio.load(xml, { xmlMode: true });
   const out: Opportunity[] = [];
   const text = (el: cheerio.Cheerio<any>, sel: string) => el.children(sel).first().text().trim();

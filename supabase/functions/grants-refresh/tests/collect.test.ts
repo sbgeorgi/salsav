@@ -705,6 +705,18 @@ test("list.detail redirects: http to https on the same hostname is followed; ano
   assert.equal(h.calls.filter((c) => c.includes("www.funder.example.org") || c.startsWith("GET http://funder.example.org/detail/down")).length, 0);
 });
 
+test("configError: items_path arrays and status_map are checked before any write", () => {
+  const api = src({ adapter: "json_api" });
+  assert.equal(configError({ items_path: ["a", "b"], status_map: { Open: "open" } }, api), null);
+  assert.match(String(configError({ items_path: [] }, api)), /items_path must be/);
+  assert.match(String(configError({ items_path: Array(11).fill("a") }, api)), /items_path must be/);
+  assert.match(String(configError({ status_map: ["open"] }, api)), /status_map must be an object/);
+  assert.match(String(configError({ status_map: { Open: "pending" } }, api)), /status_map\.Open must be/);
+  assert.match(String(configError({ status_map: { " open ": "open", OPEN: "closed" } }, api)), /two keys/);
+  assert.match(String(configError({ status_map: { "  ": "open" } }, api)), /must not be blank/);
+  assert.match(String(configError({ items_path: "a" }, src({ adapter: "html" }))), /json_api adapter only/);
+});
+
 test("configError: a deadline_regex without a capturing group is refused in all three places", () => {
   const s = src({ adapter: "html", url: PROGRAM });
   const bare = "\\d{1,2}\\s+de\\s+[a-z]+\\s+de\\s+\\d{4}";

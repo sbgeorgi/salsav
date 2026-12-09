@@ -176,7 +176,7 @@ export async function politeGet(d: HttpDeps, req: Req, maxRead = MAX_READ_BYTES)
       if (req.method === "POST" && r.status !== 307 && r.status !== 308) return { t: "error", message: `unexpected redirect on POST (${r.status})` };
       const next = new URL(loc, u);
       if (req.method === "POST" && next.origin !== origin0) return { t: "error", message: "cross-origin redirect on POST refused" };
-      if (req.sameHostOnly && !(next.hostname === u.hostname && (next.protocol === u.protocol || (u.protocol === "http:" && next.protocol === "https:")))) return { t: "error", message: "redirect to another host refused" };
+      if (req.sameHostOnly && !(next.host === u.host && (next.protocol === u.protocol || (u.protocol === "http:" && next.protocol === "https:")))) return { t: "error", message: "redirect to another host refused" };
       url = next.href;
       continue;
     }

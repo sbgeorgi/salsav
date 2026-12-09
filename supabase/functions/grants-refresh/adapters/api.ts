@@ -186,7 +186,21 @@ export const samGov: ApiAdapter = {
   },
 };
 
+export const JSON_STATUSES: readonly string[] = ["open", "forecasted", "closed", "archived"];
+
+/** More json_api rows than the 100-row cap: refused, never cut (a cut row would be archived unseen by the sweep). */
+export class RowCapError extends Error {}
+/** An items_path array where one path holds no array beside paths that do: refused, the missing path's calls would be archived unseen. */
+export class ItemsPathError extends Error {}
+
 export function getItems(json: unknown, itemsPath: unknown): unknown {
+  // an array of paths concatenates each path's rows in order; no path holding an array is no rows (undefined), but one missing beside others is refused
+  if (Array.isArray(itemsPath)) {
+    const got = itemsPath.map((p) => getItems(json, p));
+    const rows = got.filter(Array.isArray);
+    if (rows.length && rows.length < got.length) throw new ItemsPathError(`json_api: items_path ${JSON.stringify(itemsPath[got.findIndex((g) => !Array.isArray(g))])} holds no array while other paths do: refused, narrow items_path`);
+    return rows.length ? rows.flat(1) : undefined;
+  }
   return itemsPath === undefined || itemsPath === null || itemsPath === "" || itemsPath === "$" ? json : getPath(json, String(itemsPath));
 }
 
@@ -195,7 +209,7 @@ export const jsonApi: ApiAdapter = {
     const c = cfg(src);
     const method = String(c.method ?? "GET").toUpperCase() === "POST" ? "POST" : "GET";
     return {
-      url: String(c.url ?? src.url), method,
+      url: String(c.url ?? src.url), method, // trusted config host (NYSERDA's API differs): no sameFunderHost check; guard.ts still refuses private IPs
       headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
       body: method === "POST" && c.body !== undefined ? JSON.stringify(c.body) : undefined,
     };
@@ -209,7 +223,11 @@ export const jsonApi: ApiAdapter = {
     if (!Array.isArray(items)) return [];
     // a mapping key that is not configured reads nothing (getPath(x, undefined) would return the whole item)
     const at = (it: unknown, key: unknown) => (typeof key === "string" && key ? getPath(it, key) : undefined);
-    return items.slice(0, 100).map((it): Opportunity => ({
+    // status_map keys compare trimmed and case-folded; a value that maps to nothing (or no map.status) stays open, as before
+    const statuses = new Map(Object.entries(c.status_map ?? {}).map(([k, v]): [string, Opportunity["status"]] => [k.trim().toLowerCase(), v as Opportunity["status"]]));
+    const statusOf = (v: unknown): Opportunity["status"] => statuses.get(str(v)?.trim().toLowerCase() ?? "") ?? "open";
+    if (items.length > 100) throw new RowCapError(`json_api: ${items.length} rows exceed the 100 row cap: refused, narrow items_path`);
+    return items.map((it): Opportunity => ({
       external_id: str(at(it, map.external_id ?? "id")) ?? str(at(it, map.url)) ?? "",
       title: plainText(at(it, map.title ?? "title")) ?? "",
       url: str(at(it, map.url)),
@@ -218,7 +236,7 @@ export const jsonApi: ApiAdapter = {
       deadline: parseDate(str(at(it, map.deadline))) ?? (rx ? regexDeadline(plainText(at(it, map.description)) ?? "", rx, today, order, budget) : null),
       open_date: parseDate(str(at(it, map.open_date))),
       award_max_usd: money(at(it, map.award_max)),
-      status: "open",
+      status: statusOf(at(it, map.status)),
     })).filter((o) => o.external_id && o.title);
   },
 };

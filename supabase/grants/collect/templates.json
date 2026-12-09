@@ -1,0 +1,2895 @@
+{
+ "built_from": {
+  "configs": 277,
+  "verified": 186
+ },
+ "templates": [
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "amount": false,
+      "date_label": true,
+      "item": "div.views-row",
+      "link": "a",
+      "title": "a",
+      "url": "{origin}{path}"
+     },
+     "max_items": 20
+    }
+   },
+   "examples": [
+    {
+     "id": "0fe468ef-a0bd-4658-95c0-5f9cb0fa41ce"
+    }
+   ],
+   "family": "list-div-views-row",
+   "fingerprint": {
+    "platform": "drupal",
+    "tests": [
+     "Drupal\\.settings|drupal-settings-json|/sites/default/files/|views-row|views-field"
+    ]
+   },
+   "id": "drupal-calls-html-list-div-views-row",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/en/funding",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "drupal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "eu_ft",
+   "config": {
+    "adapter": "eu_ft",
+    "adapter_config": {
+     "auto_vet": false,
+     "query": "{query}"
+    }
+   },
+   "examples": [
+    {
+     "id": "801ece37-aef0-4116-8993-979074a16b67"
+    },
+    {
+     "id": "ad3bfbe8-defd-45f0-8393-0d24006267e8"
+    }
+   ],
+   "family": "sedia-topic",
+   "fingerprint": {
+    "platform": "eu_ft",
+    "tests": [
+     "europa\\.eu|funding-tenders"
+    ]
+   },
+   "id": "eu-ft-calls-eu-ft-sedia-topic",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "eu_ft",
+   "verified_count": 2
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "auto_vet": false,
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "3384a7eb-0d18-4a46-83a3-577702050847"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-grants-gov-search",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "item": "a.article-card",
+      "link": "a",
+      "title": ".article-title"
+     },
+     "max_items": 40
+    }
+   },
+   "examples": [
+    {
+     "id": "36399836-e588-45ad-9e4f-c40091abecce"
+    }
+   ],
+   "family": "list-a-article-card",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-a-article-card",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "date_label": true,
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 5
+      },
+      "item": "a[href*='call-funding']",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "d91ff6b5-9c51-4b6e-aeac-e794c4f8317a"
+    }
+   ],
+   "family": "list-a-href-call-funding",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-a-href-call-funding",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "amount": false,
+      "date": "span.text-gray",
+      "item": "a[href^=\"/news/\"]",
+      "title": "h3",
+      "url": "{origin}{path}"
+     },
+     "max_items": 10
+    }
+   },
+   "examples": [
+    {
+     "id": "9dc2223d-158a-4d84-b631-d8e2f80b2beb"
+    }
+   ],
+   "family": "list-a-href-news",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-a-href-news",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/news",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "item": "article",
+      "title": "h3",
+      "url": "{origin}{path}"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "3d460ce6-5401-4783-8eeb-54fa2f300867"
+    }
+   ],
+   "family": "list-article",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-article",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/en/calls-for-projects",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "date_label": true,
+      "item": "article",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "url": "{origin}{path}"
+     },
+     "max_items": 20
+    }
+   },
+   "examples": [
+    {
+     "id": "3426dcab-0933-43b1-9db5-80ad95f806c7"
+    }
+   ],
+   "family": "list-article",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-article-2",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/news/",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "item": "article.card4",
+      "link": "a[href]",
+      "title": "h4"
+     },
+     "max_items": 10
+    }
+   },
+   "examples": [
+    {
+     "id": "ebcb991b-3824-4141-b1d8-2e90467de374"
+    }
+   ],
+   "family": "list-article-card4",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-article-card4",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "item": "article.mi_blogList",
+      "link": "a.blogMoreLink",
+      "title": "h3.bn",
+      "url": "{origin}{path}"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "b280a1b5-ae4e-43e2-aca4-ece5d0159037"
+    }
+   ],
+   "family": "list-article-mi-bloglist",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-article-mi-bloglist",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/news",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "date": ".close-date time",
+      "item": "article.node--type-call-for-proposal",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "span.title-lines-4"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "c454ea34-3a25-4850-a20f-fa9d184430bc"
+    }
+   ],
+   "family": "list-article-node-type-call-for-proposal",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-article-node-type-call-for-proposal",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "date_label": true,
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 5
+      },
+      "item": "article.single-grid",
+      "link": "a[href]",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "h3",
+      "url": "{origin}{path}"
+     },
+     "max_items": 10
+    }
+   },
+   "examples": [
+    {
+     "id": "5dfae4ae-463c-45c9-af86-0cfafcc9adbc"
+    }
+   ],
+   "family": "list-article-single-grid",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-article-single-grid",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/news/",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 5
+      },
+      "item": ".dce-post-item",
+      "link": ".elementor-heading-title a",
+      "title": ".elementor-heading-title a"
+     },
+     "max_items": 20
+    }
+   },
+   "examples": [
+    {
+     "id": "138c5dee-d5ce-4898-bd8e-52f5bfb6e47a"
+    }
+   ],
+   "family": "list-dce-post-item",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-dce-post-item",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "item": "div.card",
+      "link": "h3.card__title a",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "h3.card__title",
+      "url": "{origin}{path}"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "b237784b-5f17-4478-8e14-f2980bd441b3"
+    }
+   ],
+   "family": "list-div-card",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-div-card",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/en/calls",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "detail": {
+       "max": 2
+      },
+      "item": "div.esg-entry-cover"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "b7146144-505b-4cc1-b4c0-a9d19153aff8"
+    }
+   ],
+   "family": "list-div-esg-entry-cover",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-div-esg-entry-cover",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "amount": false,
+      "date_label": true,
+      "item": "div.fascia-link",
+      "link": "a[href]",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "h2"
+     },
+     "max_items": 10
+    }
+   },
+   "examples": [
+    {
+     "id": "70ccbae8-693a-41f5-aecb-5d6a87247a1d"
+    }
+   ],
+   "family": "list-div-fascia-link",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-div-fascia-link",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "date_label": true,
+      "item": "div.open-opps__cards:first-of-type div.open-opps__card",
+      "link": "a[href]",
+      "title": "h3"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "040f3e88-45cd-450c-bdfe-cc2e37921c2d"
+    }
+   ],
+   "family": "list-div-open-opps-cards-first-of-type-div-open-opps-card",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-div-open-opps-cards-first-of-type-div-open-opps-card",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "amount": false,
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "item": "h3.geba-res__title",
+      "link": "a",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "a"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "c7adf093-ce2d-4e2c-a2bc-297dac569e8e"
+    }
+   ],
+   "family": "list-h3-geba-res-title",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-h3-geba-res-title",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 2
+      },
+      "item": ".initiative-item",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "705c43ac-31fa-41db-8447-78785d722ce2"
+    }
+   ],
+   "family": "list-initiative-item",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-initiative-item",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "date_label": true,
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 5
+      },
+      "item": "li.gem-c-document-list__item",
+      "link": "a",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "a"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "31603efb-6bbc-4314-9711-3d6d7cf5ad1a"
+    }
+   ],
+   "family": "list-li-gem-c-document-list-item",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-li-gem-c-document-list-item",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "date": "h4.grant-deadline",
+      "item": "li.listing",
+      "link": "a.learn",
+      "title": "h3"
+     },
+     "max_items": 40
+    }
+   },
+   "examples": [
+    {
+     "id": "66282c14-64fd-4d61-beac-392c6bdf6db1"
+    }
+   ],
+   "family": "list-li-listing",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-li-listing",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "date": ".search-result--article__meta",
+      "item": "li.search-result--article__item",
+      "link": "a.search-result--article__link",
+      "title": ".search-result--article__title",
+      "url": "{origin}{path}"
+     },
+     "max_items": 20
+    }
+   },
+   "examples": [
+    {
+     "id": "b6fda0d5-1a63-4c0d-81f3-daa1b46d35b5"
+    }
+   ],
+   "family": "list-li-search-result-article-item",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-li-search-result-article-item",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/news",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "item": "main li",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "url": "{origin}{path}"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "45048de9-11f8-4045-abec-f98afc40d4e1"
+    }
+   ],
+   "family": "list-main-li",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-main-li",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/calls",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "date": "td:nth-child(5)",
+      "item": "#opportunities-list tbody tr",
+      "link": "a.opp-view-link",
+      "title": "td:nth-child(2)"
+     },
+     "max_items": 15
+    }
+   },
+   "examples": [
+    {
+     "id": "bebc284e-585c-488d-aaa0-72bf3cc9bff8"
+    }
+   ],
+   "family": "list-opportunities-list-tbody-tr",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-html-list-opportunities-list-tbody-tr",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "rss",
+   "config": {
+    "adapter": "rss",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     }
+    },
+    "feed_url": "{origin}{path}"
+   },
+   "examples": [
+    {
+     "id": "8aaa137a-5a13-4713-bb4e-151d4ea359c0"
+    },
+    {
+     "id": "8d873831-3736-4978-b6ca-2b53d9ddec1b"
+    },
+    {
+     "id": "a75adc6c-51d2-4d90-9c68-c1b37c2a0852"
+    },
+    {
+     "id": "d9a6270d-652f-4c59-8d45-660d332e2fe2"
+    },
+    {
+     "id": "dfa0dd9c-2ddf-4317-b98a-b9b148a9bda3"
+    }
+   ],
+   "family": "feed",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-calls-rss-feed",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": "feed_url",
+   "paths": [
+    "/rss.xml",
+    "/feed/",
+    "/news/feed/",
+    "/rss/"
+   ],
+   "platform": "generic",
+   "verified_count": 5
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "assume_next_year": true,
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "a37e2290-e9b6-47da-b15b-9f7670d8dece"
+    }
+   ],
+   "family": "applications-close",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-cycle-html-applications-close",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "822f12b1-dedd-4c1f-9d60-d1e21abbd7b1"
+    },
+    {
+     "id": "ea20c9bf-b9b4-4279-acba-42b3214d4993"
+    }
+   ],
+   "family": "applications-close",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-cycle-html-applications-close-2",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 2
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "assume_next_year": true,
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "2aa89020-1edc-4ddc-bec9-e9ef304305cb"
+    },
+    {
+     "id": "739f277d-3368-4df8-9f9d-68e1d5cb7ec2"
+    }
+   ],
+   "family": "deadline-label",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-cycle-html-deadline-label",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 2
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "0cd8bf6f-65d0-4afb-86ed-b09a92c3a1c5"
+    },
+    {
+     "id": "10066d73-9138-4547-9c49-4985feb195a4"
+    },
+    {
+     "id": "15594c63-828d-4a9a-ba53-04a2ce03051d"
+    },
+    {
+     "id": "2537c331-248b-4317-8cdb-76bde3745829"
+    },
+    {
+     "id": "38f93828-3ca6-4550-8a2f-3333503ef8a1"
+    }
+   ],
+   "family": "deadline-label",
+   "fingerprint": {
+    "platform": "generic",
+    "tests": []
+   },
+   "id": "generic-cycle-html-deadline-label-2",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "generic",
+   "verified_count": 17
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "detail": {
+       "max": 3
+      },
+      "item": "div.inline-block.middle.submit-column"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "49903453-04a4-4420-bf99-6788756ed898"
+    }
+   ],
+   "family": "list-div-inline-block-middle-submit-column",
+   "fingerprint": {
+    "platform": "submittable",
+    "tests": [
+     "submittable\\.com"
+    ]
+   },
+   "id": "submittable-calls-html-list-div-inline-block-middle-submit-column",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "submittable",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "detail": 3,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "oppStatuses": "forecasted|posted",
+     "rows": 100
+    }
+   },
+   "examples": [
+    {
+     "id": "71f406cd-bb0a-44c5-911e-1a45991c163c"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "bce02341-f849-49b1-b9ed-d1b118661f85"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-10",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "max_items": 25,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "b283657c-f4e4-4fef-b3ed-39f180334630"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-11",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "detail": true,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "503e56b4-6c13-4c14-aba0-26d3e2bc8e41"
+    },
+    {
+     "id": "51e95f02-7aed-475e-beb4-5cbf28ba0970"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-12",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 2
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "detail": true,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 50
+    }
+   },
+   "examples": [
+    {
+     "id": "ce6eca56-ad8f-46d6-83ef-1fa6dea18ddb"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-13",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "313a3f7f-140c-458b-8aa8-ae6878adb3a6"
+    },
+    {
+     "id": "3ffa8ec6-3b6d-4f99-9c78-6196e76efbc3"
+    },
+    {
+     "id": "67a19714-1721-4850-951a-9b0e8c5166d0"
+    },
+    {
+     "id": "8979ef4a-8baa-408d-9f9b-d9a42fe87053"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-14",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 4
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 20,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "908c4f15-73b6-479b-936d-d31e0e7b8bd8"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-15",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "0d2a2781-b76f-4729-81c0-0849e026d955"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-16",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 50
+    }
+   },
+   "examples": [
+    {
+     "id": "e0c23608-f4ff-4dcc-a94e-08fd0c411451"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-17",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "oppStatuses": "forecasted|posted",
+     "rows": 50
+    }
+   },
+   "examples": [
+    {
+     "id": "f3de2256-00ff-4273-9cf0-e495f3e655b7"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-18",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 100
+    }
+   },
+   "examples": [
+    {
+     "id": "db669dcf-e662-4beb-8852-20567f6928de"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-19",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "detail": true,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "2aff4f51-c516-4c1e-9c23-14394ba814ff"
+    },
+    {
+     "id": "7a87316b-f225-407d-8dc9-2bcee7c3dc3e"
+    },
+    {
+     "id": "89445c6a-d4c9-403f-a507-8aab4bf9abe5"
+    },
+    {
+     "id": "9085e699-5c80-4f4e-83db-20587445fdc6"
+    },
+    {
+     "id": "ba8f6d46-1638-4712-9a98-cb62a978dcce"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-2",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 5
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "oppStatuses": "forecasted|posted",
+     "rows": 50
+    }
+   },
+   "examples": [
+    {
+     "id": "9110afb8-9476-40c3-be2e-f6c929675a23"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-20",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "auto_vet": false,
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "466fc039-ab72-4820-8805-df4dddf255f0"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-21",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "auto_vet": false,
+     "detail": true,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "00797dfa-dc1a-4ca8-aef5-48e5ddab15b1"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-22",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 20,
+     "oppStatuses": "forecasted|posted",
+     "rows": 100
+    }
+   },
+   "examples": [
+    {
+     "id": "6df99f2d-1d7e-4359-98d7-d29ec2920575"
+    },
+    {
+     "id": "89730608-0071-48cb-91d1-eb43f43adc36"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-23",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 2
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 100
+    }
+   },
+   "examples": [
+    {
+     "id": "773f2175-0bb0-45f9-97e8-8f4a5e53957e"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-24",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "detail": true,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "b818abe6-897e-4c5c-b902-382c32a77c3a"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-3",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "detail": true,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "max_items": 25,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "00c5697a-eb43-4349-a81b-d0f8bb9ad2d2"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-4",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 10,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "6c007abb-48c8-4c85-a77a-f35112f2a374"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-5",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 20,
+     "oppStatuses": "forecasted|posted",
+     "rows": 50
+    }
+   },
+   "examples": [
+    {
+     "id": "4b328832-baba-4148-aeb1-67307556d727"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-6",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "ef17d408-721f-4c71-906a-6dd21a11befb"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-7",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "max_items": 40,
+     "oppStatuses": "forecasted|posted",
+     "rows": 50
+    }
+   },
+   "examples": [
+    {
+     "id": "13efc86c-abfa-404f-99f7-51414e6cdf8e"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-8",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "grants_gov",
+   "config": {
+    "adapter": "grants_gov",
+    "adapter_config": {
+     "agencies": "{agency}",
+     "also_page": true,
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "keyword": "{keyword}",
+     "oppStatuses": "forecasted|posted",
+     "rows": 25
+    }
+   },
+   "examples": [
+    {
+     "id": "ad51c9f2-ffa9-477c-88d9-43cb88b59e8c"
+    }
+   ],
+   "family": "search",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-grants-gov-search-9",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "amount": false,
+      "date_label": true,
+      "item": "div.block-title--open-funding-opportunities li, div.block-title--upcoming-funding-opportunities li",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)"
+     },
+     "max_items": 20
+    }
+   },
+   "examples": [
+    {
+     "id": "1b6624d8-131c-46d6-b46f-7d48c1598cd1"
+    }
+   ],
+   "family": "list-div-block-title-open-funding-opportunities-li-div-block-titl",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-html-list-div-block-title-open-funding-opportunities-li-div-blo",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "amount": false,
+      "date_label": true,
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 3
+      },
+      "item": "div.views-row",
+      "link": "h2 a",
+      "title": "h2 a",
+      "url": "{origin}{path}"
+     },
+     "max_items": 10
+    }
+   },
+   "examples": [
+    {
+     "id": "9bbc9761-fbe0-426d-b70a-e86a52d4cce6"
+    }
+   ],
+   "family": "list-div-views-row",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-html-list-div-views-row",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/news",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 1
+      },
+      "item": "section.paragraph--type-call-to-action",
+      "link": "a.btn",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "title": "h2"
+     },
+     "max_items": 5
+    }
+   },
+   "examples": [
+    {
+     "id": "bfcb6aec-8da6-4dc8-ad5b-1300ff18bdcd"
+    }
+   ],
+   "family": "list-section-paragraph-type-call-to-action",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-html-list-section-paragraph-type-call-to-action",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "rss",
+   "config": {
+    "adapter": "rss",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     }
+    },
+    "feed_url": "{origin}{path}"
+   },
+   "examples": [
+    {
+     "id": "0d2d0a5f-2836-4183-933c-c9386a076849"
+    },
+    {
+     "id": "1e0494df-92ea-47d0-ae70-1bcc4078918a"
+    },
+    {
+     "id": "2d006879-cd1e-4ce4-a35d-93c49585211e"
+    },
+    {
+     "id": "5e3def72-24db-4ddb-9ee1-ea3679a34336"
+    },
+    {
+     "id": "9efb51db-04cf-4df9-8009-3622bb01266f"
+    }
+   ],
+   "family": "feed",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-calls-rss-feed",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": "feed_url",
+   "paths": [
+    "/feed/",
+    "/grants/feed/",
+    "/news/feed/",
+    "/rss/"
+   ],
+   "platform": "us_federal",
+   "verified_count": 8
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "d753310c-6019-4ef0-8861-43c70232380f"
+    }
+   ],
+   "family": "applications-close",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-cycle-html-applications-close",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "assume_next_year": true,
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "56f06ceb-5ba8-4836-8d8c-83e93e35bb0a"
+    }
+   ],
+   "family": "deadline-label",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-cycle-html-deadline-label",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "self": {
+      "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "49c38811-c8ff-43e3-b4a2-b3dee2a099f0"
+    },
+    {
+     "id": "c1b5ef29-3685-4b1b-815f-d4dc9fe078af"
+    },
+    {
+     "id": "c4a9cb9b-5555-4c5c-8cba-23e8a8da11a4"
+    }
+   ],
+   "family": "deadline-label",
+   "fingerprint": {
+    "platform": "us_federal",
+    "tests": [
+     "^https?://[^/]*\\.gov(/|$)"
+    ]
+   },
+   "id": "us-federal-cycle-html-deadline-label-2",
+   "instantiable": true,
+   "kind": "cycle",
+   "path_slot": null,
+   "paths": [],
+   "platform": "us_federal",
+   "verified_count": 3
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "date_label": true,
+      "item": "div.jet-listing-grid__item",
+      "link": "a[href]",
+      "title": "h2, h3, h4",
+      "url": "{origin}{path}"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "175558a2-b659-47e3-bc81-f869961ec31f"
+    },
+    {
+     "id": "aae3bb51-8200-4d3a-b41b-a748d5fd9bf4"
+    }
+   ],
+   "family": "list-div-jet-listing-grid-item",
+   "fingerprint": {
+    "platform": "wordpress",
+    "tests": [
+     "wp-content/|wp-includes/|wp-json|jet-listing|jet-engine|/feed/?(?=[\\\"'\\s,]|$)"
+    ]
+   },
+   "id": "wordpress-calls-html-list-div-jet-listing-grid-item",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/funding-opportunities/",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/apply/"
+   ],
+   "platform": "wordpress",
+   "verified_count": 2
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     },
+     "list": {
+      "closed": "\\b(closed|no longer accepting)\\b",
+      "detail": {
+       "deadline_regex": "(?:deadline|due|closing|closes)[^<\\n.]{0,40}?((?:[A-Z][a-z]+\\.? \\d{1,2}(?:st|nd|rd|th)?,? 20\\d{2}|\\d{1,2} [A-Z][a-z]+ 20\\d{2}))",
+       "max": 1
+      },
+      "item": "div.jet-listing-grid__item",
+      "url": "{origin}{path}"
+     },
+     "max_items": 40
+    }
+   },
+   "examples": [
+    {
+     "id": "cad6a9e4-6e2a-4e3a-872c-4d1c1d9a66f8"
+    }
+   ],
+   "family": "list-div-jet-listing-grid-item",
+   "fingerprint": {
+    "platform": "wordpress",
+    "tests": [
+     "wp-content/|wp-includes/|wp-json|jet-listing|jet-engine|/feed/?(?=[\\\"'\\s,]|$)"
+    ]
+   },
+   "id": "wordpress-calls-html-list-div-jet-listing-grid-item-2",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/funding-opportunities/",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/apply/"
+   ],
+   "platform": "wordpress",
+   "verified_count": 1
+  },
+  {
+   "adapter": "html",
+   "config": {
+    "adapter": "html",
+    "adapter_config": {
+     "auto_vet": false,
+     "list": {
+      "item": ".wysiwyg-content li",
+      "match": "\\b(grant|call|rfp|rfa|solicitation|prize|challenge|fellowship|funding|opportunit|apply)",
+      "url": "{origin}{path}"
+     }
+    }
+   },
+   "examples": [
+    {
+     "id": "bcf68cdc-552d-4385-8529-a9b733f43714"
+    }
+   ],
+   "family": "list-wysiwyg-content-li",
+   "fingerprint": {
+    "platform": "wordpress",
+    "tests": [
+     "wp-content/|wp-includes/|wp-json|jet-listing|jet-engine|/feed/?(?=[\\\"'\\s,]|$)"
+    ]
+   },
+   "id": "wordpress-calls-html-list-wysiwyg-content-li",
+   "instantiable": true,
+   "kind": "calls",
+   "path_slot": "adapter_config.list.url",
+   "paths": [
+    "/funding/opportunities/",
+    "/grants/",
+    "/funding/",
+    "/grant-opportunities/",
+    "/calls-for-proposals/",
+    "/funding-opportunities/",
+    "/apply/"
+   ],
+   "platform": "wordpress",
+   "verified_count": 1
+  },
+  {
+   "adapter": "rss",
+   "config": {
+    "adapter": "rss",
+    "adapter_config": {
+     "auto_vet": false,
+     "filter": {
+      "any": [
+       "call for",
+       "request for proposal",
+       "request for applications",
+       "rfp",
+       "applications open",
+       "open call",
+       "funding round",
+       "grant",
+       "fellowship",
+       "prize"
+      ],
+      "fields": "title"
+     }
+    },
+    "feed_url": "{origin}{path}"
+   },
+   "examples": [
+    {
+     "id": "0068d0a6-bf2b-4086-80e2-575ba51d9b4a"
+    },
+    {
+     "id": "1135c5ca-a4d2-49ba-9772-188a3339a306"
+    },
+    {
+     "id": "269f191f-63d5-4f67-bdc5-b9073b5d20a2"
+    },
+    {
+     "id": "3890b2e3-7d19-4833-8771-431d3903a013"
+    },
+    {
+     "id": "3f50eab5-8727-4c92-b052-4d9b291f0971"
+    }
+   ],
+   "family": "feed",
+   "fingerprint": {
+    "platform": "wordpress",
+    "tests": [
+     "wp-content/|wp-includes/|wp-json|jet-listing|jet-engine|/feed/?(?=[\\\"'\\s,]|$)"
+    ]
+   },
+   "id": "wordpress-calls-rss-feed",
+   "instantiable": false,
+   "kind": "calls",
+   "path_slot": "feed_url",
+   "paths": [
+    "/feed",
+    "/feed/",
+    "/news/feed/",
+    "/rss/"
+   ],
+   "platform": "wordpress",
+   "verified_count": 13
+  }
+ ]
+}

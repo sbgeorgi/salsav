@@ -1,0 +1,819 @@
+{
+  "_about": "Production-verified collection (grants.funders.collect_verified_at), snapshot 2026-12-09 from both Supabase projects. Refreshed by the main session after verifying; read by endpoint_recon --rebuild-templates.",
+  "offsetmap": {
+    "0068d0a6-bf2b-4086-80e2-575ba51d9b4a": {
+      "adapter": "rss",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "10066d73-9138-4547-9c49-4985feb195a4": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:02:46Z"
+    },
+    "2537c331-248b-4317-8cdb-76bde3745829": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:21Z"
+    },
+    "26ee6eb6-18d7-4d93-a247-80e7188ad8bd": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:21Z"
+    },
+    "308fe4e3-c6be-4137-a19e-555183c989e8": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:05:10Z"
+    },
+    "31603efb-6bbc-4314-9711-3d6d7cf5ad1a": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:21Z"
+    },
+    "3384a7eb-0d18-4a46-83a3-577702050847": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-08T14:02:18Z"
+    },
+    "3426dcab-0933-43b1-9db5-80ad95f806c7": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:02:18Z"
+    },
+    "3818335d-7907-454c-bf3c-4fb7aa45759a": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    },
+    "3b669963-6562-41a7-82ef-c71bd23391fe": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:03:12Z"
+    },
+    "3bd30fb1-4de2-43aa-a8eb-e651a2581336": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:02:18Z"
+    },
+    "3eefaaf9-caa9-4275-9c55-65fdbc7d2c9f": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T18:02:22Z"
+    },
+    "45048de9-11f8-4045-abec-f98afc40d4e1": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:02:18Z"
+    },
+    "4968a8fb-16c3-442a-b6df-1479d65a1e2b": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:18:15Z"
+    },
+    "49903453-04a4-4420-bf99-6788756ed898": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T18:02:22Z"
+    },
+    "4bc4f680-c249-4099-b663-fe271aa792cf": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "4c7bb2c0-3e5a-4f89-bb59-ffd160d8b7b9": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:59:48Z"
+    },
+    "54e69b62-ba09-455f-8256-832ad7e10bc3": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    },
+    "5e3def72-24db-4ddb-9ee1-ea3679a34336": {
+      "adapter": "rss",
+      "verified_at": "2026-12-08T14:02:46Z"
+    },
+    "699dac82-89ed-4658-b101-af0e8e4aa590": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:03:12Z"
+    },
+    "705c43ac-31fa-41db-8447-78785d722ce2": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "72037bc1-c7b9-4806-b695-0e030fa96fc5": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    },
+    "739f277d-3368-4df8-9f9d-68e1d5cb7ec2": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T18:02:22Z"
+    },
+    "98c3714b-257b-4e8b-a0c6-597c3d8d547a": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    },
+    "9efb51db-04cf-4df9-8009-3622bb01266f": {
+      "adapter": "rss",
+      "verified_at": "2026-12-09T18:02:22Z"
+    },
+    "a37e2290-e9b6-47da-b15b-9f7670d8dece": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    },
+    "a802c035-8490-4321-ace9-c1f7268515b1": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:21Z"
+    },
+    "ada3d8e9-2978-4c56-bdcc-3d061450a8f6": {
+      "adapter": "rss",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "b02c8ae3-003d-40e8-85df-d7924cdd2af1": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:59:48Z"
+    },
+    "b7146144-505b-4cc1-b4c0-a9d19153aff8": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T18:03:37Z"
+    },
+    "b8f89846-6b4c-48d3-914b-912693a9a590": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:18:15Z"
+    },
+    "c454ea34-3a25-4850-a20f-fa9d184430bc": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "c4a9cb9b-5555-4c5c-8cba-23e8a8da11a4": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:42Z"
+    },
+    "c746bf16-960d-4c03-bf43-73a5ea8d1e96": {
+      "adapter": "rss",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "c7fb9971-f087-4002-b0e0-a0cc0089c0aa": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T14:02:46Z"
+    },
+    "cc8d5a31-5a35-4761-a142-186b89706bd4": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "d1bfb908-b9d3-4636-bb8a-2d1fa1a303d2": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:59:48Z"
+    },
+    "d377f6c3-d3cc-482a-b6b1-278fcc01a739": {
+      "adapter": "json_api",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "e01f7f95-db9d-439b-a4ec-440f0007ce10": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:59:48Z"
+    },
+    "ea20c9bf-b9b4-4279-acba-42b3214d4993": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    },
+    "ecf6274b-690c-4b63-97b4-07a77b068d7e": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:18:15Z"
+    },
+    "fa0b9f88-bab7-46b2-aff5-e677491196ad": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:17:58Z"
+    },
+    "fcd6444b-35f1-43b6-96cc-f5e892baa2e3": {
+      "adapter": "html",
+      "verified_at": "2026-12-09T17:58:12Z"
+    }
+  },
+  "salsav": {
+    "002801a7-0e64-4f21-b0ce-b6581f2b4d74": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "00797dfa-dc1a-4ca8-aef5-48e5ddab15b1": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-08T13:19:29.12099+00:00"
+    },
+    "00c5697a-eb43-4349-a81b-d0f8bb9ad2d2": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-20T21:23:04.188415+00:00"
+    },
+    "029fc6a2-efd3-46aa-9277-db9a1ab87a53": {
+      "adapter": "html",
+      "verified_at": "2026-11-13T14:02:33.264098+00:00"
+    },
+    "040f3e88-45cd-450c-bdfe-cc2e37921c2d": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:58:44.24671+00:00"
+    },
+    "061b878e-a17f-4471-8836-616dcfcbdd44": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:41:07.174378+00:00"
+    },
+    "06541010-bb16-487a-b3b5-5a9dfcd1ba1d": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T05:42:39.332438+00:00"
+    },
+    "06bb79fe-6683-463d-9e9f-e675cd1c01ba": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:36.61982+00:00"
+    },
+    "077388b0-b608-4181-ab56-6b52da42bd94": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:36.61982+00:00"
+    },
+    "0cd8bf6f-65d0-4afb-86ed-b09a92c3a1c5": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:39:25.993988+00:00"
+    },
+    "0d2a2781-b76f-4729-81c0-0849e026d955": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:39.332438+00:00"
+    },
+    "0d2d0a5f-2836-4183-933c-c9386a076849": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T13:58:53.036714+00:00"
+    },
+    "0fe468ef-a0bd-4658-95c0-5f9cb0fa41ce": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:02:02.242654+00:00"
+    },
+    "1135c5ca-a4d2-49ba-9772-188a3339a306": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T14:14:11.35703+00:00"
+    },
+    "132edf10-aee2-4910-9115-435c46e893b9": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:46:49.441678+00:00"
+    },
+    "138c5dee-d5ce-4898-bd8e-52f5bfb6e47a": {
+      "adapter": "html",
+      "verified_at": "2026-12-01T14:05:48.078702+00:00"
+    },
+    "13efc86c-abfa-404f-99f7-51414e6cdf8e": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:39.332438+00:00"
+    },
+    "15594c63-828d-4a9a-ba53-04a2ce03051d": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:36:36.499192+00:00"
+    },
+    "175558a2-b659-47e3-bc81-f869961ec31f": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:36:36.499192+00:00"
+    },
+    "17a16c90-cfd5-4007-97fc-c5e7e2a719a6": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T14:14:31.617267+00:00"
+    },
+    "17e81cff-aa7e-418c-80ef-cd6559d989e6": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:03:21.434207+00:00"
+    },
+    "1b6624d8-131c-46d6-b46f-7d48c1598cd1": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:03:57.00841+00:00"
+    },
+    "1e0494df-92ea-47d0-ae70-1bcc4078918a": {
+      "adapter": "rss",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "24f15adc-39a3-4943-8cb4-4b4093fdebbb": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:46:49.441678+00:00"
+    },
+    "269f191f-63d5-4f67-bdc5-b9073b5d20a2": {
+      "adapter": "rss",
+      "verified_at": "2026-11-17T16:47:40.771885+00:00"
+    },
+    "278cceed-3e84-4e46-9d12-5ca212b1e739": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-13T14:02:33.264098+00:00"
+    },
+    "27cd8a3f-85e1-41d0-bb8a-a52561922167": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:37:45.368467+00:00"
+    },
+    "2aa89020-1edc-4ddc-bec9-e9ef304305cb": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T21:22:20.1349+00:00"
+    },
+    "2aff4f51-c516-4c1e-9c23-14394ba814ff": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-08T13:19:29.12099+00:00"
+    },
+    "2d006879-cd1e-4ce4-a35d-93c49585211e": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T05:42:39.893849+00:00"
+    },
+    "309fa522-ce06-422d-a1cd-133e43f2f464": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:58:44.24671+00:00"
+    },
+    "313a3f7f-140c-458b-8aa8-ae6878adb3a6": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-08T13:19:29.12099+00:00"
+    },
+    "36399836-e588-45ad-9e4f-c40091abecce": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:46:49.441678+00:00"
+    },
+    "3890b2e3-7d19-4833-8771-431d3903a013": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T14:04:49.910884+00:00"
+    },
+    "38f93828-3ca6-4550-8a2f-3333503ef8a1": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:39:06.621802+00:00"
+    },
+    "3d460ce6-5401-4783-8eeb-54fa2f300867": {
+      "adapter": "html",
+      "verified_at": "2026-11-13T14:02:33.264098+00:00"
+    },
+    "3f50eab5-8727-4c92-b052-4d9b291f0971": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T14:14:11.35703+00:00"
+    },
+    "3ffa8ec6-3b6d-4f99-9c78-6196e76efbc3": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:03:06.64431+00:00"
+    },
+    "40cf6ba7-069c-4d12-b4b3-a2853f0e2526": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:14:31.617267+00:00"
+    },
+    "40f3ffa8-2170-4c52-90be-faa69f53f44e": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:46:49.441678+00:00"
+    },
+    "432314cf-89c8-408e-bb5e-064c7b9e1015": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:41:45.678672+00:00"
+    },
+    "4417a7e2-926d-4228-a314-befe5f67e80d": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T16:23:17.887284+00:00"
+    },
+    "466fc039-ab72-4820-8805-df4dddf255f0": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T13:40:25.808617+00:00"
+    },
+    "49c38811-c8ff-43e3-b4a2-b3dee2a099f0": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T14:01:57.200479+00:00"
+    },
+    "4a1ec054-5916-4bc1-94a7-a1926820c295": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:59.532304+00:00"
+    },
+    "4b328832-baba-4148-aeb1-67307556d727": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-08T13:19:29.12099+00:00"
+    },
+    "4e369212-bc88-481d-9d98-ab13e7e93085": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T13:42:12.992692+00:00"
+    },
+    "503e56b4-6c13-4c14-aba0-26d3e2bc8e41": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-08T13:19:29.12099+00:00"
+    },
+    "5187626d-6392-4636-a168-f14cacd3d836": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:05:02.073162+00:00"
+    },
+    "51e95f02-7aed-475e-beb4-5cbf28ba0970": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T13:41:07.174378+00:00"
+    },
+    "5445aed5-15af-443b-988f-34808407c4f5": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T14:01:57.200479+00:00"
+    },
+    "56f06ceb-5ba8-4836-8d8c-83e93e35bb0a": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T15:03:05.406265+00:00"
+    },
+    "57c68b7d-f6c5-41ad-bf95-80496e30d550": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:36:36.499192+00:00"
+    },
+    "58ef1d47-6a95-423d-94bb-e9fe6daabd05": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T05:42:39.893849+00:00"
+    },
+    "5c3bddc1-113a-4664-a108-5cb48a317e0c": {
+      "adapter": "html",
+      "verified_at": "2026-11-16T15:45:03.289459+00:00"
+    },
+    "5dfae4ae-463c-45c9-af86-0cfafcc9adbc": {
+      "adapter": "html",
+      "verified_at": "2026-11-13T14:02:33.264098+00:00"
+    },
+    "5e7b14bf-8476-4d26-9b12-3a1706ac59ea": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:04:40.997413+00:00"
+    },
+    "610978d8-7dab-416b-8ea1-9615461de4dd": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:14:11.35703+00:00"
+    },
+    "66282c14-64fd-4d61-beac-392c6bdf6db1": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T05:42:39.893849+00:00"
+    },
+    "665cd5eb-32e1-437d-b20d-81ffe22ec465": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:46:49.441678+00:00"
+    },
+    "67030526-dbd4-4fed-bd00-f00f7010e127": {
+      "adapter": "html",
+      "verified_at": "2026-11-13T14:02:33.264098+00:00"
+    },
+    "67a19714-1721-4850-951a-9b0e8c5166d0": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-27T13:45:48.531103+00:00"
+    },
+    "6a653156-2c54-468d-8b93-2f5bdbe57272": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:40:49.46372+00:00"
+    },
+    "6c007abb-48c8-4c85-a77a-f35112f2a374": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-27T13:45:48.531103+00:00"
+    },
+    "6cae3342-97a8-4683-9f6f-ef2b2dfedd81": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T21:22:20.1349+00:00"
+    },
+    "6d1957f0-af79-437c-8fcd-352319e090ab": {
+      "adapter": "rss",
+      "verified_at": "2026-11-16T15:45:03.289459+00:00"
+    },
+    "6df99f2d-1d7e-4359-98d7-d29ec2920575": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-20T21:23:54.763927+00:00"
+    },
+    "70ccbae8-693a-41f5-aecb-5d6a87247a1d": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "71f3a111-3bbb-4753-b739-00ac1cd55880": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:14:31.617267+00:00"
+    },
+    "71f406cd-bb0a-44c5-911e-1a45991c163c": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:39.893849+00:00"
+    },
+    "7268b72b-95bc-4a81-902c-d521dd852d04": {
+      "adapter": "json_api",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "74ae27d4-d006-4c07-9b3c-d1bdcf380b62": {
+      "adapter": "json_api",
+      "verified_at": "2026-12-08T13:19:29.12099+00:00"
+    },
+    "773f2175-0bb0-45f9-97e8-8f4a5e53957e": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-20T21:23:54.763927+00:00"
+    },
+    "7a87316b-f225-407d-8dc9-2bcee7c3dc3e": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-27T13:45:48.531103+00:00"
+    },
+    "7e08d332-dd8d-46c3-8d94-45c414ba84ae": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:58:53.036714+00:00"
+    },
+    "7e19d300-625d-4020-8f15-0ffda836957e": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T14:01:57.200479+00:00"
+    },
+    "801ece37-aef0-4116-8993-979074a16b67": {
+      "adapter": "eu_ft",
+      "verified_at": "2026-11-12T13:59:25.480109+00:00"
+    },
+    "822f12b1-dedd-4c1f-9d60-d1e21abbd7b1": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "830351ce-dead-43fd-afbc-993acb547c6f": {
+      "adapter": "rss",
+      "verified_at": "2026-11-24T14:05:27.16057+00:00"
+    },
+    "8470677b-fe1b-40de-973b-ebb5a21705d6": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:41:07.174378+00:00"
+    },
+    "86e5bffc-382a-4bd4-a704-7ecde630a6db": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:06:28.281092+00:00"
+    },
+    "89445c6a-d4c9-403f-a507-8aab4bf9abe5": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:33:28.948339+00:00"
+    },
+    "894bf54c-8dca-4673-a356-14406185b0e3": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T14:14:31.617267+00:00"
+    },
+    "89730608-0071-48cb-91d1-eb43f43adc36": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "8979ef4a-8baa-408d-9f9b-d9a42fe87053": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:04:35.55254+00:00"
+    },
+    "8a97aa07-fc93-4ca9-80a8-2865cabd1d82": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:59.532304+00:00"
+    },
+    "8aaa137a-5a13-4713-bb4e-151d4ea359c0": {
+      "adapter": "rss",
+      "verified_at": "2026-11-27T13:45:48.531103+00:00"
+    },
+    "8b25d176-c9d8-4292-917b-b1cba568acda": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:40:25.808617+00:00"
+    },
+    "8d873831-3736-4978-b6ca-2b53d9ddec1b": {
+      "adapter": "rss",
+      "verified_at": "2026-11-24T14:05:27.16057+00:00"
+    },
+    "8dd20a85-840e-4f8b-a7f7-a5a2ae656703": {
+      "adapter": "rss",
+      "verified_at": "2026-12-01T14:06:06.625588+00:00"
+    },
+    "9085e699-5c80-4f4e-83db-20587445fdc6": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-27T13:45:48.531103+00:00"
+    },
+    "908c4f15-73b6-479b-936d-d31e0e7b8bd8": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:08:11.042097+00:00"
+    },
+    "9110afb8-9476-40c3-be2e-f6c929675a23": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "919d9c62-a8c0-44d7-936d-f23987630384": {
+      "adapter": "html",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "98871581-33cd-41b1-81ca-2730bcf68c0a": {
+      "adapter": "html",
+      "verified_at": "2026-12-08T13:19:37.109043+00:00"
+    },
+    "9ae6aabb-e273-47a2-b40f-ca4c5ac4d8ca": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:47:42.806492+00:00"
+    },
+    "9bbc9761-fbe0-426d-b70a-e86a52d4cce6": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:40:31.133146+00:00"
+    },
+    "9dc2223d-158a-4d84-b631-d8e2f80b2beb": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:14:31.617267+00:00"
+    },
+    "9e33443a-c2a8-4b13-9716-5e189525069a": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-20T21:23:04.188415+00:00"
+    },
+    "9f186bfc-238e-4993-bb59-84f8cda76408": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T17:48:00.44553+00:00"
+    },
+    "9f9cd7c7-ffd6-4c23-b42f-18cbc4c5a4d2": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T14:06:18.557976+00:00"
+    },
+    "a15aabd5-c77c-4c65-a093-abd8db4123da": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "a32442e6-730d-41cd-9ff0-364a4d9f658d": {
+      "adapter": "rss",
+      "verified_at": "2026-12-01T14:06:26.811679+00:00"
+    },
+    "a33531b0-be5f-4a33-821b-7f2818f11347": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:05:07.09472+00:00"
+    },
+    "a75adc6c-51d2-4d90-9c68-c1b37c2a0852": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T14:14:11.35703+00:00"
+    },
+    "a7e87271-2a2b-4109-b03e-3f6fcdf76cd3": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T14:05:20.76679+00:00"
+    },
+    "a88f6c3c-2cee-4658-9963-5ba3d8f0ea65": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:05:10.734721+00:00"
+    },
+    "aae3bb51-8200-4d3a-b41b-a748d5fd9bf4": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:36:36.499192+00:00"
+    },
+    "abc4550a-aafd-4c8c-ab5f-1d8bc7c65265": {
+      "adapter": "json_api",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "ad3bfbe8-defd-45f0-8393-0d24006267e8": {
+      "adapter": "eu_ft",
+      "verified_at": "2026-11-12T05:42:40.11879+00:00"
+    },
+    "ad51c9f2-ffa9-477c-88d9-43cb88b59e8c": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:40.11879+00:00"
+    },
+    "af4f0a9f-a40d-4907-8716-a76ce50bb1f9": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "b237784b-5f17-4478-8e14-f2980bd441b3": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T14:01:57.200479+00:00"
+    },
+    "b280a1b5-ae4e-43e2-aca4-ece5d0159037": {
+      "adapter": "html",
+      "verified_at": "2026-11-13T14:02:33.264098+00:00"
+    },
+    "b283657c-f4e4-4fef-b3ed-39f180334630": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "b51e4426-67ba-4e64-8dee-49b646ed31fe": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T13:58:53.036714+00:00"
+    },
+    "b6fda0d5-1a63-4c0d-81f3-daa1b46d35b5": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:14:31.617267+00:00"
+    },
+    "b818abe6-897e-4c5c-b902-382c32a77c3a": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-20T21:23:04.188415+00:00"
+    },
+    "b8ff1258-5845-480e-a40e-354038d10e13": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T05:42:40.11879+00:00"
+    },
+    "ba8f6d46-1638-4712-9a98-cb62a978dcce": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:32:47.214097+00:00"
+    },
+    "bce02341-f849-49b1-b9ed-d1b118661f85": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "bcf68cdc-552d-4385-8529-a9b733f43714": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T15:03:08.190874+00:00"
+    },
+    "bebc284e-585c-488d-aaa0-72bf3cc9bff8": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:36.61982+00:00"
+    },
+    "bfcb6aec-8da6-4dc8-ad5b-1300ff18bdcd": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:36.61982+00:00"
+    },
+    "c1b5ef29-3685-4b1b-815f-d4dc9fe078af": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:36:36.499192+00:00"
+    },
+    "c4a8d3a8-bfb5-40ac-9315-2392739e4dbf": {
+      "adapter": "html",
+      "verified_at": "2026-12-01T14:05:48.078702+00:00"
+    },
+    "c59e28a1-92f3-4158-8011-0f257f8aeeab": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "c7adf093-ce2d-4e2c-a2bc-297dac569e8e": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:47:42.806492+00:00"
+    },
+    "cad6a9e4-6e2a-4e3a-872c-4d1c1d9a66f8": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:37:45.368467+00:00"
+    },
+    "ce6018cf-1a26-43f0-80d6-27a4448a10d6": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T05:42:40.317119+00:00"
+    },
+    "ce6eca56-ad8f-46d6-83ef-1fa6dea18ddb": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:34:09.644669+00:00"
+    },
+    "cf7f5917-aebd-4bf1-bc30-31ad5f23380d": {
+      "adapter": "html",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "d37b705a-b746-4748-b848-dc8602f456c9": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T13:41:07.174378+00:00"
+    },
+    "d3c39b2e-cf73-494d-b043-3dbb433d0c7b": {
+      "adapter": "rss",
+      "verified_at": "2026-11-12T05:42:40.317119+00:00"
+    },
+    "d484bea9-71fc-49fa-ba81-5af113891ba4": {
+      "adapter": "json_api",
+      "verified_at": "2026-12-01T14:06:06.625588+00:00"
+    },
+    "d753310c-6019-4ef0-8861-43c70232380f": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:47:42.806492+00:00"
+    },
+    "d91ff6b5-9c51-4b6e-aeac-e794c4f8317a": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T21:22:20.1349+00:00"
+    },
+    "d9a6270d-652f-4c59-8d45-660d332e2fe2": {
+      "adapter": "rss",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "db43b41c-e536-4fcb-93c0-65e9ad9744f8": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T17:47:21.540692+00:00"
+    },
+    "db669dcf-e662-4beb-8852-20567f6928de": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:40.317119+00:00"
+    },
+    "dbd50a7e-180d-46ad-9928-0301302574ef": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:05:41.689491+00:00"
+    },
+    "de1314cc-eee3-45dc-9cbc-f7542b0a2992": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T14:14:11.35703+00:00"
+    },
+    "df6aa32b-3e1f-4040-b6a6-4d209f3a91e4": {
+      "adapter": "html",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "dfa0dd9c-2ddf-4317-b98a-b9b148a9bda3": {
+      "adapter": "rss",
+      "verified_at": "2026-11-27T13:45:48.531103+00:00"
+    },
+    "e02f9fee-0c1e-4f5c-8507-eface8825b0b": {
+      "adapter": "rss",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "e0c23608-f4ff-4dcc-a94e-08fd0c411451": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:40.317119+00:00"
+    },
+    "e167817f-ec3b-483a-af48-f9cb9a4060a1": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:40:25.808617+00:00"
+    },
+    "e802117b-8722-42d8-8f2c-0bdd383b4e3b": {
+      "adapter": "html",
+      "verified_at": "2026-11-27T13:47:42.806492+00:00"
+    },
+    "e9d7b91c-e8ad-45a5-b259-851fe92dde03": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T13:36:47.53626+00:00"
+    },
+    "eb906c5c-d234-4e3a-8629-e700592f85ee": {
+      "adapter": "json_api",
+      "verified_at": "2026-11-12T13:41:45.678672+00:00"
+    },
+    "ebcb991b-3824-4141-b1d8-2e90467de374": {
+      "adapter": "html",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    },
+    "ec3477b4-a014-4d94-b2c2-407da5e2562b": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T14:14:11.35703+00:00"
+    },
+    "ef17d408-721f-4c71-906a-6dd21a11befb": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T14:34:33.662141+00:00"
+    },
+    "f0b48ea9-67b4-4abc-b279-ab8993cf9ca1": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T13:42:12.992692+00:00"
+    },
+    "f11c56d0-ce09-4448-981d-742f62bb45ab": {
+      "adapter": "html",
+      "verified_at": "2026-11-24T14:01:57.200479+00:00"
+    },
+    "f2dcd774-1fa7-4a00-97ff-694d517979da": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T17:47:11.953349+00:00"
+    },
+    "f3de2256-00ff-4273-9cf0-e495f3e655b7": {
+      "adapter": "grants_gov",
+      "verified_at": "2026-11-12T05:42:40.317119+00:00"
+    },
+    "f4a81d21-f588-4a4d-85f8-c2ccc6eb1436": {
+      "adapter": "html",
+      "verified_at": "2026-11-20T17:09:36.61982+00:00"
+    },
+    "fa09bcf7-0321-45d7-83cb-0557d60494fd": {
+      "adapter": "html",
+      "verified_at": "2026-11-12T12:00:33.391674+00:00"
+    },
+    "fafcf82e-e44f-49fe-b73c-fa9475f69424": {
+      "adapter": "html",
+      "verified_at": "2026-12-04T14:06:45.644767+00:00"
+    }
+  }
+}

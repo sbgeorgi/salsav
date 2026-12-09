@@ -56,6 +56,8 @@ export interface Opportunity {
   award_max_usd?: number | null;
   status?: "forecasted" | "open" | "closed" | "archived";
   doc_links?: Link[];
+  /** listing-only sighting: the store keeps the stored title and status (apply_fetch_result) */
+  partial?: boolean;
 }
 
 export interface RunRequest {

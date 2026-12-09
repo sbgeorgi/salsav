@@ -31,6 +31,7 @@ function modeOf(src) {
   if (src.adapter === "none") return "none";
   if (src.adapter !== "html") return "calls";
   if (isObj(src.adapter_config) && isObj(src.adapter_config.list)) return "calls";
+  if (isObj(src.adapter_config) && isObj(src.adapter_config.sitemap)) return "calls";
   if (isObj(src.adapter_config) && isObj(src.adapter_config.self)) return "cycle";
   return "page";
 }
