@@ -18,7 +18,7 @@
     "max_items": 10,
     "auto_vet": false
   },
-  "collect_note": "Blocker: bot_protection. agriculture.gov.au drops non-browser clients (plain HTTP times out with 0 bytes or resets, 3 UAs and headers tried, incl. robots.txt, programs listing, sitemap, news RSS); headless Chrome loads the pages. GrantConnect Go/List: 119 records, no filter works, no drought call, DAFF 2; forecast 404. Applications closed, recipients announced, no next round. Checked 2026-11-27.",
+  "collect_note": "Blocker: bot_protection. agriculture.gov.au drops non-browser clients (plain HTTP times out with 0 bytes or resets, 3 UAs and headers tried, incl. robots.txt, programs listing, sitemap, news RSS; adapter_check 2026-12-11 HTTP 403); headless Chrome loads the pages. GrantConnect Go/List: 119 records, no filter works, no drought call, DAFF 2; forecast 404. Single $20m round: Applications closed, recipients announced (minister release 26 Jun 2026), no second round found (WebSearch 2026-12-11). Program looks closed for good; main decides demotion. Checked 2026-12-11.",
   "zero_reason": {
     "quote": "Drought Resilience Innovation Challenges Pilot Program recipients have been announced.",
     "url": "https://www.agriculture.gov.au/agriculture-land/farm-food-drought/drought/future-drought-fund/drought-resilience-innovation-challenges"

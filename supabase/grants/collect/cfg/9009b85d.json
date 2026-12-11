@@ -1,0 +1,34 @@
+{
+  "id": "9009b85d-ba97-4667-bc16-de3a1c49e199",
+  "name": "National Science Foundation (NSF)",
+  "program": "EPSCoR Research Infrastructure Improvement Program: Focused EPSCoR Collaborations (FEC), NSF 24-573",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nsf.gov/funding/opportunities/epscor-research-infrastructure-improvement-focused/nsf24-573/solicitation",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Focused EPSCoR Collaborations",
+    "agencies": "NSF",
+    "oppStatuses": "forecasted|posted",
+    "also_page": true,
+    "filter": {
+      "any": ["Focused EPSCoR Collaborations"],
+      "fields": "title"
+    },
+    "auto_vet": true
+  },
+  "collect_note": "Reads the Grants.gov search2 API for NSF postings with the keyword 'Focused EPSCoR Collaborations', keeps only the title match for this program (NSF 24-573), and reads the NSF solicitation page as the funder text. The Grants.gov close date is the deadline; the NSF page rule 'Fourth Tuesday in January, Annually Thereafter' gives the same date. Other NSF EPSCoR postings (RII Fellows, E-CORE, EGFP) are dropped by the title filter.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "EPSCoR Research Infrastructure Improvement Program: Focused EPSCoR Collaborations (FEC)",
+        "deadline": "2027-01-26",
+        "url": "https://www.grants.gov/search-results-detail/354269"
+      }
+    ]
+  },
+  "evidence": "Grants.gov search2 keyword 'Focused EPSCoR Collaborations' agencies NSF, 2026-12-11: posting 354269 open, close 2027-01-26 (keyword search without filter returned 25 NSF items, 8 open, of which only this one is this program). oppNum 'NSF 24-573' returned 0 in forecasted|posted and closed|archived (not used). NSF funding search and NSF funding RSS rss_www_funding_pgm_annc_inf.xml: no EPSCoR call. endpoint_recon html list returned NSF generic funding index items (not this program). Cycle self on the solicitation page: deadline text longer than regex window, stale 2026 date. Grants.gov item page is a JavaScript shell (1102 chars), not readable over plain HTTP.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

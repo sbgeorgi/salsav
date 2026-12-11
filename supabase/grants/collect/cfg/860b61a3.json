@@ -1,0 +1,33 @@
+{
+  "id": "860b61a3-32f0-49f3-8af5-f9b798427b38",
+  "name": "UAE Presidential Court International Affairs Office and Tamkeen (with the Gates Foundation, ne'ma and Silal)",
+  "program": "UAE FoodTech Challenge",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.foodtechchallenge.com",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://www.foodtechchallenge.com/blog/",
+      "match": "/blog/"
+    },
+    "filter": {
+      "any": ["challenge", "call for", "applications", "submissions"],
+      "fields": "title"
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "Calls would be announced on the site (no calls listing exists). Channels tried 2026-12-11: sitemap.xml /events/ entries all older than 400 days (endpoint_recon); /feed/ RSS has zero items (last build 2026-02-20); /wp-json/wp/v2/events 404; /wp-json/wp/v2/posts returns []; homepage and /challenge/ have no call listing. Reads the blog/news listing for challenge or call words with auto_vet false. Blocker: no calls section; competition 3.0 winners announced and no 4.0 round found.",
+  "zero_reason": {
+    "quote": "The winners of the FoodTech Challenge 3.0 have been selected!",
+    "url": "https://www.foodtechchallenge.com"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Last known call title: FoodTech Challenge 3.0 (contains 'challenge', so the filter keeps it). Homepage quote proves 3.0 closed. Recon 2026-12-11: sitemap /events/ stale, feed empty, wp-json events 404.",
+  "edge_risk": "none",
+  "confidence": "low"
+}

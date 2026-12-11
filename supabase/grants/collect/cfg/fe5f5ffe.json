@@ -7,12 +7,12 @@
   "url": "https://www.aciar.gov.au/aciar-research-projects",
   "feed_url": null,
   "adapter_config": {},
-  "collect_note": "Page watch on ACIAR's research projects page (how projects are commissioned) because www.aciar.gov.au is bot_protected: Cloudflare challenge (Cf-Mitigated: challenge) returns HTTP 403 to the crawler's plain HTTP request, including sitemap.xml, rss.xml, feed, jsonapi and the news listing; research.aciar.gov.au is also 403. No feed, JSON or listing reachable; ACIAR also develops projects by invitation through Research Program Managers and runs only occasional named calls (2021 One Health call), so a page change needs a manual check of the News and Funding sections.",
+  "collect_note": "bot_protected: www.aciar.gov.au answers the crawler's plain HTTP with a Cloudflare challenge (HTTP 403, cf-mitigated: challenge) on every page, sitemap, feed and listing tried, so no calls listing is readable; the page watch on the research projects page is the best route left, and a page change needs a manual check of the News and Funding sections for a named call.",
   "expect": {
     "min_items": 0,
     "sample": []
   },
-  "evidence": "2026-12-01: fetch_text.py and endpoint_recon.py HTTP 403 on the home page, /aciar-research-projects, /program/water, /media-search/news, /sitemap.xml, /rss.xml, /feed, /jsonapi, /wp-json and research.aciar.gov.au (Cloudflare managed challenge, Chrome CDP down for recon). Only robots.txt returns 200 (Sitemap: https://www.aciar.gov.au/sitemap.xml). A browser-rendered read through the headless web tool showed the page text; no calls listing page was found (the /funding path is a 404).",
+  "evidence": "2026-12-01: fetch_text.py and endpoint_recon.py HTTP 403 on the home page, /aciar-research-projects, /program/water, /media-search/news, /sitemap.xml, /rss.xml, /feed, /jsonapi, /wp-json and research.aciar.gov.au (Cloudflare managed challenge). 2026-12-11: endpoint_recon.py HTTP 403 (template generic-cycle-html rejected, sitemap 403); plain HTTP 403 cf-mitigated challenge on /calls, /funding-opportunities, /research-opportunities, /tenders, /news-events, /publications, /rss, /feed/, /api/calls, /node?type=call, /sites/default/files/sitemap.xml, /program/africa; /funding is a 404; robots.txt 200 with Sitemap line only. AusTender OCDS api.tenders.gov.au findByDates/contractPublished (100 releases per window, Nov-Dec 2026 and Jun 2026): ACIAR is named only on limited-tender research contract awards to universities, no ACIAR-buyer call notice; tenderPublished route HTTP 400. GrantConnect grants.gov.au Go/List?searchText=ACIAR: no ACIAR-named opportunity among its rows. LinkedIn company page HTTP 429; a guessed X handle HTTP 404 (not used). No feed, JSON, sitemap or calls listing is reachable from the datacenter.",
   "edge_risk": "bot_protection",
   "confidence": "low"
 }

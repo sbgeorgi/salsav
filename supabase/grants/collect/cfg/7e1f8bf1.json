@@ -1,0 +1,25 @@
+{
+  "id": "7e1f8bf1-98a3-46bc-95eb-82ede8971a89",
+  "name": "Utah Office of Energy Development",
+  "program": "Utah Energy Research Grant Program (HB 426, Utah Code 79-6-403)",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://energy.utah.gov/homepage/funding/state-energy-research-grant-page/",
+  "feed_url": null,
+  "adapter_config": {
+    "self": {
+      "title": "Utah Energy Research Grant Program application deadline",
+      "deadline_regex": "APPLICATION DEADLINE\\s+([A-Za-z]+ \\d{1,2}(?:st|nd|rd|th)?)",
+      "assume_next_year": true
+    },
+    "auto_vet": false
+  },
+  "collect_note": "Reads the program page once a day for its APPLICATION DEADLINE (MAY 1ST, an annual date given with no year); the collector takes the nearest upcoming one (opt-in assume_next_year), and auto_vet is false so the projected date stays a candidate until a person checks the page. The OED funding listing at /funding/ and the news feed at /feed/ do not list this program's calls, so the program page is the only source that names its next round.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Plain HTTP GET 2026-12-11 on the program page (HTTP 200, WordPress, about 94 KB raw): 'APPLICATION DEADLINE' then 'MAY 1ST', 'Coming Soon: Application Guide and Materials'. endpoint_recon: embedded ld_json 0 items; four html list templates 0 items; /feed/ (HTTP 200, 10 news items) has no grant call; /funding/ (HTTP 200) lists EECGB, GRID, REVI, DOE Boost and EIF links, none for this program. Route chosen: cycle self on the program page.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "eabab7b5-c376-41c2-ad33-b4fca7a280da",
+  "name": "U.S. Bureau of Reclamation (WaterSMART)",
+  "program": "Enhancing Water Resources Projects, R26AS00017 (round 2)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.usbr.gov/watersmart/ewrp/index.html",
+  "feed_url": null,
+  "adapter_config": {
+    "oppNum": "R26AS00017",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Enhancing Water Resources"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": true,
+    "max_items": 5
+  },
+  "collect_note": "Round 2 of the Enhancing Water Resources Projects NOFO is read from Grants.gov search2 by oppNum R26AS00017 (titles filtered to 'Enhancing Water Resources'). Page watch was not needed while the API returns the opportunity.",
+  "expect": {
+    "min_items": 1,
+    "sample": []
+  },
+  "evidence": "2026-12-11 Grants.gov search2 oppNum R26AS00017 via adapter_check (ok true, count 1, open 1): WaterSMART Enhancing Water Resources Projects, deadline 2027-09-08, grants.gov/search-results-detail/362394. Official page https://www.usbr.gov/watersmart/ewrp/index.html (fetched this run) states R26AS00017 closes September 8, 2027 and round 1 was due September 9, 2026. Grants.gov item page is JS-only (fetch_text returns no text), so its deadline is checked against the usbr page. Channels checked by hand: usbr page-watch and the site's program page have no call list (only the Current Status line); endpoint_recon proposed the Applied Science page (wrong program, rejected); no feed or sitemap entry for this call.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

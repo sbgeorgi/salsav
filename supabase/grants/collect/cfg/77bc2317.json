@@ -2,17 +2,24 @@
   "id": "77bc2317-619a-45f9-9b7c-242d47673b3e",
   "name": "Rabobank Foundation",
   "program": "Rabo Foundation grants and call for loan proposals (climate-smart agriculture, irrigation and water supply, member-based farmer groups)",
-  "mode": "page",
+  "mode": "calls",
   "adapter": "html",
-  "url": "https://www.rabobank.nl/en/about-us/rabofoundation/who-we-are",
+  "url": "https://www.rabofoundation.com/what-we-do/international/request-for-funding",
   "feed_url": null,
-  "adapter_config": {},
-  "collect_note": "Unverified. bot_protected: the engine's adapter_check gets HTTP 403 on every rabobank.nl page tried 2026-12-04 (fetch_text with another user agent gets 200). Page watch only (blocker no_listing_anywhere):Rabo Foundation announces loan calls on one-off pages, and the December 2025 call page (who-we-are/international/call-for-loan-proposals) and its parent /who-we-are/international return HTTP 404 on 2026-12-04, so there is no calls listing to read. The foundation overview page is watched twice a day and a change flags a possible new call. Best rejected route: HTML list on the overview page (it links only the dead /international page and /social-enterprises).",
+  "adapter_config": {
+    "list": {
+      "match": "call[s]?[- ]for|loan[- ]proposal",
+      "skip": "unsolicited|privacy|cookie"
+    },
+    "auto_vet": false
+  },
+  "collect_note": "Calls come from rabofoundation.com's international calls page ('Funding through calls for proposals', where each open call is announced); the crawler reads its links for call wording and no call is open now. Blocker: bot_protected, HTTP 403 for the engine's browser-shaped user agents on rabofoundation.com and rabobank.nl (a plain research user agent gets 200). Unverified.",
   "expect": {
     "min_items": 0,
+    "zero_reason": "rabofoundation.com/what-we-do/international/request-for-funding (fetched 2026-12-11): \"Instead, we invite organizations to apply only when a call for proposals is open.\" The page lists no open call.",
     "sample": []
   },
-  "evidence": "2026-12-04: fetch_text on /en/about-us/rabofoundation/who-we-are HTTP 200 (3.7 KB text, overview of farmer-organization and social-enterprise funding); call page, /who-we-are/international, /rabofoundation, /apply, /what-we-do, /contact all HTTP 404; /news-and-insights returns only the stub 'The latest news and updates from Rabo Foundation.'; sitemap.xml (HTTP 200 via fetch_text, 403 for plain urllib) lists only stale 2020-2022 foundation pages, no calls section; endpoint_recon found no feed or program JSON (only a Qualtrics intercept script, unrelated); robots.txt does not disallow /en/about-us/rabofoundation/. A third-party aggregator (triple-funds.com) listed the Dec 2025 call, not used.",
-  "edge_risk": "medium",
-  "confidence": "low"
+  "evidence": "2026-12-11: endpoint_recon on rabobank.nl who-we-are: HTTP 403 (bot protection, 0 chars), sitemap 403. fetch_text who-we-are HTTP 200 with no call links. rabobank.nl /en/about-us/rabofoundation, /stories, /timeline, /our-approach, /apply, /call-for-loan-proposals and /who-we-are/international/call-for-loan-proposals all 404; rabobank.nl sitemap lists no current call page. rabofoundation.com homepage 200 (no call); /feed /rss.xml /news /calls-for-proposals /submit-a-project /apply 404; rabofoundation.com/sitemap.xml 200 (project stories only). rabofoundation.com/what-we-do/international/request-for-funding HTTP 200 via fetch_text, title 'International Funding: Calls for Proposals', chosen as the calls listing. adapter_check on it: HTTP 403 (engine UA pool is browser-shaped). urllib with a Chrome user agent 403 twice; the same urllib with research-reader/1.0 200 twice, so the block is by user agent. Not used: LinkedIn (login), triple-funds aggregator (not official).",
+  "edge_risk": "bot_protection",
+  "confidence": "medium"
 }

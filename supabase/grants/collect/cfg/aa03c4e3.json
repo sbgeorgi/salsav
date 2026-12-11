@@ -1,0 +1,29 @@
+{
+  "id": "aa03c4e3-a57d-4522-a9dc-7715e44377f3",
+  "name": "Ofwat (Water Services Regulation Authority), delivered by Challenge Works (Nesta)",
+  "program": "Agri-Water Cross-Sector Challenge (Water Innovation Cross-Sector Challenge)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://waterinnovation.challenges.org/water-innovation-cross-sector-challenge/agri-water-challenge/",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://waterinnovation.challenges.org/competitions/cross-sector-challenge/",
+      "match": "agri-water-challenge/?$",
+      "detail": {
+        "max": 1,
+        "deadline_regex": "Close:\\s+(\\d{1,2} [A-Z][a-z]+ 20\\d{2})"
+      }
+    },
+    "max_items": 5,
+    "auto_vet": true
+  },
+  "collect_note": "The Water Innovation Fund competitions hub lists the Cross-Sector Challenge and links its Agri-Water entry page, which is server-rendered; the crawler keeps only that entry link and hops to its page for the close date. The funder page is fetched second for text and a failure there is ignored. Calls wait as candidates until the dashboard review; the Challenge Works Cultivating the Drylands Prize is a different program and is not matched.",
+  "expect": {
+    "min_items": 1,
+    "sample": [{"title": "The Agri-Water Cross-Sector Challenge", "deadline": "2027-02-08", "url": "https://waterinnovation.challenges.org/competitions/cross-sector-challenge/agri-water-challenge/"}]
+  },
+  "evidence": "2026-12-11: waterinnovation.challenges.org/water-innovation-cross-sector-challenge/agri-water-challenge/ HTTP 200 via fetch_text (Close: 8 February 2027 at 1pm (GMT)); endpoint_recon html_self cycle verdict (self deadline 2027-02-08) and embedded ld_json json_api (0 items, rejected); sitemap route rejected by host check (challengeworks.org sitemap, not funder host); /feed/ (RSS) returns an empty channel with no items; /wp-json/wp/v2/types 200 with no call listing; /competitions/ and /competitions/cross-sector-challenge/ list the Agri-Water entry link over plain HTTP (chosen as list route, stronger than self cycle).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

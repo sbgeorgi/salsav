@@ -1,0 +1,27 @@
+{
+  "id": "8bc2eaa6-0769-4092-894f-7bdd27ec1ce7",
+  "name": "Palladium (Palladium Group, giving via the Kyeema Foundation)",
+  "program": "Water for Prosperity Challenge Fund 2026",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://letsmakeitpossible.com/palladium-challenge-fund/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": true,
+    "self": {
+      "title": "Palladium Challenge Fund: Water for Prosperity (Concept Notes)",
+      "deadline_regex": "Concepts Notes are due\\s+(\\d{1,2} [A-Z][a-z]+,? 20\\d{2})"
+    }
+  },
+  "collect_note": "Reads the Palladium Challenge Fund apply page (letsmakeitpossible.com) for its Concept Notes due date. The page gives the date as 'due 1 April' with no year, so the engine reads no date and makes no call row; a row appears only when a future dated round is posted with a year. assume_next_year deliberately not used: it would guess 2027-04-01. Channels tried 2026-12-11: WordPress feed /feed/ (5 items, all 2016-2017 news, no call words, stale); /wp-json/wp/v2 (posts and pages only, the apply page is page id 1522, no calls type); wp-sitemap.xml (no calls section); calls listing (none, the apply page is the only call page); thepalladiumgroup.com news item (announces the 2026 fund, gives no date or amount, linked to the apply page). Mode cycle on the program page is the best route left; engine_gap none.",
+  "zero_reason": {
+    "quote": "Concepts Notes are due 1 April",
+    "url": "https://letsmakeitpossible.com/palladium-challenge-fund/",
+    "filter_test": "deadline_regex needs a year after the day and month; the quoted line has none, so no call row is made. Title filter not needed: the page is only this programme's call page."
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Channels tried 2026-12-11: page GET (apply page, 3.1 KB static HTML, WordPress); endpoint_recon --no-chrome: verdict rss, feed /feed/ 5 items all dated 2016-2017; /comments/feed/ 0 items; wp-sitemap.xml 10 sitemaps, no calls section; /wp-json/wp/v2/types lists posts and pages only; /wp-json/wp/v2/pages?slug=palladium-challenge-fund returns page 1522 only."
+}
