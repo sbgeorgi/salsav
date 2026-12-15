@@ -1,0 +1,36 @@
+{
+  "id": "9dc7f1ac-bc5b-46fe-a20a-372f8aa0a737",
+  "name": "USDA National Institute of Food and Agriculture (NIFA)",
+  "program": "Agricultural Genome to Phenome Initiative (AG2PI)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/funding-opportunities/agricultural-genome-phenome-initiative",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Agricultural Genome to Phenome",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Agricultural Genome to Phenome"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": false,
+    "max_items": 5
+  },
+  "collect_note": "The next AG2PI round would be a Grants.gov NOFO from USDA-NIFA titled 'Agricultural Genome to Phenome Initiative'; the crawler reads Grants.gov search2 (keyword 'Agricultural Genome to Phenome', no agency filter, since the 2026 round is filed under the eRA agency name) twice a day and keeps titles containing 'Agricultural Genome to Phenome'. Channels tried: Grants.gov search2 by aln 10.332 (returns unrelated hits, the aln key is not honored); by opportunity number USDA-NIFA-DAG2PI-32940 (archived, closed June 29, 2026); by keyword 'Genome to Phenome' over all statuses (AG2PI NOFOs for 2020, 2022, 2023, 2024 and 2026, all archived); the NIFA program page (static, one closed round, no feed or call list). No round is open or forecasted today, so the source returns zero calls until one posts.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": {
+      "quote": "Closing Date  Monday, June 29, 2026",
+      "url": "https://www.nifa.usda.gov/grants/funding-opportunities/agricultural-genome-phenome-initiative",
+      "note": "Live check (forecasted|posted) returns no AG2PI call; the 2026 round (Research Grants and Workshop Grants, Grants.gov 362143 and 362144) is archived with closing date 2026-06-29, which matches the NIFA page closing date. The title filter 'Agricultural Genome to Phenome' keeps both 2026 titles and the 2020-2024 titles when all statuses are queried (adapter_check, 5 items)."
+    },
+    "sample": []
+  },
+  "evidence": "2026-12-15 adapter_check (grants_gov, keyword 'Agricultural Genome to Phenome', forecasted|posted): ok true, count 0. Same query with all statuses: count 5, titles 'Agricultural Genome to Phenome Initiative - Workshop Grants' and '- Research Grants' (deadline 2026-06-29, archived), plus 2024, 2023, 2022 rounds. Grants.gov search2 by aln 10.332 ignores the aln key and returns unrelated hits; with agencies USDA-NIFA the 2026 round is missing (filed under National Institute of Food and Agriculture-eRA), so no agency filter.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

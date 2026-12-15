@@ -1,0 +1,33 @@
+{
+  "id": "0c0c1974-a973-4fff-831c-f0bb62706d27",
+  "name": "USDA National Institute of Food and Agriculture (NIFA), with UKRI-BBSRC, DFG and NSF",
+  "program": "Future Proofing Plants to a Changing Climate (trilateral call, UK-Germany-USA)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/programs/future-proofing-plants",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Future Proofing",
+    "agencies": "USDA-NIFA",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Future Proofing"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": false,
+    "max_items": 5
+  },
+  "collect_note": "The next Future Proofing Plants round would be a Grants.gov NOFO from USDA-NIFA; the crawler reads Grants.gov search2 (keyword 'Future Proofing', agency USDA-NIFA) twice a day and keeps titles containing 'Future Proofing'. No round is open or dated on the NIFA page, so the source returns zero calls until one posts. Channels tried: Grants.gov search2 by keyword 'Future Proofing Plants' (no agency) and by 'Future Proofing' with agency USDA-NIFA (no matching title); NIFA NOFO list (JavaScript-filtered search, not a plain-HTTP list); the NIFA program page (static, one call, no feed or call list). Page watch not used because a Grants.gov listing exists.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "NIFA page https://www.nifa.usda.gov/grants/programs/future-proofing-plants states 'Stage One: Expression of Interest BBSRC must receive your outline by 6 February 2024' and 'BBSRC must receive your full proposal by 22 May 2024', with no later round. Grants.gov search2 keyword 'Future Proofing' agencies USDA-NIFA all statuses returned 835 hits and no title containing 'Future Proofing' in the top 25. Filter words 'Future Proofing' tested against the page title 'Future Proofing Plants' (the call's own name): it matches.",
+    "sample": []
+  },
+  "evidence": "2026-12-15 POST https://api.grants.gov/v1/api/search2 {keyword:'Future Proofing Plants', oppStatuses:'forecasted|posted|closed|archived'} -> unrelated hits only. {keyword:'Future Proofing', agencies:'USDA-NIFA', all statuses} -> 835 hits, top 25 none with the call title. NIFA NOFO list at https://www.nifa.usda.gov/grants/funding-opportunities is filtered by JavaScript (not a plain list).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

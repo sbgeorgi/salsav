@@ -90,3 +90,8 @@ Next run: FONTAGRO program label stale ("Convocatoria 2026 (closed)", page is Ch
 Workflow wf_eaa46e3a-b54 (38 agents). 8 new listed, all probed ok in production (probes 1055 api, 1056 html, 1058) and verified: NSF EPSCoR FEC 9009b85d (58), Reclamation WaterSMART Enhancing WR eabab7b5 (51), Palladium Water for Prosperity 8bc2eaa6 (61), NFWF Pecos 0fff4483 (43), NFWF Rio Grande 920e0085 (70), Utah Energy Research Grant 7e1f8bf1 (46), Ofwat Agri-Water Challenge aa03c4e3 (62), UAE FoodTech Challenge 860b61a3 (58, now collectable). Rejected: AU Commission call (36), SBRC 39121fa6 (39, sbrc.gov 503, retry later). Reverify 6 kept; ACIAR, Future Drought Fund, CWCB (robots), Rabobank stay unverified/blocked.
 ## Next step
 BIRD Energy Center row may collect the General Program feed; NYSERDA PON 6206 page says closed vs round 2 Apr 20 2027: human check. Retry SBRC later.
+
+## Pass 2026-12-15 (label discovery-2026-12-15) - scheduled run
+Workflow wf_5dda0449-b84 (52 agents). 11 new listed (target 5): NIFA Future Proofing Plants 0c0c1974, NIFA TCRGP 9a8dce32, NIFA AG2PI 9dc7f1ac, NSF GCR 7dee7a6a, NSF TCUP 3dd8b401, USDA RD REAP 89b6a45e, RUS PART b5f0bd60, Reclamation TAP 119b4d7b, Innovate UK Energy Catalyst 6a128ecb, Almarai Prize e866072c (page watch), NIFA SAC 227d8b55 (UNVERIFIED: local ECONNRESET; probe 1195 pending). Probes 1193/1194 ok and verified. Step 8 candidate calls not worked (wall time exceeded). Workflow reported only 3 listed because subagents omitted funder_id: count from the DB.
+## Next step
+Probe and verify 227d8b55; work candidate calls (step 8); DOE cactus pear 7c84eefc hidden candidate; EPRI GraphQL needs engine limit support.

@@ -1,0 +1,31 @@
+{
+  "id": "b5f0bd60-2c5c-4466-a734-69d0e1909200",
+  "name": "USDA Rural Development, Rural Utilities Service",
+  "program": "Powering Affordable Reliable Technology (PART) Energy Program",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.rd.usda.gov/newsroom/news-release/usda-opens-new-410-million-program-boost-affordable-reliable-rural-electric-energy",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Powering Affordable Reliable Technology",
+    "agencies": "USDA-RUS",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Powering Affordable Reliable Technology"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": false,
+    "detail": true,
+    "max_items": 10
+  },
+  "collect_note": "The next PART round is read from Grants.gov search2 (agency USDA-RUS, keyword 'Powering Affordable Reliable Technology', titles filtered to that name) twice a day. The last round, RUS-PART-2026, is archived (posted Sept 8 2026, closed Oct 9 2026), so zero calls are open now. Routes tried: rd.usda.gov release, sitemap and program pages return HTTP 403 to endpoint_recon (verdict blocked); no RSS or site JSON was found; the Grants.gov API is the only readable channel.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "No open PART call on 2026-12-15: simpler.grants.gov/opportunity/363396 shows 'Funding opportunity number : RUS-PART-2026' and 'Archive date : November 8, 2026'; Grants.gov search2 oppNum RUS-PART-2026 returns this one archived row (closeDate 10/09/2026). Filter words tested against its title 'Powering Affordable Reliable Technology (PART) Energy Program': match.",
+    "sample": []
+  },
+  "evidence": "2026-12-15 POST api.grants.gov/v1/api/search2 oppNum RUS-PART-2026 (statuses forecasted|posted|closed|archived): hitCount 1, id 363396, oppStatus archived, closeDate 10/09/2026; keyword+agency USDA-RUS query returns other RUS calls (SWMFY27, RUS-ARC-2026) but no PART row while open."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "7dee7a6a-da3e-4d8b-a105-fe685ebddab4",
+  "name": "National Science Foundation (NSF)",
+  "program": "Growing Convergence Research (GCR), NSF 24-527",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nsf.gov/funding/opportunities/gcr-growing-convergence-research/nsf24-527/solicitation",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Growing Convergence Research",
+    "agencies": "NSF",
+    "oppStatuses": "forecasted|posted",
+    "also_page": true,
+    "detail": 1,
+    "filter": {
+      "any": ["Growing Convergence Research"],
+      "fields": "title"
+    },
+    "auto_vet": true
+  },
+  "collect_note": "Reads the Grants.gov search2 API for NSF postings with the keyword 'Growing Convergence Research' and keeps only the title match for this program: opportunity 24-527 (Grants.gov id 351889, close 2027-02-08, open). Detail on the first item fills the Grants.gov award ceiling. Other NSF postings are dropped by the title filter. Channels tried: Grants.gov search2 (this config, works); NSF solicitation page html list (22 generic NSF nav links, no call rows, rejected); NSF Drupal views and call-to-action templates (0 items, rejected). The Grants.gov item page is JavaScript-only (fetch_text gets a 1055-char shell), so its deadline is checked against the NSF rule 'Second Monday in February, Annually Thereafter'.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "GROWING CONVERGENCE RESEARCH (GCR)",
+        "deadline": "2027-02-08",
+        "url": "https://www.grants.gov/search-results-detail/351889"
+      }
+    ]
+  },
+  "evidence": "Grants.gov search2 keyword 'Growing Convergence Research', agencies NSF, oppStatuses forecasted|posted: 1 title match (number 24-527, open 01/19/2024, close 02/08/2027, posted). adapter_check --items: ok true, count 1, open 1, text_len 60784, award_max_usd 3600000 (detail). Grants.gov search2 for the same keyword returns no other GCR posting."
+}

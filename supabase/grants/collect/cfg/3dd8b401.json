@@ -1,0 +1,30 @@
+{
+  "id": "3dd8b401-c166-4b1a-83fb-15f02d1503c5",
+  "name": "National Science Foundation",
+  "program": "Tribal Colleges and Universities Program (TCUP), NSF 21-595, Partnerships track",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://www.nsf.gov/funding/opportunities/tcup-tribal-colleges-universities-program/nsf21-595/solicitation",
+  "feed_url": null,
+  "adapter_config": {
+    "self": {
+      "title": "TCUP Partnerships: annual submission window (NSF 21-595)",
+      "deadline_regex": "- ([A-Z][a-z]+ \\d{1,2}), Annually Thereafter",
+      "assume_next_year": true
+    }
+  },
+  "collect_note": "The TCUP Partnerships window is read from the NSF 21-595 solicitation page twice a day. The submission-window row shared by TCUP Partnerships, CHAI and Pre-TI reads 'October 15 - October 14, Annually Thereafter', so the next window end is the next October 14 (assume_next_year). The page has no call listing for this track. Channels tried: Grants.gov search2 by oppNum 21-595 (rejected: its single listing carries close 01/11/2027, which the NSF window table ties to the TSETS track, not Partnerships, and the grants_gov adapter cannot override a listing's close date; one NOFO also covers all TCUP tracks); NSF funding-opportunities and news listings from endpoint_recon (generic NSF pages, no TCUP call; rejected). Mode cycle is the standing choice for a yearly window with no listing for this track.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "TCUP Partnerships: annual submission window (NSF 21-595)",
+        "deadline": "2027-10-14",
+        "url": "https://www.nsf.gov/funding/opportunities/tcup-tribal-colleges-universities-program/nsf21-595/solicitation"
+      }
+    ]
+  },
+  "evidence": "2026-12-15 fetch_text NSF solicitation: 'Submission Window Date(s) (due by 5 p.m. submitter's local time): ... October 15 - October 14, Annually Thereafter' with 'TCUP Partnerships; Cyberinfrastructure Health, Assistance, and Improvements (CHAI); Preparing for TCP Implementation (Pre-TI)'. 2026-12-15 Grants.gov search2 oppNum 21-595: one hit, close 01/11/2027; NSF window table lists 'January 11, Annually Thereafter' for TSETS.",
+  "edge_risk": "window row layout on the NSF page could change; assume_next_year gives a computed date, not a published one",
+  "confidence": "medium"
+}

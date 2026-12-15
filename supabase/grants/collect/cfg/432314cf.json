@@ -36,7 +36,7 @@
   },
   "collect_note": "Reads the ABOR news-release listing twice a day and keeps only releases that pair Regents' Grant (TRIF) wording with call words (request for proposals, applications open, call for ideas); none exists today because ABOR announces Regents' Grants only as awards to tri-university teams, so the first announced call will appear here and wait for review.",
   "zero_reason": {
-    "quote": "Regents' Grants bring together Arizona public universities' researchers, state government agencies and community organizations to tackle pressing challenges facing our state.",
+    "quote": "Regents’ Grants bring together Arizona public universities’ researchers, state government agencies and community organizations to tackle pressing challenges facing our state.",
     "url": "https://azregents.edu/regents-grants",
     "note": "The program page and every grant release (latest 5 Nov 2026 extension, 8 Dec 2025 $3M agriculture hub) describe awards only; no open solicitation, RFP page (the site's Request for Proposal page is a 2024 consulting procurement) or feed exists. The /rss.xml feed is empty."
   },
@@ -44,7 +44,7 @@
     "min_items": 0,
     "sample": []
   },
-  "evidence": "GET https://azregents.edu/regents-grants HTTP 200 (drupal, 4200 chars, no call or deadline); /rss.xml 200 but zero items; /jsonapi 404; /sitemap.xml 404; /request-proposal 200 = RFP 2024004 consulting procurement; /news-releases 200 lists 10 releases per page with div.views-row cards. Checked 2026-11-12. Harness without filter: count 10 (all releases, no deadlines); with a Regents Grant-only filter: 1 (the 5 Nov 2026 extension release); the call filter keeps none today and matches synthetic titles 'Regents Grants request for proposals now open' and 'ABOR opens call for ideas for Regents Grant' while excluding '2027 Regents Cup applications are now open' and award releases.",
+  "evidence": "GET https://azregents.edu/regents-grants HTTP 200 (drupal, 4200 chars, no call or deadline); /rss.xml 200 but zero items; /jsonapi 404; /sitemap.xml 404; /request-proposal 200 = RFP 2024004 consulting procurement; /news-releases 200 lists 10 releases per page with div.views-row cards. Checked 2026-11-12. Rechecked 2026-12-15 (discovery-2026-12-15 triage): wp-json rg-recent-headlines = award news post type (endpoint_recon rejected, not opportunity-like); wp-json regent = board member profiles; wp-json types listed only news/board types; /regents-grant listing li.rg-headline-item = the same award headlines (5 items, 0 calls); /apply/ = program links only; /feed/ = empty (274 chars); /rss.xml and sitemap_index.xml = fetch failed; /request-proposal = consulting procurement; web search for a TRIF call found none (ABOR Policy 3-412 TRIF proposals are internal submissions to the Executive Director). The news-releases listing is the only channel a call would be announced on; its page 1 (10 releases, 2026-11-09 and 2026-11-05 latest) has no call. Harness 2026-12-15: ok true, count 0, text_len 5753. Harness without filter: count 10 (all releases, no deadlines); with a Regents Grant-only filter: 1 (the 5 Nov 2026 extension release); the call filter keeps none today and matches synthetic titles 'Regents Grants request for proposals now open' and 'ABOR opens call for ideas for Regents Grant' while excluding '2027 Regents Cup applications are now open' and award releases.",
   "edge_risk": "none",
   "confidence": "medium",
   "harness": {

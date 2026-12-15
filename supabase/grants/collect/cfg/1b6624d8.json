@@ -16,14 +16,14 @@
     "auto_vet": false,
     "max_items": 20
   },
-  "collect_note": "Reads the Open and Upcoming Funding Opportunities lists on the DOE solar funding page and keeps notices whose title names agrivoltaics, agriculture, farms, wildlife or ecosystems; nothing matching is open today (the two open notices are space photovoltaics and a tribal energy prize), so a new agrivoltaics notice appears as a candidate once listed. DOE posts these notices on EERE Exchange, which Grants.gov does not list.",
+  "collect_note": "Reads the Open and Upcoming Funding Opportunities lists on the DOE funding page (now under the Integrated Energy Systems Office) and keeps notices whose title names agrivoltaics, agriculture, farms, wildlife, ecosystems or grazing; nothing matching is listed today (the open notices are space photovoltaics and a tribal energy prize, and the upcoming list is empty), so a new agrivoltaics notice appears as a candidate once listed. engine_gap: DOE eXCHANGE opportunity list (embedded script array in a 24 MB page) https://exchange.energy.gov/Default.aspx, the complete DOE notice list, which no adapter reads.",
   "zero_reason": {
     "quote": "There are no upcoming funding opportunities at this time.",
     "url": "https://www.energy.gov/eere/solar/funding-opportunities",
-    "note": "The Open list holds only the Space Photovoltaics partnership intermediary agreement and the Tribal Energy Capacity Expansion Prize, neither agrivoltaics; the filter was tested against the closed SolWEB2 title, which it matches."
+    "note": "The Open list holds only the Space Photovoltaics partnership intermediary agreement and the Tribal Energy Capacity Expansion Prize, neither agrivoltaics; the filter was tested against the closed SolWEB2 title, which it matches. Without the match filter the selector returns both open items (adapter_check 2026-12-15), so only the filter drops them."
   },
   "expect": { "min_items": 0, "sample": [] },
-  "evidence": "GET energy.gov/eere/solar/funding-opportunities HTTP 200 (server-rendered lists), checked 2026-11-12. Grants.gov search2 keyword agrivoltaics (forecasted|posted) and agencies DOE-EERE keyword solar returned 0 hits. Other channels: SolWEB2 page DE-FOA-0003492 is HTML only; no RSS or JSON list found on the page.",
+  "evidence": "GET energy.gov/eere/solar/funding-opportunities HTTP 200 (server-rendered lists), rechecked 2026-12-15: block selector matches both open items (adapter_check without match: count 2). Channels 2026-12-15: energy.gov/cmei/systems/funding-opportunities-integrated-energy-systems HTTP 200, same markup (hreflang canonical); energy.gov/rss.xml HTTP 200, 10 items, no funding notice; energy.gov/sitemap.xml HTTP 200, 50 locs, none on funding or solar; energy.gov/eere/solar/rss.xml and /jsonapi HTTP 404; eere-exchange.energy.gov HTTP 200, decommissioned notice (moved to exchange.energy.gov); exchange.energy.gov/Default.aspx HTTP 200 24 MB, opportunity list embedded as JavaScript (1520 FOA number and title pairs; agrivoltaic titles FARMS DE-FOA-0002697, SolWEB DE-FOA-0002605, SolWEB2 DE-FOA-0003492, none in the page's Open or Upcoming lists). Grants.gov search2 (2026-11-12): 0 hits.",
   "edge_risk": "none",
   "confidence": "medium"
 }

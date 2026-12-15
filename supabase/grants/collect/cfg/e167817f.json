@@ -7,33 +7,31 @@
   "url": "https://www.allenphilanthropies.org/accelerating-ncs-rfp",
   "feed_url": null,
   "adapter_config": {
-    "list": {
-      "url": "https://www.allenphilanthropies.org/",
-      "item": "div[data-event=\"blog-card\"]",
-      "title": "h4",
-      "match": "RFP|request for proposals|requests for proposals|call for (proposals|applications)|applications (are )?(now )?open|now accepting|open call|letters? of interest|funding opportunit",
+    "sitemap": {
+      "url": "https://www.allenphilanthropies.org/sitemap.xml",
+      "match": "-rfp(\\b|-open|$)|request-for-proposals|applications-open|call-for-",
       "skip": "\\b(arts|youth|creative|culture|cultural|dance|theatre)\\b",
-      "date_label": true,
-      "amount": false
+      "lastmod_days": 400,
+      "detail": {
+        "max": 5,
+        "closed": "applications are now closed|this rfp is now closed"
+      }
     },
     "max_items": 10
   },
-  "collect_note": "Reads the Recent News cards on the Allen Family Philanthropies home page (the only plain-HTTP list of new posts; the full news list is client-rendered) and keeps cards that announce an RFP or call, skipping arts and youth ones, so the next environment RFP is caught when it is announced; today none of the three cards is a call.",
-  "zero_reason": {
-    "quote": "This RFP is now closed, learn more about environment and natural climate solutions grants from Allen Family Philanthropies here .",
-    "url": "https://www.allenphilanthropies.org/accelerating-ncs-rfp"
-  },
+  "collect_note": "Reads the Allen Family Philanthropies sitemap.xml for RFP pages (URLs ending -rfp, or announcing an RFP, applications open or a call for proposals), skips arts and youth ones, reads each page's deadline and closed text, and keeps a call as closed when its page says applications are closed; today the only match is the closed Accelerating NCS RFP (proposals due March 10, 2026). Channels: /api/posts is disallowed by robots.txt (not used); /feed, /rss, /rss.xml, /feed.xml, /atom.xml and /news-and-stories/rss answer 404; the homepage Recent News cards hold no call (previous config, replaced); /grant-search is client-rendered with no call links in plain HTTP; the header button 'New RFP Opportunity' points at accelerating-ncs-rfp; no Grants.gov or other portal lists this foundation's calls; pgafamilyfoundation.org answers 502 and allenfamilyphilanthropies.org does not resolve.",
   "expect": {
-    "min_items": 0,
-    "sample": []
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "Request For Proposals",
+        "deadline": "2026-03-10",
+        "url": "https://www.allenphilanthropies.org/accelerating-ncs-rfp"
+      }
+    ]
   },
-  "evidence": "Plain HTTP GET (desktop UA) https://www.allenphilanthropies.org/ = 200, Next.js server-rendered, Recent News holds 1 highlight plus 3 blog-card items (Ebola crisis response, Natural Climate Solutions story, ballet story), none an open call. /accelerating-ncs-rfp = 200 and says closed. No RSS (/feed, /rss, /atom.xml 404), no WordPress or ld+json call list; sitemap.xml lists 77 URLs but no adapter reads XML sitemaps; the news list is fed by /api/posts, which robots.txt disallows (not used). Domain pgafamilyfoundation.org returns 502 and allenfamilyphilanthropies.org does not resolve. Checked 2026-11-12.",
-  "edge_risk": "js",
-  "confidence": "low",
-  "harness": {
-    "ok": true,
-    "count": 0,
-    "open": 0
-  },
+  "evidence": "2026-12-15: sitemap.xml HTTP 200 (application/xml, 79 URLs; robots.txt lists it) holds accelerating-ncs-rfp, creative-youth-development-rfp and press releases; the NCS press release 'accelerating-natural-climate-solutions-13million-funding' is a grantee announcement (\"$13.45M in New Grants\"), not a call, and the -rfp URL match excludes it. The RFP page: 'March 10, 2026 : Proposals due' and 'LOI applications are now closed.' and 'Applications are now closed.' (fetch_text this run). /api/posts 200 JSON but robots.txt Disallow: /api/ (not used). /feed, /rss, /rss.xml, /feed.xml, /atom.xml, /news-and-stories/rss = 404. /grant-search = 200, client-rendered, no call links. Homepage Recent News has no open call (previous config). pgafamilyfoundation.org 502, allenfamilyphilanthropies.org does not resolve. Earlier note said no sitemap adapter; the html sitemap adapter reads it now. A title filter was tested and dropped: the page title is 'Request For Proposals', which no environment word matches.",
+  "edge_risk": "none",
+  "confidence": "medium",
   "edge_case": "none"
 }

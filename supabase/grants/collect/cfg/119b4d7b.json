@@ -1,0 +1,26 @@
+{
+  "id": "119b4d7b-8101-40a5-9bf4-b2f0aa41cfb3",
+  "name": "U.S. Bureau of Reclamation, Native American Affairs Program",
+  "program": "Technical Assistance to Tribes (TAP)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.usbr.gov/native/programs/TAPprogram.html",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "item": "div#tab-1 p",
+      "match": "technical assistance to tribes",
+      "date_label": true,
+      "amount": false
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "The TAP's own page lists each round under 'Current Year NOFOs' (div#tab-1), which holds only the 2025 Colorado River Basin Tribal Drought Resiliency call (closed) for now; the crawler keeps a paragraph there only when it names 'Technical Assistance to Tribes', so a new TAP round appears when Reclamation posts one. Prior rounds sit under 'Prior Year NOFOs' as links to PDFs with a CLOSED marker and are not read, because the closed marker sits in a sibling list the adapter cannot tie to the item. Routes tried: endpoint_recon (no JSON, feed, sitemap or XHR call list; /sitemap.xml is 404). The usbr.gov/news search list is a broad agency feed, not this program. Calls wait as hidden candidates for review.",
+  "zero_reason": {
+    "quote": "Fiscal Year 2025 Colorado River Basin Tribal Drought Resiliency → CLOSED November 20, 2026",
+    "url": "https://www.usbr.gov/native/programs/TAPprogram.html"
+  },
+  "expect": {"min_items": 0, "sample": []},
+  "evidence": "2026-12-15: page fetched (fetch_text and plain HTTP, 200); Current Year tab holds only the closed Colorado River call; prior-year TAP round R25AS00293 (Technical Assistance to Tribes for Fiscal Year 2025, closed) is the last known call title, which the filter matches; endpoint_recon found no API, feed or sitemap."
+}

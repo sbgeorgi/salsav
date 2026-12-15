@@ -16,7 +16,7 @@
       "closed": "under review"
     }
   },
-  "collect_note": "Reads FFAR's Open Opportunities page twice a day and keeps only the cards in its first block, 'Opportunities Accepting Applications' (the second block, 'Applications Under Review', is left out). That block says there are no open funding opportunities today, so zero items is expected until FFAR announces its next RFA; it is the one place FFAR lists every open call, and the same calls are also in its opportunity post type (wp-json/wp/v2/opportunity) which has no deadline field.",
+  "collect_note": "Reads the first block of FFAR's Open Opportunities page, 'Opportunities Accepting Applications', which says 'There are currently no open funding opportunities' (zero items expected; the 'Applications Under Review' block is closed calls, left out). No feed, site JSON or sitemap lists open calls (checked 2026-12-15).",
   "zero_reason": {
     "quote": "There are currently no open funding opportunities.",
     "url": "https://foundationfar.org/grants-funding/open-opportunities/"
@@ -25,7 +25,7 @@
     "min_items": 0,
     "sample": []
   },
-  "evidence": "2026-11-12: GET https://foundationfar.org/grants-funding/open-opportunities/ HTTP 200 (WordPress, server-rendered). First block 'Opportunities Accepting Applications' holds div.open-opps__no-items ('There are currently no open funding opportunities.'); second block 'Applications Under Review' holds 12 div.open-opps__card cards (Crop-Animal Systems RFA, Efficient Fertilizer Consortium 2026 RFA, ICASA 2026 RFA, ...). A variant selector div.open-opps__card parsed all 12 under-review cards with correct titles and opportunity links, so the card markup is parsed correctly. Channels without a deadline field or no call listing: wp-json opportunity CPT (46 posts, titles and dates only), sitemap opportunity-sitemap.xml, no RSS for opportunities.",
+  "evidence": "2026-12-15 triage: endpoint_recon list candidates (21, 12, 12, 3 items) are nav links, awarded grants and closed RFAs, not open calls; sitemap grant child 37 pages, none an open call. Feed routes: /feed/ returns HTML not RSS (200); /grants-funding/feed/ HTTP 403; /opportunities/feed/ HTTP 404; wp-json opportunity CPT and opportunity-sitemap.xml have no deadline or open status. Program page /grants-funding/opportunities/submit-a-research-idea/ (fetch_text): 'we cannot commit funds to new programming in 2026' (not closed for good; main decides). Page re-read 2026-12-15: first block still 'There are currently no open funding opportunities.' adapter_check ok, count 0. 2026-11-12: GET https://foundationfar.org/grants-funding/open-opportunities/ HTTP 200 (WordPress, server-rendered). First block 'Opportunities Accepting Applications' holds div.open-opps__no-items ('There are currently no open funding opportunities.'); second block 'Applications Under Review' holds 12 div.open-opps__card cards (Crop-Animal Systems RFA, Efficient Fertilizer Consortium 2026 RFA, ICASA 2026 RFA, ...). A variant selector div.open-opps__card parsed all 12 under-review cards with correct titles and opportunity links, so the card markup is parsed correctly. Channels without a deadline field or no call listing: wp-json opportunity CPT (46 posts, titles and dates only), sitemap opportunity-sitemap.xml, no RSS for opportunities.",
   "edge_risk": "none",
   "confidence": "medium",
   "harness": {

@@ -1,0 +1,35 @@
+{
+  "id": "6a128ecb-86b6-46b3-ad76-cdd28bb19b99",
+  "name": "Innovate UK (UKRI), for FCDO",
+  "program": "Energy Catalyst Round 11 Late Stage",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://www.ukri.org/opportunity/energy-catalyst-round-11-late-stage/",
+  "feed_url": "https://www.gov.uk/government/organisations/innovate-uk.atom",
+  "adapter_config": {
+    "auto_vet": false,
+    "filter": {
+      "fields": "title",
+      "any": [
+        "re:energy catalyst round 11"
+      ],
+      "none": [
+        "re:mid stage"
+      ]
+    },
+    "max_items": 10
+  },
+  "collect_note": "Innovate UK publishes Energy Catalyst calls as gov.uk notices; the Innovate UK organisation Atom feed is read and only titles naming Energy Catalyst Round 11 (not Mid Stage) are kept for review. The UKRI opportunity page was fetched this run and shows the late stage call as Closed, so no open call is expected until a new round is announced.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "zero_reason": {
+    "quote": "Funding opportunity: Energy catalyst round 11: late stage",
+    "url": "https://www.ukri.org/opportunity/energy-catalyst-round-11-late-stage/",
+    "note": "Checked 2026-12-15: the UKRI page shows Opportunity status Closed with closing date 25 March 2026; the filter matches its last known title (energy catalyst round 11 late stage) when tested. Feed checked by adapter_check at the same time."
+  },
+  "evidence": "1 UKRI opportunity page https://www.ukri.org/opportunity/energy-catalyst-round-11-late-stage/: fetched by fetch_text.py, HTTP 200, status Closed, closing date 25 March 2026. 2 gov.uk Innovate UK Atom feed: used (same channel as the Round 10 row). 3 ukri.org sitemap: opportunity sitemap gives 1087 matches for /opportunity/, over the 400 cap; narrowing to energy-catalyst not tried. 4 find-government-grants Round 11 page: HTTP 404 (fetched 2026-12-15).",
+  "edge_risk": "unknown",
+  "confidence": "medium"
+}

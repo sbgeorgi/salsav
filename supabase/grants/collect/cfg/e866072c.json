@@ -1,0 +1,18 @@
+{
+  "id": "e866072c-f674-40df-9297-f6f9e51699b8",
+  "name": "Almarai Company with King Abdulaziz City for Science and Technology (KACST)",
+  "program": "Almarai Prize for Food Security Research in Dryland Regions (international track)",
+  "mode": "page",
+  "adapter": "html",
+  "url": "https://almaraiprize.kacst.gov.sa",
+  "feed_url": null,
+  "adapter_config": {},
+  "collect_note": "Page watch on the prize home page: it flags a change (cycle opening, nomination period) and makes no call rows. Channels tried 2026-12-15: endpoint_recon verdict html_ok with no opportunity endpoint, no CMS, no __NEXT_DATA__ or ld+json; /feed, /rss, /atom.xml, /wp-json/wp/v2/types, /news, /nominate, /laureates, /sitemap.xml and /robots.txt all HTTP 404. Nominate opens an external site with no listing seen. Blocker: no_listing_anywhere; the page shows the 2026 cycle as stopped and the next round as unannounced.",
+  "evidence": "2026-12-15 fetch_text of https://almaraiprize.kacst.gov.sa: 'Submission is currently stopped for development the prize and website'; 'The Prize shall be held once every two years.'",
+  "edge_risk": "none_seen",
+  "confidence": "medium",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  }
+}

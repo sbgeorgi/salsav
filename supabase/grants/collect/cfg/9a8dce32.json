@@ -1,0 +1,38 @@
+{
+  "id": "9a8dce32-8663-470e-87ca-c69961915ecf",
+  "name": "USDA National Institute of Food and Agriculture (NIFA)",
+  "program": "Tribal Colleges Research Grants Program (TCRGP), FY2026 NOFO USDA-NIFA-TCRGP-011697",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/programs/tribal-college-research-grant-program-tcrg",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "USDA-NIFA",
+    "keyword": "Tribal Colleges Research",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Tribal Colleges Research",
+        "Tribal College Research"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "max_items": 10
+  },
+  "collect_note": "Open TCRGP notices from NIFA are read from the Grants.gov search API (agency USDA-NIFA, title filter) twice a day; the Grants.gov closing date is the call deadline, and the NIFA program page lists the Phase III date.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "Tribal Colleges Research Grants Program",
+        "deadline": "2026-12-31",
+        "url": "https://www.grants.gov/search-results-detail/362029"
+      }
+    ]
+  },
+  "evidence": "Grants.gov search2 API (api.grants.gov/v1/api/search2), agencies USDA-NIFA + keyword Tribal Colleges Research: tested in adapter_check (see run). NIFA program page (tribal-college-research-grant-program-tcrg): single-program page with Upcoming Program Events and a View Opportunity link, no calls list, so cycle mode is the fallback only. NOFO PDF (nifa.usda.gov/sites/default/files/2026-04/FY26-TCRGP-NOFO.pdf): not readable by fetch_text (PDF refused); curl timed out. Simpler.grants.gov opportunity listing 093302d1-5ade-4c5b-a90a-ab6e43bcc72b found by search, not tested. checked 2026-12-15",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

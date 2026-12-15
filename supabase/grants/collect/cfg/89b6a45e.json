@@ -1,0 +1,39 @@
+{
+  "id": "89b6a45e-e346-48c1-b6db-4225ff580cca",
+  "name": "USDA Rural Development (Rural Business-Cooperative Service)",
+  "program": "Rural Energy for America Program (REAP), grants and guaranteed loans for renewable energy systems",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://www.federalregister.gov/documents/2026/04/15/2026-07332/notice-of-rescission-of-funding-opportunity-for-the-rural-energy-for-america-program",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Rural+Energy+for+America%22&conditions%5Bagencies%5D%5B%5D=rural-business-cooperative-service&order=newest&per_page=100&fields%5B%5D=title&fields%5B%5D=html_url&fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=abstract",
+    "method": "GET",
+    "items_path": "results",
+    "map": {
+      "external_id": "document_number",
+      "title": "title",
+      "url": "html_url",
+      "description": "abstract",
+      "open_date": "publication_date"
+    },
+    "filter": {
+      "any": ["funding opportunity for the rural energy for america"],
+      "none": ["fiscal years 2025, 2026, and 2027", "rescission"]
+    },
+    "max_items": 10,
+    "auto_vet": false
+  },
+  "collect_note": "Calls come from the Federal Register API (official federal notice index, plain HTTP JSON) for notices by the Rural Business-Cooperative Service that carry the REAP funding-opportunity title. The filter drops the rescinded FY2025-2027 NOFO (89 FR 83449, rescinded by 2026-07332) and the rescission notice itself, so only a new REAP funding notice would be listed; auto_vet is false so each new notice waits as a candidate.",
+  "zero_reason": {
+    "reason": "No REAP grant round is open: the rescission notice says 'The Agency will announce the acceptance of new REAP applications after the updated regulation has been published', and the program page says 'The Agency is not accepting REAP grant applications at this time.' The only title match in the API (2024-23854, FY2025-2027 NOFO) is rescinded, so the none filter removes it.",
+    "url": "https://www.federalregister.gov/documents/2026/04/15/2026-07332/notice-of-rescission-of-funding-opportunity-for-the-rural-energy-for-america-program"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-15 channels: (1) Federal Register API documents.json with agency rural-business-cooperative-service and term 'Rural Energy for America': HTTP 200, 106 results; REAP notices are 2024-23854 (NOFO FY2025-2027, rescinded), 2026-07332 (rescission), 2026-20178 (rule), plus TA notices 2024-03333/2024-04452/2023-14832 (different program). Used as json_api with title filter. (2) rd.usda.gov REAP program page: plain HTTP 403 for the endpoint recon, Chrome renders 10548 chars; 'Application Window: Open' label but 'The Agency is not accepting REAP grant applications at this time. Guaranteed loan applications may be submitted.' No dated call, so no self/cycle route. (3) no RSS or sitemap call listing found on the USDA RD page; page watch not used because the calls route exists.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}
