@@ -1,0 +1,28 @@
+{
+  "id": "d81e4af7-ea57-410d-a010-f4655fe1a7be",
+  "name": "National Science Foundation (NSF), Energy Water Security Initiative",
+  "program": "Establishing Consortia to Advance Energy-Water Security (BAA 49100426R0009; Phase 1 awarded Dec 2026)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.nsf.gov/geo/updates",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": false,
+    "max_items": 10,
+    "list": {
+      "url": "https://www.nsf.gov/geo/updates",
+      "match": "/geo/updates/",
+      "amount": false
+    },
+    "filter": {
+      "any": ["energy-water security", "energy water security", "establishing consortia", "broad agency announcement", "solicitation", "funding opportunity", "request for proposals"],
+      "fields": "title+description"
+    }
+  },
+  "collect_note": "NSF posts this BAA on SAM.gov (needs an API key the crawler lacks, engine_gap: sam_gov key) and on no NSF listing the crawler can read; the GEO Updates news list is watched for a Phase 2 announcement, filtered to call wording, so any hit waits as a candidate.",
+  "expect": { "min_items": 0, "sample": [] },
+  "zero_reason": "No Phase 2 BAA is announced on https://www.nsf.gov/geo/updates (checked 2026-12-18); the Phase 1 call 'Establishing Consortia to Advance Energy-Water Security' (posted 2026-07-23, per https://www.nsf.gov/geo/updates/nsf-invests-projects-secure-american-energy-infrastructure) is closed, and its title matches the filter term 'establishing consortia'.",
+  "evidence": "2026-12-18: nsf.gov/funding/broad-agency-announcements has no program list in its text (6.4k chars, recon verdict html_ok, no endpoint); nsf.gov/funding/opportunities is JavaScript only (thin page); jsonapi 403; sitemap no hits; SAM.gov notice 49100426R0009 is inactive and needs an API key (engine_gap: sam_gov key). GEO Updates list is plain HTML.",
+  "edge_risk": "none",
+  "confidence": "low"
+}

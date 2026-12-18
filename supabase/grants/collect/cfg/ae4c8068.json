@@ -1,0 +1,32 @@
+{
+  "id": "ae4c8068-8e6d-45d3-a791-d6f8cbd6b070",
+  "name": "USDA NIFA, Sun Grant Program",
+  "program": "Sun Grant Program (USDA-NIFA-SGP-011878, ALN 10.320; annual award to the land-grant consortium)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/funding-opportunities/sun-grant-program",
+  "feed_url": null,
+  "adapter_config": {
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Sun Grant Program"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": true,
+    "max_items": 5,
+    "keyword": "Sun Grant"
+  },
+  "collect_note": "Calls are read from Grants.gov search2 by keyword 'Sun Grant' (titles filtered to 'Sun Grant Program'); NIFA posts one NOFO a year (FY26 closed 2026-08-17), so the crawler sees the next one when it is posted.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "zero_reason": "FY26 Sun Grant NOFO USDA-NIFA-SGP-011878 closed 2026-08-17 (https://www.nifa.usda.gov/grants/funding-opportunities/sun-grant-program: 'Closing Date  Monday, August 17, 2026'); no FY27 notice posted yet. With oppStatuses closed|archived added, the same keyword and filter returned that call titled 'Sun Grant Program' (grants.gov/search-results-detail/363424).",
+  "evidence": "2026-12-18: official NIFA page lists FY26 NOFO closed 2026-08-17. Route 1 Grants.gov search2: aln 10.320 returned 0 even with archived statuses, keyword 'Sun Grant' returned the archived FY26 call; oppNum USDA-NIFA-SGP-011878 returned it too. Feed and site JSON: none found by endpoint_recon.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "1b17751a-4ab2-49ae-a8ce-4a9900a80c68",
+  "name": "Lee Kuan Yew Water Prize (PUB Singapore, with Temasek Foundation)",
+  "program": "Lee Kuan Yew Water Prize (biennial; S$300,000 laureate award)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.siww.com.sg/landing-page/nomination-guidelines",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "item": "li.pagelink.li_2",
+      "amount": false,
+      "closed": "(2020|2022|2024|2026)"
+    },
+    "filter": { "any": ["Water Prize", "LKYWP"], "none": ["Laureate", "Council"], "fields": "title" },
+    "max_items": 20,
+    "auto_vet": false
+  },
+  "collect_note": "The prize has no feed or API; every SIWW newsletter and press item is linked in the server-rendered side menu of the nomination page, so the crawler reads that menu and keeps titles naming the Water Prize or LKYWP (laureate and council items dropped); a 2028 call-for-nominations newsletter will appear there. Past rounds (2020-2026) are marked closed by year. The prize is nomination-only and biennial, so the list is empty between calls.",
+  "zero_reason": {
+    "quote": "All submissions should be completed by 15 August 2025, Friday, 6pm (GMT+8) through the online portal",
+    "url": "https://www.siww.com.sg/landing-page/media/lee-kuan-yew-water-prize-2026-media-release-for-call-for-nominations"
+  },
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "2026-12-18 routes: no feed or sitemap-based call list on siww.com.sg; endpoint_recon (no-chrome) found only the side-menu newsletter list (li.pagelink.li_2, 40 items) which is used here with a title filter tested against the last calls 'Nominations Open for #LKYWP2026' and 'Lee Kuan Yew Water Prize 2024 Opens Nomination + ...' (both pass; Laureate items dropped).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "a2cfc107-6615-4f81-a1ad-67b3a2a8f820",
+  "name": "Deutsche Bundesstiftung Umwelt (DBU, German Federal Environmental Foundation)",
+  "program": "Project funding: funding topics and international projects",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.dbu.de/en/promotion/project-funding/international-projects/",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://www.dbu.de/en/topics/funding-initiatives/",
+      "match": "/en/topics/funding-initiatives/[a-z][a-z-]+/?$",
+      "skip": "circulaid|circular-economy|corona|dilemmas|textile"
+    },
+    "max_items": 15,
+    "auto_vet": false
+  },
+  "collect_note": "DBU project funding is open all year with no calls list, so the crawler reads the 'Current funding initiatives' page (time-limited themed initiatives such as energy storage and digital nature landscape), keeps each current initiative link (the five listed as completed are skipped) and stores them as hidden candidates for review; the funder page is fetched second for text.",
+  "expect": {
+    "min_items": 1,
+    "sample": []
+  },
+  "evidence": "2026-12-18: wp-json/wp/v2/types answers (WordPress) but exposes only post and page, no call type; no RSS feed for calls; /en/sitemap.xml lists 43 /promotion/ pages (not calls); ld_json holds only breadcrumbs; endpoint_recon (no chrome) found nothing better. The initiatives index at /en/topics/funding-initiatives/ is server-rendered HTML with one link per current initiative, so html list in anchor mode is used.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

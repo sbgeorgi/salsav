@@ -95,3 +95,6 @@ BIRD Energy Center row may collect the General Program feed; NYSERDA PON 6206 pa
 Workflow wf_5dda0449-b84 (52 agents). 11 new listed (target 5): NIFA Future Proofing Plants 0c0c1974, NIFA TCRGP 9a8dce32, NIFA AG2PI 9dc7f1ac, NSF GCR 7dee7a6a, NSF TCUP 3dd8b401, USDA RD REAP 89b6a45e, RUS PART b5f0bd60, Reclamation TAP 119b4d7b, Innovate UK Energy Catalyst 6a128ecb, Almarai Prize e866072c (page watch), NIFA SAC 227d8b55 (UNVERIFIED: local ECONNRESET; probe 1195 pending). Probes 1193/1194 ok and verified. Step 8 candidate calls not worked (wall time exceeded). Workflow reported only 3 listed because subagents omitted funder_id: count from the DB.
 ## Next step
 Probe and verify 227d8b55; work candidate calls (step 8); DOE cactus pear 7c84eefc hidden candidate; EPRI GraphQL needs engine limit support.
+
+## discovery-2026-12-18
+5 new funders listed, all production-probed ok and verified: NSF Energy Water Security Initiative (d81e4af7, fit 92), IAF (29fcbbc3, 49), DBU (a2cfc107, 53), USDA NIFA Sun Grant (ae4c8068, 48), Lee Kuan Yew Water Prize (1b17751a, 42). Rejected: IAI, Villum. Skipped for time: reverify, backfill, step 8. Shard 4 had 5 funders overdue >1 day. Leads not registered: Kellogg, Grand Challenges Canada Nexa, Swedish Research Council. Engine gap: NSF BAA on SAM.gov needs API key.

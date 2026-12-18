@@ -1,0 +1,36 @@
+{
+  "id": "29fcbbc3-72ce-4393-9072-afa861d8e6ab",
+  "name": "Inter-American Foundation (IAF)",
+  "program": "IAF grants to community-led organizations in Latin America and the Caribbean (rolling; US$25,000-400,000)",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://www.iaf.gov/apply-for-grant/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": false,
+    "url": "https://www.iaf.gov/wp-json/wp/v2/pages?slug=apply-for-grant&_fields=id,link,title,content",
+    "method": "GET",
+    "items_path": "$",
+    "map": {
+      "external_id": "link",
+      "title": "title.rendered",
+      "url": "link",
+      "description": "content.rendered"
+    },
+    "max_items": 1
+  },
+  "collect_note": "IAF accepts applications all year and its apply page (1.3 MB of HTML, past the 600,000-character parse limit, so the html adapter reads no text) is read through the WordPress REST pages endpoint; the crawler tracks that one standing call and its special-calls text. Candidate only, no dates.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "Apply for Grant",
+        "deadline": null,
+        "url": "https://www.iaf.gov/apply-for-grant/"
+      }
+    ]
+  },
+  "evidence": "checked 2026-12-18. Official API: none (GovGrants Salesforce portal, login). Feeds: /feed/ is an empty channel; wp-json posts empty. HTML list: apply page is 1,312,947 bytes, html adapter text_len 0 (fetchability js_required). Templates/embedded ld_json via endpoint_recon: 0 items. Working route: wp-json/wp/v2/pages?slug=apply-for-grant (HTTP 200).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}
