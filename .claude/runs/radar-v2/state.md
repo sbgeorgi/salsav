@@ -98,3 +98,8 @@ Probe and verify 227d8b55; work candidate calls (step 8); DOE cactus pear 7c84ee
 
 ## discovery-2026-12-18
 5 new funders listed, all production-probed ok and verified: NSF Energy Water Security Initiative (d81e4af7, fit 92), IAF (29fcbbc3, 49), DBU (a2cfc107, 53), USDA NIFA Sun Grant (ae4c8068, 48), Lee Kuan Yew Water Prize (1b17751a, 42). Rejected: IAI, Villum. Skipped for time: reverify, backfill, step 8. Shard 4 had 5 funders overdue >1 day. Leads not registered: Kellogg, Grand Challenges Canada Nexa, Swedish Research Council. Engine gap: NSF BAA on SAM.gov needs API key.
+
+## discovery-2026-12-22
+Workflow wf_97a48d1b-b24 (32 agents). 14 new listed and probed ok/verified (probes 1417, 1418, 1420): 14 over target 5 and 2 over the 12 cap (one parallel vet batch). Reverify 6 kept; NIFA SAC, EPRI, Future Drought Fund sources fixed; 17 candidate calls rejected, 5 confirmed, NFWF Pecos left (rejecting cycle:2027 is sticky).
+## Next step
+Shard 4 capacity (backlog B7a2722, needs SQL); IAF paused, re-verify; DBU config needs a filter; engine fixes: grants_gov `aln` ignored by search2 (cfda works), forecast.estApplicationResponseDate unread.

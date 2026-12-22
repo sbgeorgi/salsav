@@ -1,0 +1,22 @@
+{
+  "id": "246868cc-c930-4961-9874-687449e9e317",
+  "name": "Kuwait Foundation for the Advancement of Sciences (KFAS)",
+  "program": "Al-Sumait Prize for African Development (Food Security field)",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://www.alsumaitprize.org/nominations/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": false,
+    "self": {
+      "title": "Al-Sumait Prize for African Development (Food Security)",
+      "deadline_regex": "cycle\\s+is\\s+Food\\s+Security[\\s\\S]*?accepted\\s+until\\s+(?:\\w+,\\s+)?([A-Z][a-z]+\\s+\\d{1,2},\\s+20\\d{2})"
+    }
+  },
+  "collect_note": "Reads the nominations page, which states each cycle's subject and closing date; a call is created only when the subject is Food Security. WordPress news JSON rejected: no post announced the 2024 or 2026 nomination openings.",
+  "expect": { "min_items": 0, "sample": [] },
+  "zero_reason": "\"The subject for the 2026 prize cycle is Education\" (https://www.alsumaitprize.org/nominations/); no Food Security round is open.",
+  "evidence": "API: none; feed /feed/ 200 without items; wp-json/wp/v2/news 200, announces only some openings; portal prizes.kfas.org.kw HTTP 403; wp-json/wp/v2/posts empty; program page /nominations/ used; checked 2026-12-22",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

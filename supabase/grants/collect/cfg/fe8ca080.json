@@ -3,22 +3,15 @@
   "name": "Australian Government (Future Drought Fund)",
   "program": "Drought Resilience Innovation Challenges Pilot Program",
   "mode": "calls",
-  "adapter": "html",
+  "adapter": "rss",
   "url": "https://www.agriculture.gov.au/agriculture-land/farm-food-drought/drought/future-drought-fund/drought-resilience-innovation-challenges",
-  "feed_url": null,
+  "feed_url": "https://www.grants.gov.au/public_data/rss/rss.xml",
   "adapter_config": {
-    "list": {
-      "url": "https://www.agriculture.gov.au/agriculture-land/farm-food-drought/drought/future-drought-fund/programs",
-      "match": "Drought Resilience Innovation Challenges",
-      "detail": {
-        "max": 1,
-        "closed": "Applications closed"
-      }
-    },
+    "filter": { "any": ["Future Drought Fund", "Drought Resilience"] },
     "max_items": 10,
     "auto_vet": false
   },
-  "collect_note": "Blocker: bot_protection. agriculture.gov.au drops non-browser clients (plain HTTP times out with 0 bytes or resets, 3 UAs and headers tried, incl. robots.txt, programs listing, sitemap, news RSS; adapter_check 2026-12-11 HTTP 403); headless Chrome loads the pages. GrantConnect Go/List: 119 records, no filter works, no drought call, DAFF 2; forecast 404. Single $20m round: Applications closed, recipients announced (minister release 26 Jun 2026), no second round found (WebSearch 2026-12-11). Program looks closed for good; main decides demotion. Checked 2026-12-11.",
+  "collect_note": "Calls come from GrantConnect's public RSS feed of Australian grant opportunities, filtered to Future Drought Fund and drought resilience (none on 2026-12-22); agriculture.gov.au drops non-browser clients. The pilot's recipients are announced and no second round is known.",
   "zero_reason": {
     "quote": "Drought Resilience Innovation Challenges Pilot Program recipients have been announced.",
     "url": "https://www.agriculture.gov.au/agriculture-land/farm-food-drought/drought/future-drought-fund/drought-resilience-innovation-challenges"
@@ -27,7 +20,7 @@
     "min_items": 0,
     "sample": []
   },
-  "evidence": "2026-11-27: endpoint_recon verdict none (site timeout/reset). curl plain: programs, program page, robots, sitemap, news RSS all timeout (0 bytes); agriculture.gov.au http 301 then reset. web act (headless Chrome) program page 200: 'Applications closed', 'recipients have been announced', page updated 16 Sep 2026. GrantConnect Go/List 200 (plain), 119 records over 8 pages, 15 per page, searchText/Agency params ignored, DAFF 2 records, zero drought. Go/Forecast 404. communitygrants.gov.au grant search: JS-rendered, no call text in HTML. data.gov.au package_search 404.",
+  "evidence": "2026-12-22: https://www.grants.gov.au/public_data/rss/rss.xml HTTP 200, 125 items, robots.txt allows /public_data/; adapter_check ok true http 200 count 0 with the filter, count 10 with a control filter on GO87 (engine parses the feed); no item names Future Drought Fund or drought resilience. Filter matches the last known call title. zero_reason quote captured 2026-12-11 (headless Chrome), not re-fetched. Earlier routes (2026-11-27 and 12-11): agriculture.gov.au pages, sitemap and news RSS time out for plain HTTP; GrantConnect Go/List filters ignored; Go/Forecast 404; business.gov.au 404; communitygrants.gov.au JS-rendered; data.gov.au package_search 404.",
   "edge_risk": "bot_protection",
-  "confidence": "low"
+  "confidence": "medium"
 }

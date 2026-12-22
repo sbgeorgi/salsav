@@ -1,0 +1,26 @@
+{
+  "id": "cfed8196-f602-4374-815c-69397e2006e5",
+  "name": "BIRD Foundation (US-Israel Binational Industrial Research and Development)",
+  "program": "BIRD Energy (US-Israel cooperative energy R&D projects)",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://www.birdf.com/bird_programs/energy/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": true,
+    "self": {
+      "title": "BIRD Energy call for U.S.-Israel joint energy proposals (executive summary)",
+      "deadline_regex": "Information\\s+Executive Summaries\\s+\\(using BIRD.{1,8}s template\\)\\s+([A-Z][a-z]+ \\d{1,2}, \\d{4})"
+    }
+  },
+  "collect_note": "Reads the BIRD Energy program page twice a day and takes the executive-summary date from its Information block, not the general BIRD dates further down the page. The 2026 round closed on July 22, 2026, so no call is listed until a new date is posted.",
+  "zero_reason": {
+    "quote": "July 22, 2026",
+    "url": "https://www.birdf.com/bird_programs/energy/",
+    "filter_test": "deadline_regex captures the Information block's executive-summary date (July 22, 2026, past on 2026-12-22, so no open call)"
+  },
+  "expect": { "min_items": 0, "sample": [] },
+  "evidence": "Checked 2026-12-22: program page HTTP 200 static HTML; /bird-energy/ is 404. WP REST /wp-json/wp/v2/updates holds 4 posts, all General Program calls or press releases, none for BIRD Energy (the listed Energy Center row already reads it). /feed/ is news only. WP REST search finds only events, news and the program page for BIRD Energy. The call PDF is not read by the engine. Not a US federal or EU portal posting checked by endpoint_recon (no working channel).",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

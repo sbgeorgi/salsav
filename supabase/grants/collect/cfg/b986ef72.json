@@ -1,0 +1,34 @@
+{
+  "id": "b986ef72-8863-463c-a676-c9c02f06ad7e",
+  "name": "New Mexico Economic Development Department (Technology and Innovation Office)",
+  "program": "Research, Development and Deployment Fund: Targeted Federal Match",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://edd.newmexico.gov/divisions-and-offices/tio/targeted-federal-match/",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://edd.newmexico.gov/wp-json/wp/v2/pages?search=match&per_page=50&_fields=id,link,title,excerpt",
+    "items_path": "$",
+    "map": {
+      "external_id": "id",
+      "title": "title.rendered",
+      "url": "link",
+      "description": "excerpt.rendered"
+    },
+    "filter": {
+      "any": ["targeted federal match", "federal match", "match and leverage", "match & leverage", "re:track\\s*2"],
+      "fields": "title"
+    },
+    "also_page": true,
+    "auto_vet": true,
+    "max_items": 5
+  },
+  "collect_note": "The department's WordPress pages JSON, filtered by title to the RD&D Fund match solicitation pages; the rolling call has no deadline, and a closed page would still read as open.",
+  "expect": {
+    "min_items": 1,
+    "sample": [{ "title": "Targeted Federal Match", "deadline": null, "url": "https://edd.newmexico.gov/divisions-and-offices/tio/targeted-federal-match/" }]
+  },
+  "evidence": "2026-12-22: no official API or Grants.gov route (state fund). /feed/ 200 RSS, newest 10 posts with no solicitation: not used. wp-json/wp/v2/pages 200 lists the solicitation page: used. wp/v2/project press releases carry the 2026-07-13 opening under an unrelated title: not used. nmedd-tio.submittable.com/submit HTTP 403 over plain HTTP. Sitemap has no calls section. RD&D Fund page cards (Divi markup, no per-call wrapper): not used.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

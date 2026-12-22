@@ -1,0 +1,39 @@
+{
+  "id": "f13c9e1c-76fe-47d0-8922-3d3b882d075f",
+  "name": "Leona M. and Harry B. Helmsley Charitable Trust",
+  "program": "Vulnerable Children in Sub-Saharan Africa: smallholder agriculture",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://helmsleytrust.org/our-focus-areas/vulnerable-children-in-sub-saharan-africa/",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://helmsleytrust.org/request-for-proposals/",
+      "match": "/request_for_proposal/",
+      "detail": {
+        "max": 3,
+        "deadline_regex": "([A-Z][a-z]+\\s+\\d{1,2},\\s*\\d{4})\\s*:\\s*(?:Concept Notes?|Letters? of Intent|Proposals?|Applications?)\\s+due"
+      }
+    },
+    "filter": {
+      "any": [
+        "sub-saharan",
+        "smallholder",
+        "agricultur",
+        "farm",
+        "ethiopia",
+        "ghana",
+        "burkina",
+        "zambia",
+        "irrigat",
+        "livelihood"
+      ]
+    }
+  },
+  "collect_note": "Reads the Helmsley request-for-proposals listing page and keeps only RFPs about Sub-Saharan Africa or farming; none is listed today (the one open RFP is type 1 diabetes). The RFP sitemap errors when the filter matches nothing, WP REST answers 401 and the RFP post type has no feed.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "\"To that end, Helmsley does not accept unsolicited grant proposals.\" https://helmsleytrust.org/grantee-resources/ ; the RFP listed at https://helmsleytrust.org/request-for-proposals/ is \"Understanding Disease Progression in Individuals with a Single Islet Autoantibody\" (type 1 diabetes)."
+  },
+  "evidence": "2026-12-22: request_for_proposal-sitemap.xml HTTP 200 (listed in sitemap_index.xml, 3 RFPs, all type 1 diabetes; adapter_check ok false with the filter: no call URL matches, so not used); /request-for-proposals/ HTTP 200 shows the same current T1D RFP; /wp-json/wp/v2/request_for_proposal 401; /request_for_proposal/feed/ 404; program page news cards are grant announcements, not calls (endpoint_recon); no portal listing open calls without login (applications go through Fluxx). Listing tested unfiltered: 1 item (the T1D RFP, page read: concept notes due January 20, 2027); filtered: 0. No past Sub-Saharan Africa RFP found to test the filter words against."
+}

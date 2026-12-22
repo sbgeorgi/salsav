@@ -1,0 +1,31 @@
+{
+  "id": "a9155c0e-7012-45a3-9b6d-c7868455cc41",
+  "name": "USDA National Institute of Food and Agriculture (NIFA)",
+  "program": "Beginning Farmer and Rancher Development Program (BFRDP)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/funding-opportunities/beginning-farmer-rancher-development-program",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Beginning Farmer and Rancher Development Program",
+    "agencies": "USDA-NIFA",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": ["Beginning Farmer"],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": true,
+    "max_items": 10
+  },
+  "collect_note": "Reads Grants.gov search2 (keyword, agency USDA-NIFA, title filter 'Beginning Farmer'); no round is open now (USDA-NIFA-BFR-011336 closed June 16, 2026). The NIFA program page is not fetched: NIFA pages have timed out on the production crawler.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "Grants.gov search2 shows USDA-NIFA-BFR-011336 'Beginning Farmer and Rancher Development Program' archived, closeDate 06/16/2026 (https://www.grants.gov/search-results-detail/362376); the NIFA program page says 'Closing Date  Tuesday, June 16, 2026'. The title filter was tested against that call's title with archived statuses included.",
+    "sample": []
+  },
+  "evidence": "2026-12-22: C4-1 POST https://api.grants.gov/v1/api/search2 keyword 'Beginning Farmer and Rancher Development' -> yearly ALN 10.311 rounds 2010-2024 and 2026, latest archived, used. The adapter_config key aln is ignored by search2 (853 hits = all NIFA; only cfda filters, which the adapter does not send), so keyword is used. Program page fetch_text OK locally; not used as source (sibling NIFA page timed out in production). endpoint_recon exceeded 240 s with no output, so feed and site JSON routes were not checked further.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

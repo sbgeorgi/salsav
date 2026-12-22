@@ -1,0 +1,41 @@
+{
+  "id": "aa614809-f868-44a4-a71c-52cd9002b66b",
+  "name": "California Department of Food and Agriculture (CDFA), Specialty Crop Block Grant Program Office",
+  "program": "Specialty Crop Block Grant Program (California SCBGP)",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://www.cdfa.ca.gov/Specialty_Crop_Competitiveness_Grants/",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://data.ca.gov/api/3/action/datastore_search?resource_id=111c8c88-21f6-453c-ae2c-b4785a0624f5&q=specialty+crop+block&limit=100",
+    "method": "GET",
+    "items_path": "result.records",
+    "map": {
+      "external_id": "PortalID",
+      "title": "Title",
+      "url": "GrantURL",
+      "description": "Purpose",
+      "deadline": "ApplicationDeadline",
+      "open_date": "OpenDate",
+      "status": "Status"
+    },
+    "status_map": { "active": "open", "forecasted": "forecasted", "closed": "closed" },
+    "filter": { "any": ["specialty crop block grant"], "fields": "title" },
+    "max_items": 10,
+    "auto_vet": true
+  },
+  "collect_note": "Reads the California Grants Portal open-data API (data.ca.gov datastore) twice a day for CDFA Specialty Crop Block Grant rounds, with status, open and due dates. The 2027 concept round closed 2026-09-21; the 2028 round should appear about August 2027.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "2027 Specialty Crop Block Grant Program",
+        "deadline": "2026-09-21",
+        "url": "https://www.cdfa.ca.gov/Specialty_Crop_Competitiveness_Grants/docs/2027_RFCP.pdf"
+      }
+    ]
+  },
+  "evidence": "2026-12-22: data.ca.gov datastore_search (resource 111c8c88-21f6-453c-ae2c-b4785a0624f5, q=specialty crop block) HTTP 200 JSON, 8 CDFA rounds 2021-2027, newest '2027 Specialty Crop Block Grant Program' closed, ApplicationDeadline 2026-09-21 09:00:00, matching the official schedule 'Concept Proposals Due September 21, 2026'. Program page is static HTML; its schedule shows Phase II (invited) due January 11, 2027.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

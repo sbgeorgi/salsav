@@ -1,0 +1,24 @@
+{
+  "id": "81b8dc10-0e2d-4368-a657-d6507e24bfac",
+  "name": "VinFuture Foundation",
+  "program": "VinFuture Prize (Grand Prize and three Special Prizes)",
+  "mode": "cycle",
+  "adapter": "html",
+  "url": "https://vinfutureprize.org/vinfuture-prize-nomination/",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": true,
+    "self": {
+      "title": "VinFuture Prize nominations",
+      "deadline_regex": "deadline\\s+for\\s+nomination\\s+submissions\\s+for\\s+the\\s+\\d{4}\\s+VinFuture\\s+Prizes\\s+is\\s+[^A-Z]{0,20}(?:PM|AM)?,?\\s*([A-Z][a-z]+\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4})"
+    }
+  },
+  "collect_note": "Cycle: the nomination page states the yearly nomination deadline. No calls listing exists: the main feed has no items, the WordPress REST API needs a login, and call news posts carry no structured deadline.",
+  "expect": {
+    "min_items": 1,
+    "sample": [{ "title": "VinFuture Prize nominations", "deadline": "2027-04-14", "url": "https://vinfutureprize.org/vinfuture-prize-nomination/" }]
+  },
+  "evidence": "C4-1 no official API or Grants.gov route; C4-2 /feed/ HTTP 200 with 0 items; C4-3 /wp-json/wp/v2 returns rest_login_required; C4-4 no calls listing, only news-insights posts (news-insights-sitemap.xml, 510 URLs, one call announcement per season, no structured deadline); C4-5 nomination page HTTP 200 states the 2027 deadline; checked 2026-12-22",
+  "edge_risk": "none",
+  "confidence": "high"
+}

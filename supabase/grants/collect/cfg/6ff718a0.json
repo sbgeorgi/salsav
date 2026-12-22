@@ -1,0 +1,24 @@
+{
+  "id": "6ff718a0-20f2-4008-8b69-82c58fe9f74c",
+  "name": "U.S. Economic Development Administration",
+  "program": "FY 2027 Build to Scale (EDA-B2S-2027)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.grants.gov/search-results-detail/364206",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Build to Scale",
+    "agencies": "DOC-EDA",
+    "detail": true,
+    "auto_vet": true,
+    "filter": { "any": ["build to scale"], "fields": "title" }
+  },
+  "collect_note": "Grants.gov search2 API, EDA agency with keyword and title filter Build to Scale; finds this and later years' B2S notices. eda.gov returns HTTP 403 to scripts.",
+  "expect": {
+    "min_items": 1,
+    "sample": [{ "title": "FY 2027 Build to Scale Notice of Funding Opportunity", "deadline": "2027-02-26", "url": "https://www.grants.gov/search-results-detail/364206" }]
+  },
+  "evidence": "Grants.gov search2: HTTP 200, one posted B2S notice (364206), used; eda.gov program, funding, news and rss.xml pages: HTTP 403; site JSON, portal, calls listing on eda.gov unreachable for the same 403; checked 2026-12-22",
+  "edge_risk": "none",
+  "confidence": "high"
+}

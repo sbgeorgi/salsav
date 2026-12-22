@@ -1,0 +1,29 @@
+{
+  "id": "206ef863-77c5-42b3-9dcb-a9f8a69b5171",
+  "name": "FAPESP (Sao Paulo Research Foundation)",
+  "program": "FAPESP and NSF Directorate for Geosciences joint proposals (Regular and Thematic Grants)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://fapesp.br/17293/submissoes-fapespnsf-national-science-foundation-estados-unidos",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://fapesp.br/calls",
+      "match": "National Science Foundation|\\bNSF\\b"
+    },
+    "filter": {
+      "any": ["National Science Foundation", "re:\\bNSF\\b"],
+      "all": ["Geosci"],
+      "fields": "title"
+    },
+    "auto_vet": true
+  },
+  "collect_note": "Reads FAPESP's list of open calls (fapesp.br/calls) and keeps the National Science Foundation Geosciences entry, which is open all year and carries no deadline; no feed, sitemap or site JSON lists calls.",
+  "expect": {
+    "min_items": 1,
+    "sample": [{ "title": "FAPESP - National Science Foundation, Directorate for Geosciences", "deadline": null, "url": "https://fapesp.br/17293" }]
+  },
+  "evidence": "API: none found (endpoint_recon saw only /check-fapesp); feed: no RSS or Atom link on /calls; site JSON: no wp-json; sitemap.xml 404; html list on fapesp.br/calls HTTP 200 used; checked 2026-12-22",
+  "edge_risk": "none",
+  "confidence": "high"
+}

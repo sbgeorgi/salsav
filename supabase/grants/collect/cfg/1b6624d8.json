@@ -16,7 +16,7 @@
     "auto_vet": false,
     "max_items": 20
   },
-  "collect_note": "Reads the Open and Upcoming Funding Opportunities lists on the DOE funding page (now under the Integrated Energy Systems Office) and keeps notices whose title names agrivoltaics, agriculture, farms, wildlife, ecosystems or grazing; nothing matching is listed today (the open notices are space photovoltaics and a tribal energy prize, and the upcoming list is empty), so a new agrivoltaics notice appears as a candidate once listed. engine_gap: DOE eXCHANGE opportunity list (embedded script array in a 24 MB page) https://exchange.energy.gov/Default.aspx, the complete DOE notice list, which no adapter reads.",
+  "collect_note": "DOE funding page, Open and Upcoming lists, kept when the title names agrivoltaics, farms, wildlife or grazing. Checked 2026-12-22 without the title filter: 2 open notices (space photovoltaics agreement, Tribal Energy prize), neither agrivoltaics, so zero is correct. engine_gap: DOE eXCHANGE list (script array in a 24 MB page) https://exchange.energy.gov/Default.aspx",
   "zero_reason": {
     "quote": "There are no upcoming funding opportunities at this time.",
     "url": "https://www.energy.gov/eere/solar/funding-opportunities",

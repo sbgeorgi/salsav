@@ -24,7 +24,7 @@
     "quote": "Although there will be no funding for new DISES awards in Fiscal Year 2025, support for research on interactions between human and environmental systems will continue through other programs across the Foundation.",
     "url": "https://www.nsf.gov/funding/opportunities/dises-dynamics-integrated-socio-environmental-systems/13681/announcements/105012"
   },
-  "collect_note": "The NSF funding announcements feed is read twice a day for a new DISES call or a successor human-environment systems solicitation (title words socio-environmental, DISES, sustainable regional systems, coupled natural and human, food-energy nexus). Nothing is open today because NSF concluded DISES after FY2024; the feed carries no deadlines, so a new call's date may need adding by hand.",
+  "collect_note": "NSF funding feed read twice a day for a new DISES call or a successor human-environment solicitation (by title words). Checked 2026-12-22 without the title filter: the feed lists 20 items, none DISES or a successor, so zero is correct. The feed carries no deadlines, so a new call's date may need adding by hand.",
   "expect": {
     "min_items": 0,
     "sample": []

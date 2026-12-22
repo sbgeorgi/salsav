@@ -2,23 +2,32 @@
   "id": "227d8b55-9865-4104-a498-80669a3e862d",
   "name": "USDA National Institute of Food and Agriculture (NIFA)",
   "program": "Supplemental and Alternative Crops (SAC)",
-  "mode": "cycle",
-  "adapter": "html",
+  "mode": "calls",
+  "adapter": "grants_gov",
   "url": "https://www.nifa.usda.gov/grants/funding-opportunities/supplemental-alternative-crops",
   "feed_url": null,
   "adapter_config": {
+    "keyword": "Supplemental and Alternative Crops",
+    "agencies": "USDA-NIFA",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Supplemental and Alternative Crops"
+      ],
+      "fields": "title"
+    },
     "auto_vet": true,
-    "self": {
-      "title": "NIFA Supplemental and Alternative Crops (SAC) Notice of Funding Opportunity",
-      "deadline_regex": "Closing Date\\s+(?:[A-Za-z]+,\\s+)?([A-Z][a-z]+ \\d{1,2}, \\d{4})"
-    }
+    "detail": true,
+    "max_items": 10
   },
-  "collect_note": "Reads the SAC program page. The page carries one NOFO at a time (Posted Date, Closing Date, Funding Opportunity Number). The last one, USDA-NIFA-OP-011756, closed June 25, 2026, so no item is produced now; a new Closing Date on the page yields the next call. No feed, sitemap or JSON route was found (sitemap.xml and rss.xml did not answer from this PC; endpoint_recon did not finish).",
-  "zero_reason": {
-    "quote": "Closing Date  Thursday, June 25, 2026",
-    "url": "https://www.nifa.usda.gov/grants/funding-opportunities/supplemental-alternative-crops",
-    "filter_test": "deadline_regex matches 'Closing Date  Thursday, June 25, 2026' (date 2026-06-25, past, so no item)"
+  "collect_note": "Reads Grants.gov search2 (agency USDA-NIFA, keyword and title filter 'Supplemental and Alternative Crops'); no round is open now (last USDA-NIFA-OP-011756 closed June 25, 2026). The NIFA program page is not fetched: it timed out on the production crawler.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "Grants.gov search2 oppNum USDA-NIFA-OP-011756 shows oppStatus archived, closeDate 06/25/2026 (https://www.grants.gov/search-results-detail/362324); the NIFA program page says 'Closing Date  Thursday, June 25, 2026'. The title filter was tested against that call's title 'Supplemental and Alternative Crops' with archived statuses included.",
+    "sample": []
   },
-  "expect": { "min_items": 0, "sample": [] },
-  "evidence": "Channels tried 2026-12-15: page GET HTTP 200 static HTML, fetch_text shows the NOFO block; funding-opportunities listing names SAC but lists no calls (program names only); sitemap.xml and rss.xml timed out from this PC (curl 28); endpoint_recon timed out twice (with and without Chrome), so its output is not used."
+  "evidence": "2026-12-22: POST https://api.grants.gov/v1/api/search2 keyword 'Supplemental and Alternative Crops' -> yearly SAC rounds 2010-2023 and 2026, latest USDA-NIFA-OP-011756 archived (ALN 10.200, shared by other special research grants, so filtered by title). Program page: fetch_text OK locally, but production last_error 'request timed out' with 5 consecutive failures. endpoint_recon --no-chrome exceeded 120 s. 2026-12-15: funding-opportunities listing names SAC but lists no calls; sitemap.xml and rss.xml timed out.",
+  "edge_risk": "none",
+  "confidence": "high"
 }

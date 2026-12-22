@@ -1,0 +1,27 @@
+{
+ "id": "ce616901-c908-4c58-bece-0dae959ee69a",
+ "name": "CDC National Institute for Occupational Safety and Health (NIOSH)",
+ "program": "Centers for Agriculture, Forestry, and Fishing Safety and Health (U54), RFA-OH-27-047",
+ "mode": "calls",
+ "adapter": "grants_gov",
+ "url": "https://simpler.grants.gov/opportunity/ea6d9f3d-6f68-4eb7-9afd-5000d2e3a3c8",
+ "feed_url": null,
+ "adapter_config": {
+  "aln": "93.262",
+  "keyword": "Centers Agriculture Forestry Fishing Safety Health",
+  "oppStatuses": "forecasted|posted",
+  "rows": 25,
+  "filter": { "any": ["Centers for Agriculture, Forestry", "Centers for Agricultural Safety"], "fields": "title" },
+  "auto_vet": true,
+  "detail": true,
+  "max_items": 5
+ },
+ "collect_note": "NIOSH agriculture, forestry and fishing center competitions are read from Grants.gov search2 (ALN 93.262 plus keyword, titles limited to the center program), so the RFA-OH-27-047 forecast, its posted NOFO and the next recompete are picked up. engine_gap: forecast due date (fetchOpportunity forecast.estApplicationResponseDate) is not read, so a forecasted item has no deadline.",
+ "expect": {
+  "min_items": 1,
+  "sample": [{ "title": "NIOSH Centers for Agriculture, Forestry, and Fishing Safety and Health (U54)", "deadline": "2027-03-08", "url": "https://www.grants.gov/search-results-detail/363195" }]
+ },
+ "evidence": "2026-12-22: 1 Grants.gov search2 oppNum RFA-OH-27-047 returns the forecast (id 363195), used with ALN and title filter; filter also matches the last known title 'NIOSH Centers for Agricultural Safety and Health' (RFA-OH-22-002, archived). 2-3 no funder feed or site JSON tried beyond endpoint_recon (--no-chrome), which proposed only cycle reads of the forecast page. 4 https://www.cdc.gov/niosh/extramural-programs/php/about/ag-centers.html is a centers overview, not a call list. 5 simpler.grants.gov page is one NOFO only and would miss the next recompete.",
+ "edge_risk": "none",
+ "confidence": "high"
+}

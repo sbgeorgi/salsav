@@ -10,40 +10,44 @@
     "url": "https://apim.epri.com/partner/graphql/v2?subscription-key=dd2b0fa52cab4d919c9451abdd9d3646",
     "method": "POST",
     "body": {
-      "query": "query($preview:Boolean,$locale:String){pageCollection(preview:$preview,locale:$locale){items{...P}}} fragment P on Page{title slug sys{id} content{...C}} fragment C on PagePreConfiguredTemplates{templateDataSource{...E}} fragment E on Entry{__typename sys{id}}",
+      "query": "query($preview:Boolean,$locale:String){pressReleaseLanding(id:\"4ZmTDmJFUIOciU0O6oKqOK\",preview:$preview,locale:$locale){contentCollection(limit:100){items{... on PressRelease{title date sys{id}}}}}}",
       "variables": {
         "preview": false,
         "locale": "en-US"
       }
     },
-    "items_path": "data.pageCollection.items",
+    "items_path": "data.pressReleaseLanding.contentCollection.items",
     "map": {
       "external_id": "sys.id",
-      "title": "title",
-      "description": "content.templateDataSource.sys.id"
+      "title": "title"
     },
     "filter": {
       "any": [
-        "university rfp",
         "university global research",
-        "university research award"
+        "university research award",
+        "university rfp"
       ],
       "all": [
-        "re:[A-Za-z0-9]{20,}"
-      ]
+        "re:appl|open|proposal|rfp|call for"
+      ],
+      "none": [
+        "opens 2024 applications"
+      ],
+      "fields": "title"
     },
     "max_items": 10
   },
-  "collect_note": "Blocked, not collectable: the calls would come from EPRI's Contentful entry 'University RFP' (empty, content null on 2026-12-15) read through the apim.epri.com GraphQL gateway, which returns all 147 entries and ignores limit, so the json_api read fails the 100-row cap. epri.com/robots.txt disallows all generic crawlers (User-agent * Disallow /), so the site-page, sitemap and page-watch routes are robots_blocked and were not used around that.",
+  "collect_note": "EPRI's own press release list (newest 100) read as JSON from the apim.epri.com GraphQL gateway, filtered to University Global Research Award calls; titles only, so a hit needs its link and deadline read by a later run. The University RFP entry itself is empty and epri.com robots.txt disallows generic crawlers, so site pages are not read.",
   "zero_reason": {
-    "reason": "EPRI's CMS entry 'University RFP' (slug university-rfp) has no content and the 2025 call PDFs (restservice.epri.com/publicattachment/91383, 91384, 94161) return 404; the site is a JavaScript app so no verbatim quote can be fetched with fetch_text.py",
-    "url": "https://www.epri.com/university-rfp"
+    "reason": "No call announced since the 2024 round: among the newest 100 press releases (read 2026-12-22) the only University Global Research Award title is the 2024-02 announcement, excluded as a past round; the University RFP entry has content null.",
+    "quote": "EPRI Announces Recipients of 2023 University Global Research Awards; Opens 2024 Applications",
+    "url": "https://apim.epri.com/partner/graphql/v2"
   },
   "expect": {
     "min_items": 0,
     "sample": []
   },
-  "evidence": "2026-11-13 channels: (1) epri.com/university-rfp is a React shell (9 chars over HTTP). (2) The site JS (main.3cd53501.chunk.js) calls https://apim.epri.com/partner/graphql/v2 with header Ocp-Apim-Subscription-Key (a public key embedded in the bundle); the same key also works as query parameter subscription-key (HTTP 200), which the json_api adapter can send because it has no header option; introspection is disabled. (3) pageCollection returns 147 Contentful pages incl. title 'University RFP' slug university-rfp sys.id 5eYHiC9PcUrf3GmJg38cZ8 with content null (unpublished/empty); all other pages have content. Query arguments (where, limit, skip) are ignored by the gateway so the whole collection is returned each time and the filter picks the page; first 100 items are read, the page is item 12. (4) pressReleaseLanding id 4ZmTDmJFUIOciU0O6oKqOK lists 217 press releases (newest 2026-11-10); the only university award one is 'EPRI Announces Recipients of 2023 University Global Research Awards; Opens 2024 Applications' (2024-02-20): no 2025 or 2026 round was announced there. (5) restservice.epri.com/publicattachment/{91383,91384,94161} (2025 call documents found by web search) return 404; 84836 (older University Research Award template) still 200. (6) sitemap.xml 635 URLs, no university entries; no RSS; web search finds no 2026 call, last known cycle: 2025 call with a 1 June 2025 deadline (secondary sources). 2026-12-15 recheck: adapter_check json_api error '147 rows exceed the 100 row cap'; pageCollection(limit:5) still returns total 147 (gateway ignores limit); university-rfp content still null. epri.com/feed, /rss, /university-research, /about/university-research return 404; /research/programs/university 200 with no call text (fetch_text grep: no call wording). sitemap.xml 200 with 3002 urls and university-rfp listed, but the engine rejects it: robots.txt 'User-agent: *' 'Disallow: /' (also ClaudeBot Disallow /). apim.epri.com/robots.txt 404. No 2026 call found on any channel.",
+  "evidence": "2026-12-22: old pageCollection read fails (147 rows over the 100 row cap; gateway ignores its limit/skip/where). pressReleaseLanding(id).contentCollection honors limit (219 total, newest first, 2024 university release at index 62): used. University RFP entry content still null. epri.com pages and sitemap robots_blocked (endpoint_recon). restservice.epri.com call PDFs 91383/91384/94161 HTTP 500. PR Newswire /news/epri/ reads (26 releases) but carries no university award release. eprijournal.com/feed is a magazine with no calls; its wp-json 401. Web search found no 2026 round. Earlier: no official API or Grants.gov route, introspection disabled.",
   "edge_risk": "bot_protection",
-  "confidence": "low"
+  "confidence": "medium"
 }

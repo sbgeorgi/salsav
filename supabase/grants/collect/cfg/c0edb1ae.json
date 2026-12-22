@@ -1,0 +1,31 @@
+{
+  "id": "c0edb1ae-943d-4389-8e66-7508e669579f",
+  "name": "National Science Foundation (NSF)",
+  "program": "Global Centers (GC), NSF 24-556",
+  "mode": "calls",
+  "adapter": "rss",
+  "url": "https://www.nsf.gov/funding/opportunities/gc-global-centers",
+  "feed_url": "https://www.nsf.gov/rss/rss_www_funding.xml",
+  "adapter_config": {
+    "filter": {
+      "any": [
+        "global centers"
+      ],
+      "fields": "title"
+    },
+    "max_items": 20,
+    "auto_vet": true
+  },
+  "zero_reason": {
+    "quote": "Full Proposal Deadline(s) (due by 5 p.m. submitting organization's local time): June 11, 2024",
+    "url": "https://www.nsf.gov/funding/opportunities/gc-global-centers/nsf24-556/solicitation"
+  },
+  "collect_note": "NSF funding feed read for a new Global Centers solicitation (title words). Nothing is open: the last deadline was June 11, 2024 and no newer round was found. The feed carries no deadlines, so a new call's date may need adding by hand.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Grants.gov search2 oppNum 'NSF 24-556' (forecasted|posted|closed|archived) 0 hits; keyword '\"Global Centers\"' returns no NSF Global Centers opportunity. NSF funding RSS HTTP 200, 20 items, none Global Centers; filter matches the last known call title 'Global Centers (GC)'. endpoint_recon on the program page found only webinar/FAQ teasers, no call list. Checked 2026-12-22.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "c8624bed-0aec-4703-a650-138fe80694d5",
+  "name": "The Audacious Project (TED)",
+  "program": "Open ideas survey for large-scale philanthropic funding",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.audaciousproject.org/apply",
+  "feed_url": null,
+  "adapter_config": {
+    "auto_vet": true,
+    "list": {
+      "item": "html",
+      "title": "title",
+      "link": "a[href*='Idea_Submission']",
+      "date": "h1",
+      "amount": false
+    }
+  },
+  "collect_note": "Reads the official Apply page and lists the rolling open ideas survey (Apply now link) as one undated open call. No deadline since June 2025; a changed page or removed link shows on the next run.",
+  "expect": { "min_items": 1, "sample": ["Apply | The Audacious Project"] },
+  "evidence": "Channels tried 2026-12-22: endpoint_recon found no API, feed or site JSON; sitemap.xml lists only grantee and news pages on the non-www host (engine refuses the host mismatch, and they are not calls); apply page GET HTTP 200 static HTML, 5150 chars, with the survey link https://audaciousproject.my.site.com/s/Apply-IdeaSurvey/Idea_Submission.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

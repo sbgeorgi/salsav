@@ -1,0 +1,35 @@
+{
+  "id": "9759846d-96ae-44e8-89a1-30274e8f2929",
+  "name": "National Science Foundation",
+  "program": "NSF Research Traineeship (NRT), NSF 24-597",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nsf.gov/funding/opportunities/us-national-science-foundation-research-traineeship-program/nsf24-597/solicitation",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Research Traineeship",
+    "agencies": "NSF",
+    "rows": 200,
+    "oppStatuses": "forecasted|posted",
+    "also_page": true,
+    "detail": 1,
+    "filter": {
+      "any": ["Research Traineeship Program", "(NRT)"],
+      "none": ["Integrative Graduate"],
+      "fields": "title"
+    },
+    "auto_vet": true
+  },
+  "zero_reason": {
+    "quote": "This program is awaiting a new solicitation and is not currently accepting proposals.",
+    "url": "https://www.nsf.gov/funding/opportunities/us-national-science-foundation-research-traineeship-program/nsf24-597/solicitation"
+  },
+  "collect_note": "Grants.gov search2 (NSF, keyword 'Research Traineeship', title filter) picks up the next NRT posting; nothing is open today because NSF 24-597 (Grants.gov 356119) closed 2026-09-08 and a new solicitation is awaited. The NSF solicitation page is read for its status.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "1 Grants.gov search2 (agencies NSF, keyword 'NSF Research Traineeship', all statuses): 356119 24-597 'U.S. National Science Foundation Research Traineeship (NRT) Program' closed, close 2026-09-08, so the title filter matches the last call; no forecasted or posted NRT. 2-3 NSF funding RSS and site JSON not used (Grants.gov works). 4-5 NSF program page says 'Status: Waiting for new publication' and 'No upcoming due dates'; no call list to read. checked 2026-12-22",
+  "edge_risk": "none",
+  "confidence": "high"
+}

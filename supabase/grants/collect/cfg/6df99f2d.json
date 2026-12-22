@@ -20,7 +20,7 @@
     "max_items": 20,
     "oppStatuses": "forecasted|posted"
   },
-  "collect_note": "New NOAA Climate Program Office regional-team competitions (RISA, now Climate Adaptation Partnerships) are read from Grants.gov twice a day by title and wait for review before showing. Nothing is open now: the FY2026 round (NOAA-OAR-CPO-2026-33094) closed June 2026.",
+  "collect_note": "NOAA regional-team competitions (RISA, now Climate Adaptation Partnerships) are read from Grants.gov twice a day by title and wait for review. Checked 2026-12-22: the keyword search lists other notices that the title filter drops; no RISA or CAP call is among the first 100 posted or forecasted. The FY2026 round (NOAA-OAR-CPO-2026-33094) is archived.",
   "zero_reason": {
     "quote": "Archived opportunity Last Updated: Jun 9, 2026",
     "url": "https://simpler.grants.gov/opportunity/32a5f745-085e-4800-bd56-a3b1c90e3e19"

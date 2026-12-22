@@ -1,0 +1,40 @@
+{
+  "id": "f0deea26-5cca-45e6-9bea-ba6790d9901a",
+  "name": "California Department of Food and Agriculture (CDFA), Office of Pesticide Consultation and Analysis",
+  "program": "Biologically Integrated Farming Systems (BIFS) Grant Program",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://www.cdfa.ca.gov/oars/opca/bifs.html",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://data.ca.gov/api/3/action/datastore_search?resource_id=111c8c88-21f6-453c-ae2c-b4785a0624f5&q=Biologically%20Integrated%20Farming&limit=50",
+    "items_path": "result.records",
+    "map": {
+      "external_id": "PortalID",
+      "title": "Title",
+      "url": "GrantURL",
+      "description": "Purpose",
+      "deadline": "ApplicationDeadline",
+      "open_date": "OpenDate",
+      "status": "Status"
+    },
+    "status_map": { "active": "open", "forecasted": "forecasted", "closed": "closed" },
+    "filter": { "any": ["biologically integrated farming"], "fields": "title" },
+    "also_page": true,
+    "auto_vet": true
+  },
+  "collect_note": "Reads the BIFS rounds from the California Grants Portal open-data API (data.ca.gov datastore_search) and the CDFA program page text.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      {
+        "title": "Biologically Integrated Farming Systems",
+        "deadline": "2026-06-30",
+        "url": "https://www.cdfa.ca.gov/oars/opca/bifs.html"
+      }
+    ]
+  },
+  "evidence": "Channels tried 2026-12-22: (1) data.ca.gov CKAN datastore_search, resource 111c8c88-21f6-453c-ae2c-b4785a0624f5, HTTP 200, six BIFS rounds 2021-2026 all closed, used; (2) endpoint_recon found no program feed or working html template on cdfa.ca.gov/oars/opca/bifs.html; (3) grants.ca.gov listing pages are one page per round; (4) program page HTTP 200 links only RFP PDFs 2019-2025 and says closed for 2026-2027, read as page text.",
+  "edge_risk": "none",
+  "confidence": "high"
+}
