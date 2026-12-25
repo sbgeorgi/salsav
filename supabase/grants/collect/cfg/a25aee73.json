@@ -1,0 +1,24 @@
+{
+  "id": "a25aee73-44dc-46ae-8b5d-4b1db78e7fdf",
+  "name": "Alfred P. Sloan Foundation",
+  "program": "Energy and Environment program (unsolicited letters of inquiry; early-career faculty open calls)",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://sloan.org/grants/open-calls",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "item": "section.lead-secondary a[href]:not([href*=\"grants/apply\"])",
+      "match": "energy|environment"
+    }
+  },
+  "collect_note": "Open Calls page body, links naming energy or environment; it is where Sloan announces dated calls and said on 2026-12-25 that none are open (unsolicited letters of inquiry stay open on the program page).",
+  "expect": {
+    "min_items": 0,
+    "sample": [],
+    "zero_reason": "https://sloan.org/grants/open-calls states: The Foundation does not currently have any open calls."
+  },
+  "evidence": "checked 2026-12-25: C4.1 no official API; C4.2 endpoint_recon (no Chrome) proposed no feed; C4.3 no site JSON proposed; C4.4 open-calls listing used (HTTP 200, plain HTML); the program page list and grantees list yield navigation and grantee news, not calls; sitemap.xml exists but no adapter needed.",
+  "edge_risk": "none",
+  "confidence": "medium"
+}

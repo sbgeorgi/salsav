@@ -103,3 +103,8 @@ Probe and verify 227d8b55; work candidate calls (step 8); DOE cactus pear 7c84ee
 Workflow wf_97a48d1b-b24 (32 agents). 14 new listed and probed ok/verified (probes 1417, 1418, 1420): 14 over target 5 and 2 over the 12 cap (one parallel vet batch). Reverify 6 kept; NIFA SAC, EPRI, Future Drought Fund sources fixed; 17 candidate calls rejected, 5 confirmed, NFWF Pecos left (rejecting cycle:2027 is sticky).
 ## Next step
 Shard 4 capacity (backlog B7a2722, needs SQL); IAF paused, re-verify; DBU config needs a filter; engine fixes: grants_gov `aln` ignored by search2 (cfda works), forecast.estApplicationResponseDate unread.
+
+## discovery-2026-12-25
+Workflows wf_0a879f50-552 (20 agents) and wf_ba20672e-63b (12). 8 new listed rows (161ce0d5 LCI extreme heat, 6dcd3775 World Food Prize, feb9fd2a NRCS CIG Classic, a25aee73 Sloan, c8f9ec2b MBZ Water Catalyst, df99896d EDA PWEAA, 660a41a8 NIFA HEC, 7ef89680 AMS SCMP); sibling 13efc86c got filter.none classic. NOAA IRA 9110afb8 demoted (IRA money ended 2026-09-30; its NIHHIS/Climate Smart title watch not confirmed elsewhere). Not registered: CA SWRCB Prop 4 Border Grant (program looks fully awarded; fit ~58).
+## Next step
+AXA site 503 (re-check); UAEREP production timeouts; crawler overdue shards 4/5 (backlog B7a2722, needs SQL); NextEnergy evidence_ok cannot clear (json_api stores no page text); MBZ Water Catalyst one candidate call waits.

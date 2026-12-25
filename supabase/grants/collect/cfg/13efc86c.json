@@ -15,6 +15,9 @@
     "auto_vet": false,
     "filter": {
       "fields": "title",
+      "none": [
+        "classic"
+      ],
       "any": [
         "conservation innovation",
         "cig"

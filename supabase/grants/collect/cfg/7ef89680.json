@@ -1,0 +1,33 @@
+{
+  "id": "7ef89680-5cf0-4d46-83bb-8288fbc5c81d",
+  "name": "USDA Agricultural Marketing Service",
+  "program": "Specialty Crop Multi-State Program (SCMP)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.ams.usda.gov/services/grants/scmp",
+  "feed_url": null,
+  "adapter_config": {
+    "keyword": "Specialty Crop Multi-State",
+    "agencies": "USDA-AMS",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "detail": true,
+    "filter": {
+      "any": [
+        "Specialty Crop Multi-State"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "max_items": 5
+  },
+  "collect_note": "The next SCMP round is read from Grants.gov (search2 agencies USDA-AMS, keyword 'Specialty Crop Multi-State') twice a day. The FY2026 call (USDA-AMS-TM-SCMP-G-26-0020) closed 12/04/2026, so no items until the next annual notice posts. ams.usda.gov answers 403 to bot fetches in endpoint_recon.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "Grants.gov search2 shows USDA-AMS-TM-SCMP-G-26-0020 closed (open 04/13/2026, close 12/04/2026); no forecasted or posted SCMP call on 2026-12-25.",
+    "sample": []
+  },
+  "evidence": "2026-12-25 POST https://api.grants.gov/v1/api/search2 {keyword:'Specialty Crop Multi-State Program', all statuses}: SCMP rounds G-17-0005, 2015, G-21-0005, G-23-0020, G-26-0020 (closed, 04/13/2026 to 12/04/2026, id 361876). endpoint_recon --no-chrome: AMS html list templates got HTTP 403. API preferred over page routes.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "660a41a8-bbb7-45ca-b54c-7a3b61f7171a",
+  "name": "USDA NIFA",
+  "program": "Higher Education Challenge (HEC) Grants",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://www.nifa.usda.gov/grants/funding-opportunities/higher-education-challenge-grants-program",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "USDA-NIFA",
+    "keyword": "Higher Education Challenge",
+    "oppStatuses": "forecasted|posted",
+    "rows": 50,
+    "filter": { "fields": "title", "any": ["Higher Education Challenge"] },
+    "auto_vet": true,
+    "detail": true,
+    "max_items": 10
+  },
+  "collect_note": "Reads Grants.gov search2 (agency USDA-NIFA, title filter 'Higher Education Challenge'); nothing is open now: USDA-NIFA-CGP-011315 closed 15 October 2026, the next NOFO appears when posted.",
+  "expect": {
+    "min_items": 0,
+    "zero_reason": "Grants.gov search2 oppNum USDA-NIFA-CGP-011315 shows oppStatus archived, closeDate 10/15/2026 (https://www.grants.gov/search-results-detail/363479); the NIFA program page says 'Closing Date  Thursday, October 15, 2026'. The title filter was tested with archived statuses included.",
+    "sample": []
+  },
+  "evidence": "2026-12-25: POST api.grants.gov/v1/api/search2 -> yearly HEC rounds 2010-2026, latest USDA-NIFA-CGP-011315 (opportunity 363479) archived. nifa.usda.gov reset a plain curl of the NOFO PDF; the PDF was read from the Grants.gov attachment.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

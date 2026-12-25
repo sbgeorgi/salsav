@@ -1,0 +1,34 @@
+{
+  "id": "df99896d-be53-4c49-8d4f-f82c121a2c83",
+  "name": "U.S. Economic Development Administration",
+  "program": "Public Works and Economic Adjustment Assistance (PWEAA)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://simpler.grants.gov/opportunity/346815",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "DOC-EDA",
+    "aln": "11.300",
+    "oppStatuses": "forecasted|posted",
+    "rows": 25,
+    "filter": {
+      "any": [
+        "Public Works and Economic Adjustment Assistance"
+      ],
+      "fields": "title"
+    },
+    "auto_vet": true,
+    "detail": true,
+    "max_items": 5
+  },
+  "collect_note": "PWEAA calls are read from the official Grants.gov search2 API (agency DOC-EDA, assistance listing 11.300, title filtered to 'Public Works and Economic Adjustment Assistance'), so a successor NOFO under a new number is picked up. The current call PWEAA2023 is rolling with no close date. eda.gov answers 403 to scripts and is not used.",
+  "expect": {
+    "min_items": 1,
+    "sample": [
+      "FY 2025 EDA Public Works and Economic Adjustment Assistance Programs"
+    ]
+  },
+  "evidence": "2026-12-25 POST https://api.grants.gov/v1/api/search2 keyword search -> oppHits 346815 PWEAA2023 posted, agency DOC-EDA, cfda 11.300/11.307, no closeDate. fetchOpportunity 346815: awardCeiling 30000000. eda.gov funding pages: HTTP 403 to fetch_text. simpler.grants.gov/opportunity/346815: static record of the same call.",
+  "edge_risk": "none",
+  "confidence": "high"
+}

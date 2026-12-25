@@ -1,0 +1,29 @@
+{
+  "id": "161ce0d5-3540-433c-ba3a-2fe367b508ba",
+  "name": "California Governor's Office of Land Use and Climate Innovation",
+  "program": "Extreme Heat and Community Resilience Program (Prop 4 and GGRF)",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://lci.ca.gov/climate/icarp/grants/extreme-heat-community-resilience/extreme-heat-community-resilience-grant-program/",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://data.ca.gov/api/3/action/datastore_search?resource_id=111c8c88-21f6-453c-ae2c-b4785a0624f5&q=extreme+heat&limit=100",
+    "method": "GET",
+    "items_path": "result.records",
+    "map": {
+      "external_id": "PortalID",
+      "title": "Title",
+      "url": "GrantURL",
+      "description": "Purpose",
+      "deadline": "ApplicationDeadline",
+      "open_date": "OpenDate",
+      "status": "Status"
+    },
+    "status_map": { "active": "open", "forecasted": "forecasted", "closed": "closed" },
+    "filter": { "any": ["extreme heat and community resilience"], "fields": "title" },
+    "max_items": 10,
+    "auto_vet": true
+  },
+  "collect_note": "Reads the official California Grants Portal open-data API (data.ca.gov) and keeps titles naming the Extreme Heat and Community Resilience Program.",
+  "expect": { "min_items": 1, "sample": [{ "title": "Extreme Heat and Community Resilience Program Round 2", "deadline": "2026-10-13", "url": "https://lci.ca.gov/wp-content/uploads/Round-2-Final-Guidelines.pdf" }] }
+}

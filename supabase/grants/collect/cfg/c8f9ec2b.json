@@ -1,0 +1,21 @@
+{
+  "id": "c8f9ec2b-62b6-4b70-8893-86682c2a1a51",
+  "name": "Mohamed bin Zayed Water Initiative",
+  "program": "Water Catalyst Research Grant",
+  "mode": "calls",
+  "adapter": "html",
+  "url": "https://www.mohamedbinzayedwi.ae/water-catalyst-research-grant",
+  "feed_url": null,
+  "adapter_config": {
+    "list": {
+      "url": "https://www.mohamedbinzayedwi.ae/news",
+      "match": "\\.ae/water-catalyst-research-grant$",
+      "max_items": 3
+    },
+    "filter": {"any": ["catalyst"]},
+    "auto_vet": false
+  },
+  "collect_note": "Rolling call with no deadline: the crawler reads the initiative's news page and keeps its link to the Water Catalyst Research Grant application page as the standing call. No API; /feed, /rss.xml and /wp-json return 404.",
+  "expect": {"min_items": 1, "sample": ["Water Catalyst Research Grant"]},
+  "evidence": "2026-12-25: /news HTTP 200 server-rendered, links the program page; sitemap.xml 200 lists news items and the program page, no calls section; /feed, /rss.xml, /wp-json 404; endpoint_recon timed out after 120 s."
+}

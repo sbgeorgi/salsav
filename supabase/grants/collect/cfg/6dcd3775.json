@@ -1,0 +1,29 @@
+{
+  "id": "6dcd3775-066d-4260-a718-22156e2865e6",
+  "name": "World Food Prize Foundation",
+  "program": "World Food Prize",
+  "mode": "calls",
+  "adapter": "json_api",
+  "url": "https://www.worldfoodprize.org/en/nominations/",
+  "feed_url": null,
+  "adapter_config": {
+    "url": "https://www.worldfoodprize.org/wp-json/wp/v2/posts?search=nominations%20world%20food%20prize&orderby=date&per_page=30&_fields=id,link,date,title,content",
+    "method": "GET",
+    "items_path": "$",
+    "map": {
+      "external_id": "id",
+      "title": "title.rendered",
+      "url": "link",
+      "description": "content.rendered",
+      "open_date": "date"
+    },
+    "deadline_regex": "Nominations will be accepted (?:through|until) ([A-Z][a-z]+ [0-9]{1,2}, 20[0-9]{2})",
+    "filter": { "any": ["re:nomination.{0,60}[0-9]{4} world food prize"], "none": ["borlaug field", "iowa"], "fields": "title" },
+    "auto_vet": false
+  },
+  "collect_note": "The site's WordPress posts API (title filter keeps the yearly 'Nominations open for the <year> World Food Prize' news post); the HTML pages and feeds answer HTTP 202 AWS WAF challenge, the posts API does not.",
+  "expect": { "min_items": 1, "sample": [{ "title": "Nominations Open for 2027 World Food Prize, Honoring Global Leaders in Food and Agriculture", "deadline": "2026-05-01", "url": "https://www.worldfoodprize.org/blog/2026/01/07/nominations-open-for-2027-world-food-prize-honoring-global-leaders-in-food-and-agriculture-2/" }] },
+  "evidence": "C4 1: no official API for calls. 2: /feed and /rss HTTP 202 WAF challenge, empty body. 3: /wp-json/wp/v2/posts HTTP 200 JSON, used. 4-6: /en/nominations/ and /nominate HTTP 202 WAF challenge; sitemaps.xml HTTP 200 but gives no titles or deadlines; checked 2026-12-25",
+  "edge_risk": "bot_protection",
+  "confidence": "medium"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "feb9fd2a-7d51-4ccb-b7a4-a78cff69109a",
+  "name": "USDA Natural Resources Conservation Service (NRCS)",
+  "program": "Conservation Innovation Grants (CIG) Classic, national competition (annual cycle; FY2026 NOFO USDA-NRCS-NHQ-CIGCLASSIC-26-NOFO0001449)",
+  "mode": "calls",
+  "adapter": "grants_gov",
+  "url": "https://simpler.grants.gov/opportunity/4a6adafe-0540-474a-b960-8c79f409dea5",
+  "feed_url": null,
+  "adapter_config": {
+    "agencies": "USDA-NRCS",
+    "keyword": "Conservation Innovation",
+    "oppStatuses": "forecasted|posted",
+    "rows": 50,
+    "also_page": true,
+    "auto_vet": false,
+    "filter": {
+      "fields": "title",
+      "any": ["conservation innovation", "cig"],
+      "all": ["classic"]
+    },
+    "max_items": 40
+  },
+  "collect_note": "Grants.gov is checked for the next NRCS Conservation Innovation Grants Classic call once posted or forecasted. None is open today: the FY2026 national round closed on July 27, 2026. Relevance is reviewed by a person.",
+  "expect": {
+    "min_items": 0,
+    "sample": []
+  },
+  "evidence": "Grants.gov search2 API (agencies USDA-NRCS, keyword Conservation Innovation, forecasted|posted) is the chosen channel. Funder page https://simpler.grants.gov/opportunity/4a6adafe-0540-474a-b960-8c79f409dea5 shows 'Closed : July 27, 2026', 'Archived : August 26, 2026'. Checked 2026-12-25.",
+  "edge_risk": "none",
+  "confidence": "medium",
+  "zero_reason": "No CIG Classic NOFO is posted or forecast on 2026-12-25. The FY2026 NOFO USDA-NRCS-NHQ-CIGCLASSIC-26-NOFO0001449 is archived: 'Closed : July 27, 2026' at https://simpler.grants.gov/opportunity/4a6adafe-0540-474a-b960-8c79f409dea5. The title filter matches its title 'Conservation Innovation Grants (CIG) Classic program'."
+}
